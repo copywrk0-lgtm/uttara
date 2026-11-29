@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "buildCommand": "mkdir -p dist && cp index.html styles.css script.js dist/ && cp -r public dist/",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}
