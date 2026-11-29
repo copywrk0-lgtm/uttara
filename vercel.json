@@ -1,6 +1,15 @@
 {
   "version": 2,
-  "buildCommand": "mkdir -p dist && cp index.html styles.css script.js dist/ && cp -r public dist/",
-  "outputDirectory": "dist",
-  "cleanUrls": true
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
 }
