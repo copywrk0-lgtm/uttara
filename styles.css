@@ -155,3 +155,34 @@ body.preloader-done .preloader-inner{
 /* Make the page entrance unmistakably visible. */
 .site-preloader{display:grid!important;opacity:1!important;visibility:visible!important}
 body.preloader-done .site-preloader{opacity:0!important;visibility:hidden!important}
+
+/* --- Enquiry form ------------------------------------------------------ */
+.contact{min-height:auto}
+.contact-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:end;padding:8vh 0 5vh}
+.contact-intro h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(62px,9vw,132px);line-height:.78;letter-spacing:-.045em;font-weight:400;margin:0 0 28px}
+.contact-intro h2 em{color:#8f927e;font-style:italic}
+.contact-intro p{max-width:470px;color:#aaa99e;line-height:1.65;font-size:11px;margin:0}
+.contact-email{justify-self:end;max-width:100%;color:#aaa99e;font-size:9px;letter-spacing:.08em;text-align:right;overflow-wrap:anywhere}
+.enquiry-form{border-top:1px solid rgba(233,228,218,.22);padding-top:28px;display:flex;flex-direction:column;gap:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.enquiry-form label{display:flex;flex-direction:column;gap:12px}
+.enquiry-form label span{font-size:8px;letter-spacing:.18em;color:#aaa99e}
+.enquiry-form input,.enquiry-form textarea{width:100%;border:0;border-bottom:1px solid rgba(233,228,218,.28);background:transparent;color:#e9e4da;font:400 18px 'Cormorant Garamond',Georgia,serif;padding:10px 0 14px;outline:none;border-radius:0;resize:vertical}
+.enquiry-form input::placeholder,.enquiry-form textarea::placeholder{color:#77786e;opacity:1}
+.enquiry-form input:focus,.enquiry-form textarea:focus{border-bottom-color:#e9e4da}
+.form-submit-row{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:5px}
+.form-submit-row button{appearance:none;border:1px solid rgba(233,228,218,.55);background:#e9e4da;color:#181914;padding:15px 20px;font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:transform .3s ease,background .3s ease}
+.form-submit-row button span{font-size:13px;margin-left:8px}
+.form-submit-row button:hover{transform:translateY(-2px);background:#fff}
+.form-submit-row p{margin:0;color:#77786e;font-size:8px;letter-spacing:.08em}
+@media(max-width:800px){
+  .contact-intro{display:block;padding:7vh 0 4vh}
+  .contact-intro h2{font-size:clamp(58px,17vw,92px);margin-bottom:24px}
+  .contact-email{display:block;text-align:left;margin-top:30px;font-size:8px}
+  .form-row{grid-template-columns:1fr;gap:28px}
+  .enquiry-form{gap:25px}
+  .enquiry-form input,.enquiry-form textarea{font-size:20px}
+  .form-submit-row{display:block}
+  .form-submit-row button{width:100%}
+  .form-submit-row p{margin-top:14px;line-height:1.5}
+}
