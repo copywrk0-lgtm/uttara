@@ -1,5 +1,12 @@
 export default function Home() {
   const markup = `
+<div class="site-preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <span class="preloader-brand">UK <i>PHOTO</i></span>
+    <span class="preloader-line"><span></span></span>
+    <span class="preloader-status">LOADING THE ARCHIVE</span>
+  </div>
+</div>
 <div class="noise"></div>
 <header class="nav"><a class="brand" href="#top">UK<span>PHOTO</span></a><div class="nav-center">WEDDINGS · PORTRAITS · FILMS</div><a class="nav-link" href="#contact">ENQUIRE <span>↗</span></a></header>
 <main id="top">
@@ -33,16 +40,16 @@ export default function Home() {
   <div class="moving-head"><div><p class="eyebrow">03 / MOVING MEMORIES</p><h2>Films, <em>in motion.</em></h2></div><p class="moving-note">Three moments, kept moving.<br>Sound on inside the film viewer.</p></div>
   <div class="film-stage">
     <button class="film f1" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" data-film="THE CEREMONY">
-      <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" muted loop playsinline autoplay preload="metadata"></video>
-      <span class="film-shade"></span><span class="film-no">01</span><span class="play">▶</span><span class="film-title">THE CEREMONY</span>
+      <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" muted loop playsinline autoplay preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback"></video>
+      <span class="film-shade"></span><span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span><span class="film-no">01</span><span class="film-title">THE CEREMONY</span>
     </button>
     <button class="film f2" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4" data-film="THE BRIDE">
       <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4" muted loop playsinline autoplay preload="metadata"></video>
-      <span class="film-shade"></span><span class="film-no">02</span><span class="play">▶</span><span class="film-title">THE BRIDE</span>
+      <span class="film-shade"></span><span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span><span class="film-no">02</span><span class="film-title">THE BRIDE</span>
     </button>
     <button class="film f3" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4" data-film="AFTER DARK">
       <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4" muted loop playsinline autoplay preload="metadata"></video>
-      <span class="film-shade"></span><span class="film-no">03</span><span class="play">▶</span><span class="film-title">AFTER DARK</span>
+      <span class="film-shade"></span><span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span><span class="film-no">03</span><span class="film-title">AFTER DARK</span>
     </button>
   </div>
   <div class="film-progress"><span></span></div>
