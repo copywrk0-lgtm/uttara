@@ -53,3 +53,33 @@
   text-shadow:0 0 28px rgba(255,255,255,.08);
 }
 .camera-preloader-v2 .cp-progress span{box-shadow:0 0 10px rgba(255,255,255,.22)}
+
+/* Final visual polish for uttara-copywrk */
+.reference-site .ref-hero-copy{z-index:30;pointer-events:none}
+.reference-site .ref-hero-copy h1{position:relative;z-index:3;white-space:nowrap}
+.reference-site .ref-prints{z-index:8}
+.reference-site .ref-print{isolation:isolate}
+.reference-site .ref-print img{position:relative;z-index:1}
+.reference-site .ref-print b{position:relative;z-index:4}
+
+/* Films: poster first, motion only on hover/touch */
+.reference-site .film-card{background:#171714}
+.reference-site .film-card .film-video{opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.16,1,.3,1);z-index:1}
+.reference-site .film-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .45s ease}
+.reference-site .film-card:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,9,7,.02) 35%,rgba(8,9,7,.72) 100%);pointer-events:none}
+.reference-site .film-card.is-playing .film-video{opacity:1}
+.reference-site .film-card.is-playing > img{transform:scale(1.035);filter:saturate(.88)}
+.reference-site .film-card .film-title,.reference-site .film-card .film-no,.reference-site .film-card em{z-index:4}
+
+/* Form controls */
+.reference-site .ref-form select{width:100%;border:0;border-bottom:1px solid rgba(232,226,215,.3);background:transparent;color:inherit;padding:13px 0;font:inherit;outline:0;border-radius:0}
+.reference-site .ref-form select option{color:#171713;background:#eee9df}
+.reference-site .ref-form button:disabled{opacity:.45;cursor:wait}
+.reference-site .ref-form .sent-note{min-height:14px}
+.reference-site .ref-form.is-sent button{opacity:.7}
+
+@media(max-width:800px){
+  .reference-site .ref-hero-copy h1{font-size:clamp(70px,22vw,108px);white-space:normal;max-width:80vw}
+  .reference-site .ref-prints{z-index:5}
+  .reference-site .ref-hero-copy{top:15vh}
+}
