@@ -41,14 +41,14 @@
 <section class="moving" id="films">
   <div class="moving-head"><div><p class="eyebrow">03 / MOVING MEMORIES</p><h2>Films, <em>in motion.</em></h2></div><p class="moving-note">Hover a frame to bring it closer.<br>Video files can be added later.</p></div>
   <div class="film-stage">
-    <button class="film f1"><span class="film-no">01</span><span class="play">▶</span><span class="film-title">THE CEREMONY</span><span class="placeholder">VIDEO PLACEHOLDER</span></button>
-    <button class="film f2"><span class="film-no">02</span><span class="play">▶</span><span class="film-title">THE BRIDE</span><span class="placeholder">VIDEO PLACEHOLDER</span></button>
-    <button class="film f3"><span class="film-no">03</span><span class="play">▶</span><span class="film-title">AFTER DARK</span><span class="placeholder">VIDEO PLACEHOLDER</span></button>
+    <button class="film f1" data-poster="/images/wedding_12.webp" data-film="THE CEREMONY"><span class="film-no">01</span><span class="play">▶</span><span class="film-title">THE CEREMONY</span><span class="placeholder">FILM SLOT · ADD VIDEO</span></button>
+    <button class="film f2" data-poster="/images/wedding_17.webp" data-film="THE BRIDE"><span class="film-no">02</span><span class="play">▶</span><span class="film-title">THE BRIDE</span><span class="placeholder">FILM SLOT · ADD VIDEO</span></button>
+    <button class="film f3" data-poster="/images/wedding_24.webp" data-film="AFTER DARK"><span class="film-no">03</span><span class="play">▶</span><span class="film-title">AFTER DARK</span><span class="placeholder">FILM SLOT · ADD VIDEO</span></button>
   </div>
   <div class="film-progress"><span></span></div>
 </section>
 
-<section class="archive-grid" id="work"><div class="grid-head"><p class="eyebrow">04 / SELECTED WORK</p><p>30 photographs · 04 stories</p></div><div class="grid">
+<section class="archive-grid" id="work"><div class="grid-head"><p class="eyebrow">04 / SELECTED WORK</p><p>30 photographs · 04 stories</p><span class="grid-hint">CLICK ANY FRAME ↗</span></div><div class="grid">
   <figure><img src="/images/wedding_12.webp" alt="Wedding photograph"></figure><figure class="tall"><img src="/images/wedding_13.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_14.webp" alt="Wedding photograph"></figure><figure class="wide"><img src="/images/wedding_15.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_16.webp" alt="Wedding photograph"></figure><figure class="tall"><img src="/images/wedding_17.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_18.webp" alt="Wedding photograph"></figure><figure class="wide"><img src="/images/wedding_19.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_20.webp" alt="Wedding photograph"></figure><figure class="tall"><img src="/images/wedding_21.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_22.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_23.webp" alt="Wedding photograph"></figure>
 </div></section>
 
@@ -58,6 +58,12 @@
 
 <section class="contact" id="contact"><div class="contact-top"><p class="eyebrow">07 / LET'S MAKE SOMETHING</p><span>AVAILABLE FOR 2026 / 27</span></div><a class="contact-link" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com <span>↗</span></a><div class="contact-bottom"><span>INSTAGRAM</span><span>WHATSAPP</span><span>© 2026 UK PHOTO</span></div></section>
 </main>
-<div class="lightbox" aria-hidden="true"><button class="close">×</button><img src="" alt=""><div class="lb-meta"><span class="lb-count">01 / 30</span><span>WEDDINGS</span></div></div>
+<div class="lightbox" aria-hidden="true">
+  <button class="close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photograph">←</button>
+  <img src="" alt="">
+  <button class="lb-next" aria-label="Next photograph">→</button>
+  <div class="lb-meta"><span class="lb-count">01 / 30</span><span>WEDDINGS</span><span class="lb-title">ARCHIVE</span></div>
+</div>
 <script src="/script.js"></script>
 </body></html>
