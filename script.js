@@ -187,3 +187,37 @@ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting) entry.target.classList.add('in');
 }),{threshold:.08});
 revealEls.forEach(el=>io.observe(el));
+
+
+/* ---------------- Cinematic page preloader ---------------- */
+(() => {
+  const done = () => {
+    document.body.classList.add('preloader-done');
+    window.setTimeout(() => {
+      document.querySelector('.site-preloader')?.remove();
+    }, 1000);
+  };
+
+  // Match the reference's quiet full-screen hold, but never leave visitors
+  // waiting on a large video download.
+  const minTime = 1500;
+  const started = performance.now();
+  const firstFilm = document.querySelector('.film-video');
+
+  const finish = () => {
+    const elapsed = performance.now() - started;
+    window.setTimeout(done, Math.max(0, minTime - elapsed));
+  };
+
+  if (firstFilm) {
+    if (firstFilm.readyState >= 2) {
+      finish();
+    } else {
+      firstFilm.addEventListener('loadeddata', finish, { once:true });
+      firstFilm.addEventListener('error', finish, { once:true });
+      window.setTimeout(finish, 3200);
+    }
+  } else {
+    window.setTimeout(done, minTime);
+  }
+})();
