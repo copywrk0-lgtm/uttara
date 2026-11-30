@@ -41,9 +41,18 @@
 <section class="moving" id="films">
   <div class="moving-head"><div><p class="eyebrow">03 / MOVING MEMORIES</p><h2>Films, <em>in motion.</em></h2></div><p class="moving-note">A visual archive for ceremonies, portraits and the hours between.</p></div>
   <div class="film-stage">
-    <button class="film f1" data-poster="/images/wedding_12.webp" data-film="THE CEREMONY"><span class="film-no">01</span><span class="play">▶</span><span class="film-title">THE CEREMONY</span><span class="placeholder">VISUAL CHAPTER</span></button>
-    <button class="film f2" data-poster="/images/wedding_17.webp" data-film="THE BRIDE"><span class="film-no">02</span><span class="play">▶</span><span class="film-title">THE BRIDE</span><span class="placeholder">VISUAL CHAPTER</span></button>
-    <button class="film f3" data-poster="/images/wedding_24.webp" data-film="AFTER DARK"><span class="film-no">03</span><span class="play">▶</span><span class="film-title">AFTER DARK</span><span class="placeholder">VISUAL CHAPTER</span></button>
+    <article class="film f1" data-film="THE CEREMONY" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4">
+      <video class="film-video" preload="metadata" muted playsinline poster="/images/wedding_12.webp"><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" type="video/mp4"></video>
+      <span class="film-no">01</span><button class="play" type="button" aria-label="Play The Ceremony">▶</button><span class="film-title">THE CEREMONY</span><span class="film-status">FILM · ORIGINAL</span>
+    </article>
+    <article class="film f2" data-film="THE BRIDE" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4">
+      <video class="film-video" preload="metadata" muted playsinline poster="/images/wedding_17.webp"><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4" type="video/mp4"></video>
+      <span class="film-no">02</span><button class="play" type="button" aria-label="Play The Bride">▶</button><span class="film-title">THE BRIDE</span><span class="film-status">FILM · ORIGINAL</span>
+    </article>
+    <article class="film f3" data-film="AFTER DARK" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4">
+      <video class="film-video" preload="metadata" muted playsinline poster="/images/wedding_24.webp"><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4" type="video/mp4"></video>
+      <span class="film-no">03</span><button class="play" type="button" aria-label="Play After Dark">▶</button><span class="film-title">AFTER DARK</span><span class="film-status">FILM · ORIGINAL</span>
+    </article>
   </div>
   <div class="film-progress"><span></span></div>
 </section>
@@ -65,5 +74,6 @@
   <button class="lb-next" aria-label="Next photograph">→</button>
   <div class="lb-meta"><span class="lb-count">01 / 30</span><span>WEDDINGS</span><span class="lb-title">ARCHIVE</span></div>
 </div>
+<div class="film-lightbox" aria-hidden="true"><button class="film-close" aria-label="Close film">×</button><video controls playsinline preload="metadata"></video><div class="film-lightbox-title"></div></div>
 <script src="/script.js"></script>
 </body></html>
