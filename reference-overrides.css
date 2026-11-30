@@ -83,3 +83,17 @@
   .reference-site .ref-prints{z-index:5}
   .reference-site .ref-hero-copy{top:15vh}
 }
+
+
+/* Final homepage correction: keep the editorial headline readable over the paper field. */
+.reference-site .ref-hero-copy h1{
+  color:#171714 !important;
+  mix-blend-mode:normal !important;
+  text-shadow:none !important;
+}
+.reference-site .ref-hero-copy{
+  z-index:40 !important;
+}
+.reference-site .ref-prints{
+  z-index:8 !important;
+}
