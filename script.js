@@ -230,7 +230,7 @@ revealEls.forEach(el=>io.observe(el));
 (() => {
   const preloader=document.querySelector('.camera-preloader-v2');
   if(!preloader)return;
-  const critical=['/images/wedding_01.webp','/images/wedding_03.webp','/images/wedding_14.webp','/images/wedding_15.webp'];
+  const critical=[...document.querySelectorAll('.ref-print img')].map(img=>img.getAttribute('src')).filter(Boolean);
   const loadImage=src=>new Promise(resolve=>{
     const img=new Image();
     img.onload=resolve;
