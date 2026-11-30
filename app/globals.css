@@ -199,3 +199,36 @@ body.preloader-done .site-preloader{
   .enquiry-form button{width:100%}
   .preloader-frame{width:62vw;height:42vw}
 }
+
+/* CAMERA SCREEN LOADER — authoritative entrance for the Next.js page */
+.camera-preloader{background:#030303!important;color:#eee9df!important;z-index:99999!important}
+.camera-preloader .preloader-inner{display:block!important;width:100%!important;height:100%!important}
+.camera-frame{position:relative;width:min(92vw,1500px);height:min(88vh,900px);border:1px solid rgba(238,233,223,.16);margin:auto;top:6vh}
+.camera-corner{position:absolute;width:68px;height:68px;border-color:rgba(238,233,223,.68);border-style:solid}
+.camera-tl{top:0;left:0;border-width:1px 0 0 1px}.camera-tr{top:0;right:0;border-width:1px 1px 0 0}
+.camera-bl{bottom:0;left:0;border-width:0 0 1px 1px}.camera-br{bottom:0;right:0;border-width:0 1px 1px 0}
+.camera-top,.camera-bottom{position:absolute;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;font:500 8px/1 'DM Sans',sans-serif;letter-spacing:.25em;color:rgba(238,233,223,.55);text-transform:uppercase}
+.camera-top{top:24px}.camera-bottom{bottom:24px}
+.camera-center{position:absolute;inset:0;display:grid;place-items:center}
+.focus-reticle{width:230px;height:230px;position:relative}
+.focus-reticle i{position:absolute;width:64px;height:64px;border-color:rgba(238,233,223,.7);border-style:solid}
+.focus-reticle i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.focus-reticle i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+.focus-reticle i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}.focus-reticle i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+.focus-reticle:before,.focus-reticle:after{content:"";position:absolute;background:rgba(238,233,223,.24)}
+.focus-reticle:before{width:1px;height:30px;left:50%;top:0}.focus-reticle:after{height:1px;width:30px;left:0;top:50%}
+.exposure-meter{position:absolute;top:calc(50% + 155px);left:50%;transform:translateX(-50%);display:flex;align-items:end;gap:6px;height:22px}
+.exposure-meter b{display:block;width:2px;height:7px;background:#77766f;opacity:.55}.exposure-meter b:nth-child(2),.exposure-meter b:nth-child(6){height:11px}.exposure-meter b:nth-child(3),.exposure-meter b:nth-child(5){height:15px}.exposure-meter b:nth-child(4){height:22px;background:#9b3a3a;opacity:.95}
+.camera-title{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font:400 clamp(42px,6vw,82px)/.8 'Cormorant Garamond',serif;letter-spacing:.03em;text-align:center;white-space:nowrap}
+.camera-title small{display:block;margin-top:10px;font:500 7px/1 'DM Sans',sans-serif;letter-spacing:.4em;color:rgba(238,233,223,.48)}
+.camera-preloader .preloader-line{position:absolute;left:28px;right:28px;bottom:62px;width:auto!important;height:1px;background:rgba(238,233,223,.14)}
+.camera-preloader .preloader-line span{background:#eee9df!important;transition:width .15s linear}
+.camera-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.camera-preloader.flash .camera-flash{animation:camera-flash .48s ease-out forwards}
+@keyframes camera-flash{0%{opacity:0}10%{opacity:1}25%{opacity:.85}55%{opacity:.12}100%{opacity:0}}
+@media(max-width:800px){
+ .camera-frame{width:94vw;height:86vh;top:7vh}.camera-corner{width:44px;height:44px}
+ .camera-top,.camera-bottom{left:18px;right:18px;font-size:7px}
+ .focus-reticle{width:150px;height:150px}.focus-reticle i{width:44px;height:44px}
+ .exposure-meter{top:calc(50% + 105px)}.camera-title{bottom:14%;font-size:48px}
+ .camera-preloader .preloader-line{left:18px;right:18px;bottom:52px}
+}

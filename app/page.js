@@ -1,11 +1,18 @@
 export default function Home() {
   const markup = `
-<div class="site-preloader" aria-hidden="true">
-  <div class="preloader-inner">
-    <div class="preloader-mark">UK <i>PHOTO</i></div>
-    <div class="preloader-frame"><img src="/images/wedding_09.webp" alt="" /></div>
-    <div class="preloader-meta"><span>LOADING THE ARCHIVE</span><span class="preloader-percent">0%</span></div>
-    <span class="preloader-line"><span></span></span>
+<div class="site-preloader camera-preloader" aria-hidden="true">
+  <div class="camera-frame">
+    <div class="camera-corner camera-tl"></div><div class="camera-corner camera-tr"></div>
+    <div class="camera-corner camera-bl"></div><div class="camera-corner camera-br"></div>
+    <div class="camera-top"><span>UK / 001</span><span>ISO 200</span><span>EST. 2015</span></div>
+    <div class="camera-center">
+      <div class="focus-reticle"><i></i><i></i><i></i><i></i></div>
+      <div class="exposure-meter"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    </div>
+    <div class="camera-title">HOLD STILL<small>FRAMING A STORY</small></div>
+    <div class="camera-bottom"><span>1/125</span><span>F1.4</span><span>READY</span><span class="preloader-percent">0%</span></div>
+    <div class="preloader-line"><span></span></div>
+    <div class="camera-flash"></div>
   </div>
 </div>
 <div class="noise"></div>
@@ -31,7 +38,7 @@ export default function Home() {
 <section class="editorial-story">
   <div class="story-meta"><span>01</span><span>AMBIKA / A PORTRAIT</span><span>2026</span></div>
   <div class="story-grid">
-    <figure class="story-large"><img src="/images/wedding_01.webp" alt="Bride portrait"></figure>
+    <figure class="story-large"><img src="/images/wedding_14.webp" alt="Bride portrait"></figure>
     <div class="story-side"><p class="quote">“Elegance stitched into every detail.”</p><figure><img src="/images/wedding_02.webp" alt="Bridal detail"></figure></div>
   </div>
   <div class="story-bottom"><figure><img src="/images/wedding_03.webp" alt="Bride portrait"></figure><div><span class="tiny">A DAY, HELD STILL</span><p>From the first glance to the final frame, every story is built from little things.</p></div></div>
