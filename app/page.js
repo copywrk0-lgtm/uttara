@@ -28,16 +28,16 @@ export default function Home() {
 <section class="intro" id="stories"><div class="intro-label">02 / STORIES</div><div class="intro-text"><p>Not every photograph needs a caption. Some only need a moment.</p><p class="muted">We photograph the in-between — the hands, glances, rituals and quiet seconds that make a wedding yours.</p></div></section>
 
 <section class="editorial-story">
-  <div class="story-meta"><span>01</span><span>AMB IKA / A PORTRAIT</span><span>2026</span></div>
+  <div class="story-meta"><span>01</span><span>AMBIKA / A PORTRAIT</span><span>2026</span></div>
   <div class="story-grid">
-    <figure class="story-large"><img src="/images/wedding_09.webp" alt="Bride portrait"></figure>
-    <div class="story-side"><p class="quote">“Elegance stitched into every detail.”</p><figure><img src="/images/wedding_10.webp" alt="Bridal detail"></figure></div>
+    <figure class="story-large"><img src="/images/wedding_01.webp" alt="Bride portrait"></figure>
+    <div class="story-side"><p class="quote">“Elegance stitched into every detail.”</p><figure><img src="/images/wedding_02.webp" alt="Bridal detail"></figure></div>
   </div>
-  <div class="story-bottom"><figure><img src="/images/wedding_11.webp" alt="Bride portrait"></figure><div><span class="tiny">A DAY, HELD STILL</span><p>From the first glance to the final frame, every story is built from little things.</p></div></div>
+  <div class="story-bottom"><figure><img src="/images/wedding_03.webp" alt="Bride portrait"></figure><div><span class="tiny">A DAY, HELD STILL</span><p>From the first glance to the final frame, every story is built from little things.</p></div></div>
 </section>
 
 <section class="moving" id="films">
-  <div class="moving-head"><div><p class="eyebrow">03 / MOVING MEMORIES</p><h2>Films, <em>in motion.</em></h2></div><p class="moving-note">Three moments, kept moving.<br>Sound on inside the film viewer.</p></div>
+  <div class="moving-head"><div><p class="eyebrow">03 / MOVING MEMORIES</p><h2>Films, <em>in motion.</em></h2></div><p class="moving-note">Three moments, kept moving.<br>Muted previews · sound on in the film viewer.</p></div>
   <div class="film-stage">
     <button class="film f1" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" data-film="THE CEREMONY">
       <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" muted loop playsinline autoplay preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback"></video>
@@ -63,7 +63,7 @@ export default function Home() {
   <figure><img src="/images/wedding_12.webp" alt="Wedding photograph"></figure><figure class="tall"><img src="/images/wedding_13.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_14.webp" alt="Wedding photograph"></figure><figure class="wide"><img src="/images/wedding_15.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_16.webp" alt="Wedding photograph"></figure><figure class="tall"><img src="/images/wedding_17.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_18.webp" alt="Wedding photograph"></figure><figure class="wide"><img src="/images/wedding_19.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_20.webp" alt="Wedding photograph"></figure><figure class="tall"><img src="/images/wedding_21.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_22.webp" alt="Wedding photograph"></figure><figure><img src="/images/wedding_23.webp" alt="Wedding photograph"></figure>
 </div></section>
 
-<section class="fashion-story"><div class="fashion-copy"><p class="eyebrow">05 / OTHER STORIES</p><h2>Colour.<br>Culture.<br><em>Character.</em></h2><p>A visual study beyond the wedding day — portraits, textiles, places and people.</p></div><div class="fashion-stack"><img src="/images/wedding_24.webp" alt="Portrait"><img src="/images/wedding_25.webp" alt="Portrait"><img src="/images/wedding_26.webp" alt="Portrait"></div></section>
+<section class="fashion-story"><div class="fashion-copy"><p class="eyebrow">05 / OTHER STORIES</p><h2>Colour.<br>Culture.<br><em>Character.</em></h2><p>A visual study beyond the wedding day — portraits, textiles, places and people.</p></div><div class="fashion-stack"><img src="/images/wedding_04.webp" alt="Portrait"><img src="/images/wedding_05.webp" alt="Portrait"><img src="/images/wedding_06.webp" alt="Portrait"></div></section>
 
 <section class="about"><p class="eyebrow">06 / THE PHOTOGRAPHER</p><div class="about-main"><h2>For the moments<br>you'll remember<br><em>without trying.</em></h2><div><p>Uttara Karnataka Photography documents weddings and portraits with a quiet, cinematic eye.</p><p class="muted">Based in Karnataka · Available for stories across India.</p></div></div></section>
 
