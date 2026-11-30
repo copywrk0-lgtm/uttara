@@ -32,6 +32,13 @@ export default function Home() {
   <div class="hero-foot"><span>MOVE THROUGH THE ARCHIVE</span><span class="scroll-mark">↓</span><span>30 FRAMES</span></div>
 </section>
 
+<div class="moving-strip" aria-hidden="true">
+  <div class="moving-strip-track">
+    <span>WEDDINGS</span><b>✦</b><span>PORTRAITS</span><b>✦</b><span>PRE-WEDDINGS</span><b>✦</b><span>FILMS</span><b>✦</b><span>PHOTOGRAPHS</span><b>✦</b><span>STORIES</span><b>✦</b>
+    <span>WEDDINGS</span><b>✦</b><span>PORTRAITS</span><b>✦</b><span>PRE-WEDDINGS</span><b>✦</b><span>FILMS</span><b>✦</b><span>PHOTOGRAPHS</span><b>✦</b><span>STORIES</span><b>✦</b>
+  </div>
+</div>
+
 <section class="intro" id="stories"><div class="intro-label">02 / STORIES</div><div class="intro-text"><p>Not every photograph needs a caption. Some only need a moment.</p><p class="muted">We photograph the in-between — the hands, glances, rituals and quiet seconds that make a wedding yours.</p></div></section>
 
 <section class="editorial-story">
