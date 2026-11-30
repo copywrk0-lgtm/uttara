@@ -1,155 +1,142 @@
-const photos = [...document.querySelectorAll('.photo')];
-const scatter = document.querySelector('.scatter');
-const hero = document.querySelector('.archive-hero');
+const photos=[...document.querySelectorAll('.photo')];
+const scatter=document.querySelector('.scatter');
+const hero=document.querySelector('.archive-hero');
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 
-// --- Interactive archive ---------------------------------------------------
-// The archive behaves like a loose table of prints: the cursor creates a
-// soft gravitational field rather than a rigid grid movement.
-let pointer = { x: 0, y: 0, active: false };
-let raf = null;
+/* ---------------- Archive interaction ---------------- */
+let pointer={x:0,y:0,active:false};
+let raf=0;
+let baseCenters=[];
 
-const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
-
-function updateArchive() {
-  raf = null;
-  if (!pointer.active || window.matchMedia('(pointer: coarse)').matches) return;
-
-  const rect = scatter.getBoundingClientRect();
-  const px = pointer.x;
-  const py = pointer.y;
-
-  photos.forEach((photo) => {
-    const r = photo.getBoundingClientRect();
-    const cx = r.left + r.width / 2 - rect.left;
-    const cy = r.top + r.height / 2 - rect.top;
-    const dx = cx - px;
-    const dy = cy - py;
-    const distance = Math.hypot(dx, dy);
-    const radius = Math.min(rect.width, rect.height) * 0.32;
-    const influence = clamp(1 - distance / radius, 0, 1);
-
-    if (!influence) {
-      photo.style.setProperty('--field-x', '0px');
-      photo.style.setProperty('--field-y', '0px');
-      photo.style.setProperty('--field-z', '0px');
-      photo.style.setProperty('--field-scale', '1');
+function cachePhotoCenters(){
+  const rect=scatter.getBoundingClientRect();
+  baseCenters=photos.map(photo=>{
+    const r=photo.getBoundingClientRect();
+    return {x:r.left+r.width/2-rect.left,y:r.top+r.height/2-rect.top};
+  });
+}
+function renderArchive(){
+  raf=0;
+  if(!pointer.active || matchMedia('(pointer: coarse)').matches) return;
+  const rect=scatter.getBoundingClientRect();
+  if(baseCenters.length!==photos.length) cachePhotoCenters();
+  photos.forEach((photo,i)=>{
+    const {x:cx,y:cy}=baseCenters[i];
+    const dx=cx-pointer.x,dy=cy-pointer.y;
+    const distance=Math.hypot(dx,dy);
+    const radius=Math.min(rect.width,rect.height)*.34;
+    const influence=clamp(1-distance/radius,0,1);
+    if(!influence){
+      photo.style.setProperty('--field-x','0px');
+      photo.style.setProperty('--field-y','0px');
+      photo.style.setProperty('--field-z','0px');
+      photo.style.setProperty('--field-scale','1');
       return;
     }
-
-    // Nearby prints make room for the cursor; the closest print comes forward.
-    const length = Math.max(distance, 1);
-    const awayX = dx / length;
-    const awayY = dy / length;
-    const push = influence * influence * 34;
-    const toward = influence * 7;
-
-    photo.style.setProperty('--field-x', `${awayX * push + (px - cx) / length * toward}px`);
-    photo.style.setProperty('--field-y', `${awayY * push + (py - cy) / length * toward}px`);
-    photo.style.setProperty('--field-z', `${influence * 90}px`);
-    photo.style.setProperty('--field-scale', `${1 + influence * 0.07}`);
+    const length=Math.max(distance,1);
+    const push=influence*influence*42;
+    photo.style.setProperty('--field-x',`${dx/length*push}px`);
+    photo.style.setProperty('--field-y',`${dy/length*push}px`);
+    photo.style.setProperty('--field-z',`${influence*110}px`);
+    photo.style.setProperty('--field-scale',`${1+influence*.1}`);
   });
 }
-
-scatter.addEventListener('pointermove', (event) => {
-  const rect = scatter.getBoundingClientRect();
-  pointer.x = event.clientX - rect.left;
-  pointer.y = event.clientY - rect.top;
-  pointer.active = true;
-  if (!raf) raf = requestAnimationFrame(updateArchive);
+function scheduleArchive(){if(!raf) raf=requestAnimationFrame(renderArchive);}
+scatter?.addEventListener('pointermove',e=>{
+  const r=scatter.getBoundingClientRect();
+  pointer={x:e.clientX-r.left,y:e.clientY-r.top,active:true};
+  scheduleArchive();
 });
-
-scatter.addEventListener('pointerleave', () => {
-  pointer.active = false;
-  photos.forEach((photo) => {
-    photo.style.setProperty('--field-x', '0px');
-    photo.style.setProperty('--field-y', '0px');
-    photo.style.setProperty('--field-z', '0px');
-    photo.style.setProperty('--field-scale', '1');
+scatter?.addEventListener('pointerleave',()=>{
+  pointer.active=false;
+  photos.forEach(p=>{
+    p.style.setProperty('--field-x','0px');
+    p.style.setProperty('--field-y','0px');
+    p.style.setProperty('--field-z','0px');
+    p.style.setProperty('--field-scale','1');
   });
 });
-
-// On touch devices, keep the archive composed rather than trying to emulate a mouse.
-photos.forEach((photo, index) => {
-  photo.addEventListener('click', () => {
-    openLightbox(`/images/wedding_${String(index + 1).padStart(2, '0')}.webp`, index + 1);
-  });
+window.addEventListener('resize',()=>{baseCenters=[];scheduleArchive();});
+window.addEventListener('load',()=>{
+  setTimeout(()=>{hero?.classList.add('archive-ready');cachePhotoCenters();},120);
 });
 
-// --- Lightbox ---------------------------------------------------------------
-const lb = document.querySelector('.lightbox');
-const lbImg = lb.querySelector('img');
-const lbCount = lb.querySelector('.lb-count');
+/* ---------------- One lightbox for the whole archive ---------------- */
+const lb=document.querySelector('.lightbox');
+const lbImg=lb?.querySelector('img');
+const lbCount=lb?.querySelector('.lb-count');
+const lbTitle=lb?.querySelector('.lb-title');
+const lbClose=lb?.querySelector('.close');
+const lbPrev=lb?.querySelector('.lb-prev');
+const lbNext=lb?.querySelector('.lb-next');
+const gallerySources=Array.from({length:30},(_,i)=>`/images/wedding_${String(i+1).padStart(2,'0')}.webp`);
+let currentIndex=0,lastFocused=null,touchStartX=0;
 
-function openLightbox(src, n) {
-  lbImg.src = src;
-  lbCount.textContent = `${String(n).padStart(2, '0')} / 30`;
-  lb.classList.add('open');
-  lb.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  lb.classList.remove('open');
-  lb.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-lb.querySelector('.close').addEventListener('click', closeLightbox);
-lb.addEventListener('click', (event) => {
-  if (event.target === lb) closeLightbox();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeLightbox();
-});
-
-// --- Film placeholders -----------------------------------------------------
-const films = [...document.querySelectorAll('.film')];
-films.forEach((film) => {
-  film.addEventListener('click', () => {
-    film.classList.add('selected');
-    const title = film.querySelector('.film-title')?.textContent || 'Film';
-    window.setTimeout(() => film.classList.remove('selected'), 550);
-    console.info(`${title}: video placeholder ready for replacement.`);
-  });
-});
-
-// --- Section reveals --------------------------------------------------------
-const revealEls = [
-  ...document.querySelectorAll('.intro,.editorial-story,.moving,.archive-grid,.fashion-story,.about,.contact')
-];
-
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add('in');
-  }),
-  { threshold: 0.08 }
-);
-revealEls.forEach((element) => io.observe(element));
-
-// Give the opening archive its own arrival beat before interaction begins.
-window.addEventListener('load', () => {
-  window.setTimeout(() => hero.classList.add('archive-ready'), 120);
-});
-
-/* --- Archive lightbox navigation --------------------------------------- */
-const allGalleryImages = Array.from(document.querySelectorAll('.grid img')).map(img => img.src);
-let currentLightboxIndex = 0;
-function openGalleryImage(index){
-  currentLightboxIndex = (index + allGalleryImages.length) % allGalleryImages.length;
-  lbImg.src = allGalleryImages[currentLightboxIndex];
-  lbCount.textContent = `${String(currentLightboxIndex + 1).padStart(2,'0')} / ${String(allGalleryImages.length).padStart(2,'0')}`;
-  lb.querySelector('.lb-title').textContent = 'SELECTED WORK';
+function openLightbox(index,title='WEDDINGS'){
+  currentIndex=(index+gallerySources.length)%gallerySources.length;
+  lbImg.src=gallerySources[currentIndex];
+  lbImg.alt=`Wedding photograph ${currentIndex+1}`;
+  lbCount.textContent=`${String(currentIndex+1).padStart(2,'0')} / 30`;
+  lbTitle.textContent=title;
   lb.classList.add('open');
   lb.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
+  lastFocused=document.activeElement;
+  lbClose?.focus();
 }
-document.querySelectorAll('.grid figure').forEach((figure,index)=>{
-  figure.addEventListener('click',()=>openGalleryImage(index));
+function closeLightbox(){
+  lb.classList.remove('open');
+  lb.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  lastFocused?.focus?.();
+}
+function bindGalleryImage(img){
+  const match=img.src.match(/wedding_(\d+)\.webp/);
+  if(!match) return;
+  const index=Number(match[1])-1;
+  img.closest('figure')?.setAttribute('tabindex','0');
+  img.closest('figure')?.setAttribute('role','button');
+  img.closest('figure')?.setAttribute('aria-label','Open photograph');
+  const target=img.closest('figure')||img;
+  target.addEventListener('click',()=>openLightbox(index));
+  target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ') {e.preventDefault();openLightbox(index);}});
+}
+photos.forEach((photo,i)=>photo.addEventListener('click',()=>openLightbox(i)));
+document.querySelectorAll('.story-grid img,.story-bottom img,.grid img,.fashion-stack img').forEach(bindGalleryImage);
+
+lbClose?.addEventListener('click',closeLightbox);
+lbPrev?.addEventListener('click',()=>openLightbox(currentIndex-1,lbTitle.textContent));
+lbNext?.addEventListener('click',()=>openLightbox(currentIndex+1,lbTitle.textContent));
+lb?.addEventListener('click',e=>{if(e.target===lb) closeLightbox();});
+lb?.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});
+lb?.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>45) openLightbox(currentIndex+(dx<0?1:-1),lbTitle.textContent);
+},{passive:true});
+
+document.addEventListener('keydown',e=>{
+  if(!lb?.classList.contains('open')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') openLightbox(currentIndex-1,lbTitle.textContent);
+  if(e.key==='ArrowRight') openLightbox(currentIndex+1,lbTitle.textContent);
+  if(e.key==='Tab'){
+    const focusables=[lbClose,lbPrev,lbNext].filter(Boolean);
+    if(focusables.length && (e.shiftKey && document.activeElement===focusables[0] || !e.shiftKey && document.activeElement===focusables[focusables.length-1])){
+      e.preventDefault();focusables[e.shiftKey?focusables.length-1:0].focus();
+    }
+  }
 });
-document.querySelector('.lb-prev').addEventListener('click',()=>openGalleryImage(currentLightboxIndex-1));
-document.querySelector('.lb-next').addEventListener('click',()=>openGalleryImage(currentLightboxIndex+1));
-document.addEventListener('keydown',(event)=>{
-  if(!lb.classList.contains('open')) return;
-  if(event.key==='ArrowLeft') openGalleryImage(currentLightboxIndex-1);
-  if(event.key==='ArrowRight') openGalleryImage(currentLightboxIndex+1);
+
+/* ---------------- Film cards ---------------- */
+document.querySelectorAll('.film').forEach(film=>{
+  film.addEventListener('click',()=>{
+    film.classList.toggle('selected');
+  });
 });
+
+/* ---------------- Scroll reveals ---------------- */
+const revealEls=[...document.querySelectorAll('.intro,.editorial-story,.moving,.archive-grid,.fashion-story,.about,.contact')];
+const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting) entry.target.classList.add('in');
+}),{threshold:.08});
+revealEls.forEach(el=>io.observe(el));
