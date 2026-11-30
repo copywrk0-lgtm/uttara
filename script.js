@@ -132,6 +132,7 @@ const filmLightbox=document.querySelector('.film-lightbox');
 const filmLightboxVideo=filmLightbox?.querySelector('video');
 const filmLightboxTitle=filmLightbox?.querySelector('.film-lightbox-title');
 const filmClose=filmLightbox?.querySelector('.film-close');
+
 function openFilm(film){
   const src=film.dataset.video;
   if(!src||!filmLightboxVideo)return;
@@ -151,31 +152,31 @@ function closeFilm(){
   filmLightbox.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
 }
+
 document.querySelectorAll('.film').forEach(film=>{
   const video=film.querySelector('.film-video');
-  const setLoading=(loading)=>{
-    film.classList.toggle('is-loading',loading);
-    film.classList.toggle('is-ready',!loading);
-  };
-  setLoading(true);
-
-  video?.addEventListener('loadeddata',()=>setLoading(false),{once:true});
-  video?.addEventListener('canplay',()=>setLoading(false));
-  video?.addEventListener('playing',()=>setLoading(false));
-  video?.addEventListener('waiting',()=>setLoading(true));
-  video?.addEventListener('stalled',()=>setLoading(true));
-  video?.addEventListener('error',()=>setLoading(false));
-
-  const start=()=>{
-    if(!video) return;
+  if(!video)return;
+  const enter=()=>{
     video.muted=true;
-    const promise=video.play();
-    if(promise?.catch) promise.catch(()=>setLoading(false));
+    film.classList.add('is-playing');
+    const p=video.play();
+    p?.catch?.(()=>film.classList.remove('is-playing'));
   };
-
-  start();
-  film.addEventListener('mouseenter',start,{passive:true});
+  const leave=()=>{
+    video.pause();
+    video.currentTime=0;
+    film.classList.remove('is-playing');
+  };
+  film.addEventListener('mouseenter',enter);
+  film.addEventListener('mouseleave',leave);
+  film.addEventListener('touchstart',()=>{
+    if(film.classList.contains('is-playing')) leave();
+    else enter();
+  },{passive:true});
   film.addEventListener('click',()=>openFilm(film));
+  video.addEventListener('playing',()=>film.classList.add('is-ready'));
+  video.addEventListener('waiting',()=>film.classList.add('is-loading'));
+  video.addEventListener('canplay',()=>film.classList.remove('is-loading'));
 });
 filmClose?.addEventListener('click',closeFilm);
 filmLightbox?.addEventListener('click',e=>{if(e.target===filmLightbox)closeFilm();});
@@ -183,25 +184,38 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&filmLightbox?.class
 
 /* ---------------- Enquiry form ---------------- */
 const enquiryForm=document.querySelector('#enquiry-form');
-enquiryForm?.addEventListener('submit',e=>{
+enquiryForm?.addEventListener('submit',async e=>{
   e.preventDefault();
-  const data=new FormData(enquiryForm);
-  const name=(data.get('name')||'').toString().trim();
-  const contact=(data.get('contact')||'').toString().trim();
-  const date=(data.get('date')||'').toString().trim();
-  const location=(data.get('location')||'').toString().trim();
-  const message=(data.get('message')||'').toString().trim();
-  const subject=encodeURIComponent(`Photography enquiry — ${name}`);
-  const body=encodeURIComponent(
-`Name: ${name}
-Email / Phone: ${contact}
-Date: ${date || 'Not decided'}
-Location: ${location || 'Not decided'}
+  const button=enquiryForm.querySelector('button');
+  const note=enquiryForm.querySelector('.sent-note');
+  if(button) button.disabled=true;
+  if(note) note.textContent='SENDING…';
 
-Story:
-${message || '—'}`
-  );
-  window.location.href=`mailto:hello@uttarakarnatakaphotography.com?subject=${subject}&body=${body}`;
+  const data=new FormData(enquiryForm);
+  const payload={
+    name:String(data.get('name')||'').trim(),
+    email:String(data.get('email')||'').trim(),
+    date:String(data.get('date')||'').trim(),
+    event:String(data.get('event')||'').trim(),
+    location:String(data.get('location')||'').trim(),
+    message:String(data.get('message')||'').trim()
+  };
+
+  try{
+    const response=await fetch('/api/enquiry',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    if(!response.ok) throw new Error('Submission failed');
+    enquiryForm.reset();
+    if(note) note.textContent='Thanks — your enquiry has been sent.';
+    enquiryForm.classList.add('is-sent');
+  }catch{
+    if(note) note.textContent='Could not send right now. Please try again.';
+  }finally{
+    if(button) button.disabled=false;
+  }
 });
 
 /* ---------------- Scroll reveals ---------------- */
@@ -214,12 +228,29 @@ revealEls.forEach(el=>io.observe(el));
 
 /* ---------------- Wedding Riwaz camera-screen entrance ---------------- */
 (() => {
-  const preloader = document.querySelector('.camera-preloader-v2');
-  if (!preloader) return;
-  const finish = () => {
-    preloader.classList.add('is-done');
-    window.setTimeout(() => preloader.remove(), 1250);
-  };
-  window.setTimeout(finish, 2150);
-  window.addEventListener('pagehide', () => window.clearTimeout(), {once:true});
+  const preloader=document.querySelector('.camera-preloader-v2');
+  if(!preloader)return;
+  const critical=['/images/wedding_01.webp','/images/wedding_03.webp','/images/wedding_14.webp','/images/wedding_15.webp'];
+  const loadImage=src=>new Promise(resolve=>{
+    const img=new Image();
+    img.onload=resolve;
+    img.onerror=resolve;
+    img.src=src;
+  });
+  let cancelled=false;
+  const started=performance.now();
+  Promise.all(critical.map(loadImage)).then(()=>{
+    const elapsed=performance.now()-started;
+    const wait=Math.max(0,1200-elapsed);
+    window.setTimeout(()=>{
+      if(cancelled)return;
+      preloader.classList.add('flash');
+      window.setTimeout(()=>{
+        if(cancelled)return;
+        preloader.classList.add('is-done');
+      },480);
+      window.setTimeout(()=>preloader.remove(),1250);
+    },wait);
+  });
+  window.addEventListener('pagehide',()=>{cancelled=true},{once:true});
 })();
