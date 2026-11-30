@@ -35,3 +35,17 @@ body{font-family:'DM Sans',Arial,sans-serif}
   .contact-link{font-size:clamp(38px,12vw,58px);line-height:.88}
   .contact-bottom{font-size:8px}
 }
+
+/* Original film integration */
+.film{padding:0;display:block;text-align:left}
+.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;opacity:.88;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .5s ease,filter .5s ease}
+.film:hover .film-video{transform:scale(1.025);opacity:1;filter:saturate(1.04)}
+.film:before{z-index:1}.film:after{z-index:2}
+.film .film-no,.film .film-title,.film .film-status,.film .play{z-index:4}
+.film-status{position:absolute;right:20px;bottom:24px;font-size:7px;letter-spacing:.16em;color:#d0cec5}
+.film .play{z-index:5;border:1px solid rgba(232,226,215,.55);background:rgba(20,20,18,.12);color:#e8e2d7;cursor:pointer}
+.film-lightbox{position:fixed;inset:0;background:rgba(8,8,7,.97);z-index:120;display:none;align-items:center;justify-content:center;padding:5vh 5vw}
+.film-lightbox.open{display:flex}.film-lightbox video{width:min(92vw,1500px);height:min(86vh,850px);object-fit:contain;background:#000}
+.film-close{position:absolute;right:28px;top:20px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer;z-index:3}
+.film-lightbox-title{position:absolute;left:30px;bottom:24px;color:#fff;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:800px){.film{width:72vw;height:57vw}.film-status{font-size:6px;right:14px;bottom:18px}.film-lightbox{padding:5vh 0}.film-lightbox video{width:100vw;height:auto;max-height:82vh}.film-close{right:16px;top:12px}}
