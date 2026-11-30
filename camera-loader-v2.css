@@ -1,22 +1,274 @@
-/* Camera-screen entrance — v2 */
-.camera-preloader-v2{position:fixed;inset:0;z-index:10001;background:#030303;color:#f1eee7;display:grid;place-items:center;opacity:1;visibility:visible;pointer-events:auto;overflow:hidden;transition:opacity .6s ease,visibility .6s ease}
+/* UK PHOTO — camera-screen loader
+   Inspired by the Wedding Riwaz CameraIntro sequence:
+   black camera screen → viewfinder → focus lock → exposure meter → HOLD STILL → flash.
+*/
+.camera-preloader-v2{
+  position:fixed;
+  inset:0;
+  z-index:10001;
+  width:100%;
+  height:100svh;
+  background:#020202;
+  color:#f1eee7;
+  display:block;
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  overflow:hidden;
+  transition:opacity .55s cubic-bezier(.4,0,.2,1),visibility .55s;
+}
 .camera-preloader-v2.is-done{opacity:0;visibility:hidden;pointer-events:none}
-.camera-preloader-v2 .cp-frame{position:relative;width:min(92vw,1500px);height:min(88vh,900px);border:1px solid rgba(241,238,231,.18)}
-.camera-preloader-v2 .cp-corner{position:absolute;width:70px;height:70px;border-color:rgba(241,238,231,.7);border-style:solid}
-.camera-preloader-v2 .cp-corner.tl{left:0;top:0;border-width:1px 0 0 1px}.camera-preloader-v2 .cp-corner.tr{right:0;top:0;border-width:1px 1px 0 0}.camera-preloader-v2 .cp-corner.bl{left:0;bottom:0;border-width:0 0 1px 1px}.camera-preloader-v2 .cp-corner.br{right:0;bottom:0;border-width:0 1px 1px 0}
-.camera-preloader-v2 .cp-top,.camera-preloader-v2 .cp-bottom{position:absolute;left:28px;right:28px;display:flex;align-items:center;justify-content:space-between;font:500 8px/1 'DM Sans',sans-serif;letter-spacing:.25em;color:rgba(241,238,231,.56);text-transform:uppercase}
-.camera-preloader-v2 .cp-top{top:25px}.camera-preloader-v2 .cp-bottom{bottom:25px}
-.camera-preloader-v2 .cp-center{position:absolute;inset:0;display:grid;place-items:center}
-.camera-preloader-v2 .cp-focus{width:230px;height:230px;position:relative}
-.camera-preloader-v2 .cp-focus span{position:absolute;width:64px;height:64px;border-color:rgba(241,238,231,.72);border-style:solid}
-.camera-preloader-v2 .cp-focus .a{top:0;left:0;border-width:1px 0 0 1px}.camera-preloader-v2 .cp-focus .b{top:0;right:0;border-width:1px 1px 0 0}.camera-preloader-v2 .cp-focus .c{bottom:0;left:0;border-width:0 0 1px 1px}.camera-preloader-v2 .cp-focus .d{bottom:0;right:0;border-width:0 1px 1px 0}
-.camera-preloader-v2 .cp-focus:before,.camera-preloader-v2 .cp-focus:after{content:'';position:absolute;background:rgba(241,238,231,.25)}
-.camera-preloader-v2 .cp-focus:before{width:1px;height:30px;left:50%;top:0}.camera-preloader-v2 .cp-focus:after{height:1px;width:30px;left:0;top:50%}
-.camera-preloader-v2 .cp-meter{position:absolute;left:50%;top:calc(50% + 155px);transform:translateX(-50%);display:flex;align-items:end;gap:6px;height:22px}
-.camera-preloader-v2 .cp-meter i{display:block;width:2px;background:#77766f;height:7px;opacity:.55}.camera-preloader-v2 .cp-meter i:nth-child(2),.camera-preloader-v2 .cp-meter i:nth-child(6){height:11px}.camera-preloader-v2 .cp-meter i:nth-child(3),.camera-preloader-v2 .cp-meter i:nth-child(5){height:15px}.camera-preloader-v2 .cp-meter i:nth-child(4){height:22px;background:#9b3a3a;opacity:.95}
-.camera-preloader-v2 .cp-title{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font:400 clamp(42px,6vw,82px)/.8 'Cormorant Garamond',serif;letter-spacing:.03em;text-align:center;white-space:nowrap}.camera-preloader-v2 .cp-title small{display:block;margin-top:10px;font:500 7px/1 'DM Sans',sans-serif;letter-spacing:.4em;color:rgba(241,238,231,.5)}
-.camera-preloader-v2 .cp-progress{position:absolute;left:28px;right:28px;bottom:62px;height:1px;background:rgba(241,238,231,.14)}.camera-preloader-v2 .cp-progress span{display:block;height:100%;width:0;background:#f1eee7;transition:width .15s linear}
-.camera-preloader-v2 .cp-percent{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
-.camera-preloader-v2 .cp-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.camera-preloader-v2.flash .cp-flash{animation:cp-flash .48s ease-out forwards}
-@keyframes cp-flash{0%{opacity:0}10%{opacity:1}25%{opacity:.85}55%{opacity:.12}100%{opacity:0}}
-@media(max-width:800px){.camera-preloader-v2 .cp-frame{width:94vw;height:86vh}.camera-preloader-v2 .cp-corner{width:44px;height:44px}.camera-preloader-v2 .cp-top,.camera-preloader-v2 .cp-bottom{left:18px;right:18px;font-size:7px}.camera-preloader-v2 .cp-focus{width:150px;height:150px}.camera-preloader-v2 .cp-focus span{width:44px;height:44px}.camera-preloader-v2 .cp-meter{top:calc(50% + 105px)}.camera-preloader-v2 .cp-title{bottom:14%;font-size:48px}.camera-preloader-v2 .cp-progress{left:18px;right:18px;bottom:52px}}
+
+.camera-preloader-v2 .cp-frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255,255,255,.035), transparent 25%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(0,0,0,.42) 100%),
+    #020202;
+}
+
+/* Very subtle camera-screen texture. */
+.camera-preloader-v2 .cp-frame:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:100% 4px;
+  opacity:.12;
+  pointer-events:none;
+}
+
+.camera-preloader-v2 .cp-corner{
+  position:absolute;
+  width:clamp(34px,5vw,72px);
+  height:clamp(34px,5vw,72px);
+  border-color:rgba(241,238,231,.58);
+  border-style:solid;
+  opacity:0;
+  animation:cp-corners-in .28s .12s ease-out forwards;
+}
+.camera-preloader-v2 .cp-corner.tl{left:clamp(22px,5vw,72px);top:clamp(22px,5vw,64px);border-width:1px 0 0 1px}
+.camera-preloader-v2 .cp-corner.tr{right:clamp(22px,5vw,72px);top:clamp(22px,5vw,64px);border-width:1px 1px 0 0}
+.camera-preloader-v2 .cp-corner.bl{left:clamp(22px,5vw,72px);bottom:clamp(22px,5vw,64px);border-width:0 0 1px 1px}
+.camera-preloader-v2 .cp-corner.br{right:clamp(22px,5vw,72px);bottom:clamp(22px,5vw,64px);border-width:0 1px 1px 0}
+
+.camera-preloader-v2 .cp-top,
+.camera-preloader-v2 .cp-bottom{
+  position:absolute;
+  left:clamp(28px,5vw,76px);
+  right:clamp(28px,5vw,76px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font:500 7px/1 'DM Sans',sans-serif;
+  letter-spacing:.24em;
+  color:rgba(241,238,231,.46);
+  text-transform:uppercase;
+  opacity:0;
+  animation:cp-meta-in .35s .2s ease-out forwards;
+}
+.camera-preloader-v2 .cp-top{top:clamp(28px,5vw,64px)}
+.camera-preloader-v2 .cp-bottom{bottom:clamp(28px,5vw,64px)}
+
+.camera-preloader-v2 .cp-center{
+  position:absolute;
+  left:50%;
+  top:45%;
+  width:1px;
+  height:1px;
+  transform:translate(-50%,-50%);
+}
+
+.camera-preloader-v2 .cp-focus{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:clamp(128px,16vw,220px);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%) scale(1.22);
+  opacity:0;
+  animation:cp-focus-lock .62s .35s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.camera-preloader-v2 .cp-focus span{
+  position:absolute;
+  width:30%;
+  height:30%;
+  border-color:rgba(241,238,231,.78);
+  border-style:solid;
+}
+.camera-preloader-v2 .cp-focus .a{top:0;left:0;border-width:1px 0 0 1px}
+.camera-preloader-v2 .cp-focus .b{top:0;right:0;border-width:1px 1px 0 0}
+.camera-preloader-v2 .cp-focus .c{bottom:0;left:0;border-width:0 0 1px 1px}
+.camera-preloader-v2 .cp-focus .d{bottom:0;right:0;border-width:0 1px 1px 0}
+
+.camera-preloader-v2 .cp-focus:before,
+.camera-preloader-v2 .cp-focus:after{
+  content:"";
+  position:absolute;
+  background:rgba(241,238,231,.32);
+}
+.camera-preloader-v2 .cp-focus:before{
+  width:1px;
+  height:22px;
+  left:50%;
+  top:-30px;
+}
+.camera-preloader-v2 .cp-focus:after{
+  width:22px;
+  height:1px;
+  left:-30px;
+  top:50%;
+}
+
+.camera-preloader-v2 .cp-focus:global{} /* harmless marker for source readability */
+
+.camera-preloader-v2 .cp-meter{
+  position:absolute;
+  left:50%;
+  top:calc(45% + clamp(88px,11vw,150px));
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(4px,.7vw,8px);
+  height:20px;
+  opacity:0;
+  animation:cp-meter-in .35s .88s ease-out forwards;
+}
+.camera-preloader-v2 .cp-meter i{
+  display:block;
+  width:1px;
+  height:6px;
+  background:rgba(241,238,231,.55);
+}
+.camera-preloader-v2 .cp-meter i:nth-child(2),
+.camera-preloader-v2 .cp-meter i:nth-child(6){height:9px}
+.camera-preloader-v2 .cp-meter i:nth-child(3),
+.camera-preloader-v2 .cp-meter i:nth-child(5){height:13px}
+.camera-preloader-v2 .cp-meter i:nth-child(4){
+  height:20px;
+  background:#8f3940;
+  box-shadow:0 0 12px rgba(143,57,64,.38);
+  animation:cp-meter-pulse .55s 1.05s ease-in-out infinite alternate;
+}
+
+.camera-preloader-v2 .cp-title{
+  position:absolute;
+  left:50%;
+  bottom:clamp(92px,13vh,142px);
+  transform:translate(-50%,10px);
+  width:100%;
+  text-align:center;
+  opacity:0;
+  animation:cp-title-in .48s .72s cubic-bezier(.16,1,.3,1) forwards;
+  white-space:nowrap;
+  font:400 clamp(30px,4.2vw,58px)/.9 'Cormorant Garamond',serif;
+  letter-spacing:.09em;
+}
+.camera-preloader-v2 .cp-title small{
+  display:block;
+  margin-top:10px;
+  font:500 6px/1 'DM Sans',sans-serif;
+  letter-spacing:.36em;
+  color:rgba(241,238,231,.43);
+}
+
+.camera-preloader-v2 .cp-progress{
+  position:absolute;
+  left:50%;
+  bottom:clamp(68px,9vh,100px);
+  width:min(260px,32vw);
+  height:1px;
+  transform:translateX(-50%);
+  background:rgba(241,238,231,.16);
+}
+.camera-preloader-v2 .cp-progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:rgba(241,238,231,.78);
+  transition:width .15s linear;
+}
+.camera-preloader-v2 .cp-percent{
+  position:absolute;
+  right:clamp(28px,5vw,76px);
+  bottom:clamp(28px,5vw,64px);
+  min-width:34px;
+  text-align:right;
+  font:500 7px/1 'DM Sans',sans-serif;
+  letter-spacing:.16em;
+  color:rgba(241,238,231,.46);
+  font-variant-numeric:tabular-nums;
+}
+
+.camera-preloader-v2 .cp-flash{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  background:#fff;
+  opacity:0;
+  pointer-events:none;
+}
+.camera-preloader-v2.flash .cp-flash{animation:cp-flash .58s cubic-bezier(.16,.7,.25,1) forwards}
+
+@keyframes cp-corners-in{
+  from{opacity:0;transform:scale(.96)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes cp-meta-in{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cp-focus-lock{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(1.25);filter:blur(2px)}
+  55%{opacity:.72;transform:translate(-50%,-50%) scale(.92);filter:blur(0)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes cp-meter-in{
+  from{opacity:0;transform:translateX(-50%) translateY(8px)}
+  to{opacity:.72;transform:translateX(-50%) translateY(0)}
+}
+@keyframes cp-meter-pulse{
+  from{opacity:.65}
+  to{opacity:1}
+}
+@keyframes cp-title-in{
+  from{opacity:0;transform:translate(-50%,12px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+@keyframes cp-flash{
+  0%{opacity:0}
+  8%{opacity:1}
+  19%{opacity:.92}
+  38%{opacity:.18}
+  100%{opacity:0}
+}
+
+@media(max-width:800px){
+  .camera-preloader-v2 .cp-center{top:44%}
+  .camera-preloader-v2 .cp-title{
+    bottom:clamp(86px,14vh,120px);
+    font-size:clamp(27px,8vw,42px);
+  }
+  .camera-preloader-v2 .cp-title small{font-size:5.5px;letter-spacing:.32em}
+  .camera-preloader-v2 .cp-progress{width:min(220px,48vw);bottom:62px}
+  .camera-preloader-v2 .cp-percent{bottom:clamp(28px,5vw,46px)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .camera-preloader-v2,
+  .camera-preloader-v2 .cp-corner,
+  .camera-preloader-v2 .cp-top,
+  .camera-preloader-v2 .cp-bottom,
+  .camera-preloader-v2 .cp-focus,
+  .camera-preloader-v2 .cp-meter,
+  .camera-preloader-v2 .cp-title{
+    animation-duration:.001ms!important;
+    animation-delay:0ms!important;
+  }
+}
