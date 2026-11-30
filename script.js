@@ -130,3 +130,26 @@ revealEls.forEach((element) => io.observe(element));
 window.addEventListener('load', () => {
   window.setTimeout(() => hero.classList.add('archive-ready'), 120);
 });
+
+/* --- Archive lightbox navigation --------------------------------------- */
+const allGalleryImages = Array.from(document.querySelectorAll('.grid img')).map(img => img.src);
+let currentLightboxIndex = 0;
+function openGalleryImage(index){
+  currentLightboxIndex = (index + allGalleryImages.length) % allGalleryImages.length;
+  lbImg.src = allGalleryImages[currentLightboxIndex];
+  lbCount.textContent = `${String(currentLightboxIndex + 1).padStart(2,'0')} / ${String(allGalleryImages.length).padStart(2,'0')}`;
+  lb.querySelector('.lb-title').textContent = 'SELECTED WORK';
+  lb.classList.add('open');
+  lb.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+document.querySelectorAll('.grid figure').forEach((figure,index)=>{
+  figure.addEventListener('click',()=>openGalleryImage(index));
+});
+document.querySelector('.lb-prev').addEventListener('click',()=>openGalleryImage(currentLightboxIndex-1));
+document.querySelector('.lb-next').addEventListener('click',()=>openGalleryImage(currentLightboxIndex+1));
+document.addEventListener('keydown',(event)=>{
+  if(!lb.classList.contains('open')) return;
+  if(event.key==='ArrowLeft') openGalleryImage(currentLightboxIndex-1);
+  if(event.key==='ArrowRight') openGalleryImage(currentLightboxIndex+1);
+});
