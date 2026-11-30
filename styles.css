@@ -129,3 +129,29 @@ body.preloader-done .preloader-inner{
   .site-preloader,.preloader-inner{transition:none}
   .preloader-line span{animation:none;width:100%}
 }
+
+
+/* --- Remove browser media UI from cinematic film cards ----------------- */
+.film-video::-webkit-media-controls,
+.film-video::-webkit-media-controls-panel,
+.film-video::-webkit-media-controls-play-button,
+.film-video::-webkit-media-controls-start-playback-button,
+.film-video::-webkit-media-controls-overlay-play-button{
+  display:none !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+}
+.film-video{
+  -webkit-appearance:none;
+  appearance:none;
+  pointer-events:none;
+}
+
+/* Keep the film card's own visual layer above the video. */
+.film-loader{z-index:6!important}
+.film:after{z-index:2!important}
+.film .film-no,.film .film-title,.film .film-status{z-index:7!important}
+
+/* Make the page entrance unmistakably visible. */
+.site-preloader{display:grid!important;opacity:1!important;visibility:visible!important}
+body.preloader-done .site-preloader{opacity:0!important;visibility:hidden!important}
