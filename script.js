@@ -234,7 +234,9 @@ revealEls.forEach(el=>io.observe(el));
     finished = true;
     setProgress(100);
     const wait = Math.max(0, minimumVisible - (performance.now() - started));
-    window.setTimeout(() => {
+    window.setTimeout(async () => {
+      preloader.classList.add('flash');
+      await new Promise(resolve => setTimeout(resolve, 520));
       document.body.classList.add('preloader-done');
       window.setTimeout(() => preloader.remove(), 850);
     }, wait);
