@@ -191,33 +191,24 @@ revealEls.forEach(el=>io.observe(el));
 
 /* ---------------- Cinematic page preloader ---------------- */
 (() => {
-  const done = () => {
-    document.body.classList.add('preloader-done');
-    window.setTimeout(() => {
-      document.querySelector('.site-preloader')?.remove();
-    }, 1000);
-  };
+  const preloader = document.querySelector('.site-preloader');
+  if (!preloader) return;
 
-  // Match the reference's quiet full-screen hold, but never leave visitors
-  // waiting on a large video download.
-  const minTime = 1500;
   const started = performance.now();
-  const firstFilm = document.querySelector('.film-video');
+  const minimumVisible = 2600;
+  let finished = false;
 
-  const finish = () => {
-    const elapsed = performance.now() - started;
-    window.setTimeout(done, Math.max(0, minTime - elapsed));
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    const wait = Math.max(0, minimumVisible - (performance.now() - started));
+    window.setTimeout(() => {
+      document.body.classList.add('preloader-done');
+      window.setTimeout(() => preloader.remove(), 1000);
+    }, wait);
   };
 
-  if (firstFilm) {
-    if (firstFilm.readyState >= 2) {
-      finish();
-    } else {
-      firstFilm.addEventListener('loadeddata', finish, { once:true });
-      firstFilm.addEventListener('error', finish, { once:true });
-      window.setTimeout(finish, 3200);
-    }
-  } else {
-    window.setTimeout(done, minTime);
-  }
+  // The entrance is intentionally independent of film download speed.
+  // Heavy 57–118 MB films must never block the site indefinitely.
+  window.setTimeout(done, minimumVisible);
 })();
