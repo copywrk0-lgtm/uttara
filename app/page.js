@@ -40,7 +40,7 @@ export default function Home() {
   <div class="moving-head"><div><p class="eyebrow">03 / MOVING MEMORIES</p><h2>Films, <em>in motion.</em></h2></div><p class="moving-note">Three moments, kept moving.<br>Muted previews · sound on in the film viewer.</p></div>
   <div class="film-stage">
     <button class="film f1" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" data-film="THE CEREMONY">
-      <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" muted loop playsinline autoplay preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback"></video>
+      <video class="film-video" src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback"></video>
       <span class="film-shade"></span><span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span><span class="film-no">01</span><span class="film-title">THE CEREMONY</span>
     </button>
     <button class="film f2" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4" data-film="THE BRIDE">
