@@ -6,7 +6,7 @@
 <title>Uttara Karnataka Photography — Stories in Frames</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261130-reference-v2"><link rel="stylesheet" href="/camera-loader-v2.css?v=20261130-camera-v3"><link rel="stylesheet" href="/reference-overrides.css?v=20261130-strip-v1">
+<link rel="stylesheet" href="/styles.css?v=20261130-reference-v3"><link rel="stylesheet" href="/camera-loader-v2.css?v=20261130-camera-v4"><link rel="stylesheet" href="/reference-overrides.css?v=20261130-strip-v2">
 </head>
 <body>
 <div class="camera-preloader-v2" aria-hidden="true">
@@ -57,17 +57,17 @@
   <div class="ref-films-head"><span>02 / FILMS</span><h2>Films, <i>in motion.</i></h2><p>Moving images for the moments that deserve more than a still.</p></div>
   <div class="film-cards">
     <article class="film film-card fc-1" data-film="THE CEREMONY" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4">
-      <video class="film-video" autoplay loop muted playsinline preload="metadata" controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" type="video/mp4"></video>
+      <video class="film-video" muted loop playsinline preload="metadata" poster="/images/wedding_14.webp" controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4" type="video/mp4"></video>
       <span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span>
       <span class="film-no">01</span><span class="film-title">THE CEREMONY</span><em>UK PHOTOGRAPHY AND FILMS</em>
     </article>
     <article class="film film-card fc-2" data-film="THE BRIDE" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4">
-      <video class="film-video" autoplay loop muted playsinline preload="metadata" controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4" type="video/mp4"></video>
+      <video class="film-video" muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4" type="video/mp4"></video>
       <span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span>
       <span class="film-no">02</span><span class="film-title">THE BRIDE</span><em>UK PHOTOGRAPHY AND FILMS</em>
     </article>
     <article class="film film-card fc-3" data-film="AFTER DARK" data-video="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4">
-      <video class="film-video" autoplay loop muted playsinline preload="metadata" poster="/images/wedding_03.webp" controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4" type="video/mp4"></video>
+      <video class="film-video" muted loop playsinline preload="metadata" poster="/images/wedding_03.webp" controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture><source src="https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4" type="video/mp4"></video>
       <span class="film-loader" aria-hidden="true"><span class="film-loader-ring"></span><span>LOADING FILM</span></span>
       <span class="film-no">03</span><span class="film-title">AFTER DARK</span><em>UK PHOTOGRAPHY AND FILMS</em>
     </article>
@@ -99,12 +99,13 @@
   <div class="ref-contact-head"><span>05 / LET'S MAKE SOMETHING</span><h2>Tell us about<br><i>your day.</i></h2></div>
   <form class="ref-form enquiry-form" id="enquiry-form">
     <label>YOUR NAME<input name="name" required placeholder="Your name"></label>
-    <label>EMAIL / PHONE<input name="contact" required placeholder="Email or phone"></label>
-    <label>DATE<input name="date" placeholder="DD / MM / YYYY"></label>
+    <label>EMAIL<input name="email" type="email" required placeholder="you@example.com"></label>
+    <label>DATE<input name="date" type="date"></label>
+    <label>EVENT<select name="event" required><option value="" disabled selected>Select one</option><option>Wedding</option><option>Pre-wedding</option><option>Portrait</option><option>Films</option><option>Other</option></select></label>
     <label>LOCATION<input name="location" placeholder="City / venue"></label>
     <label class="form-wide">TELL US A LITTLE MORE<textarea name="message" rows="4" placeholder="What are you planning?"></textarea></label>
     <button type="submit">SEND ENQUIRY <span>↗</span></button>
-    <small class="sent-note">We'll reply to your enquiry by email or phone.</small>
+    <small class="sent-note" aria-live="polite">We'll reply to your enquiry by email.</small>
   </form>
 </section>
 
@@ -119,5 +120,5 @@
   <div class="lb-meta"><span class="lb-count">01 / 30</span><span>WEDDINGS</span><span class="lb-title">ARCHIVE</span></div>
 </div>
 <div class="film-lightbox" aria-hidden="true"><button class="film-close" aria-label="Close film">×</button><video controls playsinline preload="metadata"></video><div class="film-lightbox-title"></div></div>
-<script src="/script.js?v=20261130-reference-v2"></script><script src="/camera-loader-v2.js?v=20261130-camera-v3"></script>
+<script src="/script.js?v=20261130-reference-v3"></script><script src="/camera-loader-v2.js?v=20261130-camera-v4"></script>
 </body></html>
