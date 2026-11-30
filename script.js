@@ -212,52 +212,14 @@ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
 revealEls.forEach(el=>io.observe(el));
 
 
-/* ---------------- Cinematic page preloader ---------------- */
+/* ---------------- Wedding Riwaz camera-screen entrance ---------------- */
 (() => {
-  const preloader = document.querySelector('.site-preloader');
+  const preloader = document.querySelector('.camera-preloader-v2');
   if (!preloader) return;
-  const line = preloader.querySelector('.preloader-line span');
-  const percent = preloader.querySelector('.preloader-percent');
-  const heroImages = [...document.querySelectorAll('.archive-hero img')];
-  const started = performance.now();
-  const minimumVisible = 900;
-  let finished = false;
-
-  const setProgress = value => {
-    const v = Math.round(Math.max(0, Math.min(100, value)));
-    if (line) line.style.width = v + '%';
-    if (percent) percent.textContent = v + '%';
-  };
-
   const finish = () => {
-    if (finished) return;
-    finished = true;
-    setProgress(100);
-    const wait = Math.max(0, minimumVisible - (performance.now() - started));
-    window.setTimeout(async () => {
-      preloader.classList.add('flash');
-      await new Promise(resolve => setTimeout(resolve, 520));
-      document.body.classList.add('preloader-done');
-      window.setTimeout(() => preloader.remove(), 850);
-    }, wait);
+    preloader.classList.add('is-done');
+    window.setTimeout(() => preloader.remove(), 1250);
   };
-
-  let loaded = heroImages.filter(img => img.complete && img.naturalWidth > 0).length;
-  const total = Math.max(heroImages.length, 1);
-  setProgress((loaded / total) * 70);
-
-  const markLoaded = () => {
-    loaded += 1;
-    setProgress((loaded / total) * 70);
-    if (loaded >= total) finish();
-  };
-
-  heroImages.forEach(img => {
-    if (img.complete && img.naturalWidth > 0) return;
-    img.addEventListener('load', markLoaded, {once:true});
-    img.addEventListener('error', markLoaded, {once:true});
-  });
-
-  if (loaded >= total) finish();
-  window.setTimeout(finish, 1800);
+  window.setTimeout(finish, 2150);
+  window.addEventListener('pagehide', () => window.clearTimeout(), {once:true});
 })();
