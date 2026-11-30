@@ -1,18 +1,17 @@
 export default function Home() {
   const markup = `
-<div class="site-preloader camera-preloader" aria-hidden="true">
-  <div class="camera-frame">
-    <div class="camera-corner camera-tl"></div><div class="camera-corner camera-tr"></div>
-    <div class="camera-corner camera-bl"></div><div class="camera-corner camera-br"></div>
-    <div class="camera-top"><span>UK / 001</span><span>ISO 200</span><span>EST. 2015</span></div>
-    <div class="camera-center">
-      <div class="focus-reticle"><i></i><i></i><i></i><i></i></div>
-      <div class="exposure-meter"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="camera-preloader-v2" aria-hidden="true">
+  <div class="cp-frame">
+    <div class="cp-corner tl"></div><div class="cp-corner tr"></div>
+    <div class="cp-corner bl"></div><div class="cp-corner br"></div>
+    <div class="cp-top"><span>UK / 001</span><span>ISO 200</span><span>EST. 2015</span></div>
+    <div class="cp-center">
+      <div class="cp-focus"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+      <div class="cp-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="camera-title">HOLD STILL<small>FRAMING A STORY</small></div>
-    <div class="camera-bottom"><span>1/125</span><span>F1.4</span><span>READY</span><span class="preloader-percent">0%</span></div>
-    <div class="preloader-line"><span></span></div>
-    <div class="camera-flash"></div>
+    <div class="cp-title">HOLD STILL<small>FRAMING A STORY</small></div>
+    <div class="cp-bottom"><span>1/125</span><span>F1.4</span><span>READY</span></div>
+    <div class="cp-flash"></div>
   </div>
 </div>
 <div class="noise"></div>
