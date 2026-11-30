@@ -2,9 +2,10 @@ export default function Home() {
   const markup = `
 <div class="site-preloader" aria-hidden="true">
   <div class="preloader-inner">
-    <span class="preloader-brand">UK <i>PHOTO</i></span>
+    <div class="preloader-mark">UK <i>PHOTO</i></div>
+    <div class="preloader-frame"><img src="/images/wedding_09.webp" alt="" /></div>
+    <div class="preloader-meta"><span>LOADING THE ARCHIVE</span><span class="preloader-percent">0%</span></div>
     <span class="preloader-line"><span></span></span>
-    <span class="preloader-status">LOADING THE ARCHIVE</span>
   </div>
 </div>
 <div class="noise"></div>
@@ -67,7 +68,27 @@ export default function Home() {
 
 <section class="about"><p class="eyebrow">06 / THE PHOTOGRAPHER</p><div class="about-main"><h2>For the moments<br>you'll remember<br><em>without trying.</em></h2><div><p>Uttara Karnataka Photography documents weddings and portraits with a quiet, cinematic eye.</p><p class="muted">Based in Karnataka · Available for stories across India.</p></div></div></section>
 
-<section class="contact" id="contact"><div class="contact-top"><p class="eyebrow">07 / LET'S MAKE SOMETHING</p><span>AVAILABLE FOR 2026 / 27</span></div><a class="contact-link" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com <span>↗</span></a><div class="contact-bottom"><span>INSTAGRAM</span><span>WHATSAPP</span><span>© 2026 UK PHOTO</span></div></section>
+<section class="contact" id="contact">
+  <div class="contact-top"><p class="eyebrow">07 / LET'S MAKE SOMETHING</p><span>AVAILABLE FOR 2026 / 27</span></div>
+  <div class="enquiry-wrap">
+    <div class="enquiry-intro">
+      <h2>Tell us about<br><em>your day.</em></h2>
+      <p>Share a few details and we'll get back to you with availability and next steps.</p>
+    </div>
+    <form class="enquiry-form" id="enquiry-form">
+      <label><span>01 / YOUR NAME</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+      <label><span>02 / EMAIL</span><input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+      <div class="form-row">
+        <label><span>03 / EVENT DATE</span><input name="date" type="date"></label>
+        <label><span>04 / STORY TYPE</span><select name="type"><option>Wedding</option><option>Portraits</option><option>Engagement</option><option>Other</option></select></label>
+      </div>
+      <label><span>05 / TELL US A LITTLE</span><textarea name="message" rows="4" placeholder="Location, plans, what you're looking for..."></textarea></label>
+      <button type="submit">SEND ENQUIRY <span>↗</span></button>
+      <p class="form-note">Your enquiry opens in your email app, addressed to hello@uttarakarnatakaphotography.com.</p>
+    </form>
+  </div>
+  <div class="contact-bottom"><span>INSTAGRAM</span><span>WHATSAPP</span><span>© 2026 UK PHOTO</span></div>
+</section>
 </main>
 <div class="lightbox" aria-hidden="true"><button class="close">×</button><img src="" alt=""><div class="lb-meta"><span class="lb-count">01 / 30</span><span>WEDDINGS</span></div></div>
 `;
