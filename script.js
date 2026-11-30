@@ -127,12 +127,39 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-/* ---------------- Film cards ---------------- */
+/* ---------------- Original film cards ---------------- */
+const filmLightbox=document.querySelector('.film-lightbox');
+const filmLightboxVideo=filmLightbox?.querySelector('video');
+const filmLightboxTitle=filmLightbox?.querySelector('.film-lightbox-title');
+const filmClose=filmLightbox?.querySelector('.film-close');
+function openFilm(film){
+  const src=film.dataset.video;
+  if(!src||!filmLightboxVideo)return;
+  filmLightboxVideo.src=src;
+  filmLightboxTitle.textContent=film.dataset.film||'FILM';
+  filmLightbox.classList.add('open');
+  filmLightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  filmLightboxVideo.play().catch(()=>{});
+}
+function closeFilm(){
+  if(!filmLightbox)return;
+  filmLightboxVideo?.pause();
+  if(filmLightboxVideo)filmLightboxVideo.removeAttribute('src');
+  filmLightboxVideo?.load();
+  filmLightbox.classList.remove('open');
+  filmLightbox.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
 document.querySelectorAll('.film').forEach(film=>{
-  film.addEventListener('click',()=>{
-    film.classList.toggle('selected');
-  });
+  const video=film.querySelector('.film-video');
+  film.addEventListener('pointerenter',()=>{if(matchMedia('(pointer:fine)').matches)video?.play().catch(()=>{});});
+  film.addEventListener('pointerleave',()=>{if(matchMedia('(pointer:fine)').matches){video?.pause();if(video)video.currentTime=0;}});
+  film.addEventListener('click',()=>openFilm(film));
 });
+filmClose?.addEventListener('click',closeFilm);
+filmLightbox?.addEventListener('click',e=>{if(e.target===filmLightbox)closeFilm();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&filmLightbox?.classList.contains('open'))closeFilm();});
 
 /* ---------------- Scroll reveals ---------------- */
 const revealEls=[...document.querySelectorAll('.intro,.editorial-story,.moving,.archive-grid,.fashion-story,.about,.contact')];
