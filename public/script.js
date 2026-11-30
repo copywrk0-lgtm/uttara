@@ -102,18 +102,96 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeLightbox();
 });
 
-// --- Film placeholders -----------------------------------------------------
+// --- Film cards ------------------------------------------------------------
 const films = [...document.querySelectorAll('.film')];
+
 films.forEach((film) => {
+  const video = film.querySelector('.film-video');
+
+  const markReady = () => {
+    film.classList.remove('is-loading');
+    film.classList.add('is-ready');
+  };
+
+  const markLoading = () => {
+    film.classList.add('is-loading');
+    film.classList.remove('is-ready');
+  };
+
+  markLoading();
+
+  if (video) {
+    video.addEventListener('loadeddata', markReady, { once: true });
+    video.addEventListener('canplay', markReady, { once: true });
+    video.addEventListener('error', markReady, { once: true });
+
+    if (video.readyState >= 2) markReady();
+
+    // Desktop: films come alive on hover, but never show browser play chrome.
+    film.addEventListener('pointerenter', () => {
+      if (window.matchMedia('(pointer: fine)').matches) {
+        video.play().catch(() => {});
+      }
+    });
+
+    film.addEventListener('pointerleave', () => {
+      if (window.matchMedia('(pointer: fine)').matches) {
+        video.pause();
+      }
+    });
+
+    // Touch devices don't have hover, so play when the card becomes visible.
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      const filmObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      }, { threshold: 0.25 });
+      filmObserver.observe(film);
+    }
+  }
+
   film.addEventListener('click', () => {
     film.classList.add('selected');
     const title = film.querySelector('.film-title')?.textContent || 'Film';
     window.setTimeout(() => film.classList.remove('selected'), 550);
-    console.info(`${title}: video placeholder ready for replacement.`);
+    openFilmViewer(film.dataset.video, title);
   });
 });
 
+// --- Film viewer -----------------------------------------------------------
+const filmLightbox = document.querySelector('.film-lightbox');
+const filmViewer = filmLightbox?.querySelector('video');
+const filmViewerTitle = filmLightbox?.querySelector('.film-lightbox-title');
+
+function openFilmViewer(src, title) {
+  if (!filmLightbox || !filmViewer) return;
+  filmViewer.src = src;
+  filmViewerTitle.textContent = title;
+  filmLightbox.classList.add('open');
+  filmLightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  filmViewer.play().catch(() => {});
+}
+
+function closeFilmViewer() {
+  if (!filmLightbox || !filmViewer) return;
+  filmViewer.pause();
+  filmViewer.removeAttribute('src');
+  filmViewer.load();
+  filmLightbox.classList.remove('open');
+  filmLightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+filmLightbox?.querySelector('.film-close')?.addEventListener('click', closeFilmViewer);
+filmLightbox?.addEventListener('click', (event) => {
+  if (event.target === filmLightbox) closeFilmViewer();
+});
+
 // --- Section reveals --------------------------------------------------------
+
 const revealEls = [
   ...document.querySelectorAll('.intro,.editorial-story,.moving,.archive-grid,.fashion-story,.about,.contact')
 ];
