@@ -207,28 +207,57 @@ revealEls.forEach((element) => io.observe(element));
 // --- Page preloader --------------------------------------------------------
 const preloader = document.querySelector('.site-preloader');
 const preloaderLine = preloader?.querySelector('.preloader-line span');
-const preloaderStatus = preloader?.querySelector('.preloader-status');
+const preloaderPercent = preloader?.querySelector('.preloader-percent');
 
 async function finishPageLoad() {
   const heroImages = [...document.querySelectorAll('.archive-hero img')];
+  const loaderImage = preloader?.querySelector('.preloader-frame img');
+  const images = [...heroImages, ...(loaderImage ? [loaderImage] : [])];
+  let loaded = 0;
+  const total = Math.max(images.length, 1);
 
-  await Promise.allSettled(heroImages.map((img) => {
-    if (img.complete) return Promise.resolve();
+  const markProgress = () => {
+    loaded++;
+    const pct = Math.min(100, Math.round((loaded / total) * 100));
+    if (preloaderLine) preloaderLine.style.width = pct + '%';
+    if (preloaderPercent) preloaderPercent.textContent = pct + '%';
+  };
+
+  await Promise.allSettled(images.map((img) => {
+    if (img.complete) {
+      markProgress();
+      return Promise.resolve();
+    }
     return new Promise((resolve) => {
-      img.addEventListener('load', resolve, { once: true });
-      img.addEventListener('error', resolve, { once: true });
+      const done = () => { markProgress(); resolve(); };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
     });
   }));
 
   if (preloaderLine) preloaderLine.style.width = '100%';
-  if (preloaderStatus) preloaderStatus.textContent = 'ARCHIVE READY';
-
+  if (preloaderPercent) preloaderPercent.textContent = '100%';
   hero?.classList.add('archive-ready');
 
   requestAnimationFrame(() => {
     document.body.classList.add('preloader-done');
   });
 }
+
+const enquiryForm = document.querySelector('#enquiry-form');
+enquiryForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(enquiryForm);
+  const subject = encodeURIComponent('Wedding / Photography Enquiry');
+  const body = encodeURIComponent(
+    `Name: ${data.get('name')}
+Email: ${data.get('email')}
+Event date: ${data.get('date') || 'Not specified'}
+Story type: ${data.get('type')}
+Message: ${data.get('message') || 'No message'}`
+  );
+  window.location.href = `mailto:hello@uttarakarnatakaphotography.com?subject=${subject}&body=${body}`;
+});
 
 if (document.readyState === 'complete') {
   finishPageLoad();
