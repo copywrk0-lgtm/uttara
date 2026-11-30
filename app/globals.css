@@ -262,3 +262,13 @@ body.preloader-done .site-preloader{
 .camera-preloader-v2.is-done{animation:none;opacity:0;transition:opacity .25s ease}
 @media(max-width:800px){.camera-preloader-v2 .cp-center{top:44%}.camera-preloader-v2 .cp-focus{width:136px}.camera-preloader-v2 .cp-meter{top:calc(44% + 92px)}.camera-preloader-v2 .cp-title{bottom:78px;font-size:clamp(23px,7vw,30px)}.camera-preloader-v2 .cp-top,.camera-preloader-v2 .cp-bottom{left:18px;right:18px;font-size:7px}.camera-preloader-v2 .cp-top{top:max(18px,calc(env(safe-area-inset-top) + 10px))}.camera-preloader-v2 .cp-bottom{bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));gap:26px}.camera-preloader-v2 .cp-corner{width:30px;height:30px}.camera-preloader-v2 .cp-corner.tl,.camera-preloader-v2 .cp-corner.tr{top:max(62px,calc(env(safe-area-inset-top) + 52px))}.camera-preloader-v2 .cp-corner.bl,.camera-preloader-v2 .cp-corner.br{bottom:max(62px,calc(env(safe-area-inset-bottom) + 54px))}.camera-preloader-v2 .cp-corner.tl,.camera-preloader-v2 .cp-corner.bl{left:18px}.camera-preloader-v2 .cp-corner.tr,.camera-preloader-v2 .cp-corner.br{right:18px}}
 @media(prefers-reduced-motion:reduce){.camera-preloader-v2,.camera-preloader-v2 .cp-corner,.camera-preloader-v2 .cp-top,.camera-preloader-v2 .cp-bottom,.camera-preloader-v2 .cp-focus,.camera-preloader-v2 .cp-meter,.camera-preloader-v2 .cp-title,.camera-preloader-v2 .cp-flash{animation-duration:.001ms!important;animation-delay:0ms!important}}
+
+
+/* Editorial moving strip */
+.moving-strip{position:relative;width:100%;overflow:hidden;background:#171714;color:#f2eee6;border-top:1px solid rgba(242,238,230,.08);border-bottom:1px solid rgba(242,238,230,.08);padding:10px 0 11px;z-index:20}
+.moving-strip-track{display:flex;width:max-content;align-items:center;gap:22px;white-space:nowrap;animation:uk-marquee 24s linear infinite;will-change:transform}
+.moving-strip-track span{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(22px,3.2vw,46px);line-height:.95;font-weight:600;letter-spacing:-.045em}
+.moving-strip-track b{font-size:clamp(18px,2.6vw,34px);line-height:1;font-weight:400}
+@keyframes uk-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:800px){.moving-strip{padding:8px 0 9px}.moving-strip-track{gap:15px;animation-duration:19s}.moving-strip-track span{font-size:25px}.moving-strip-track b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.moving-strip-track{animation:none}}
