@@ -181,6 +181,29 @@ filmClose?.addEventListener('click',closeFilm);
 filmLightbox?.addEventListener('click',e=>{if(e.target===filmLightbox)closeFilm();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&filmLightbox?.classList.contains('open'))closeFilm();});
 
+/* ---------------- Enquiry form ---------------- */
+const enquiryForm=document.querySelector('#enquiry-form');
+enquiryForm?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(enquiryForm);
+  const name=(data.get('name')||'').toString().trim();
+  const contact=(data.get('contact')||'').toString().trim();
+  const date=(data.get('date')||'').toString().trim();
+  const location=(data.get('location')||'').toString().trim();
+  const message=(data.get('message')||'').toString().trim();
+  const subject=encodeURIComponent(`Photography enquiry — ${name}`);
+  const body=encodeURIComponent(
+`Name: ${name}
+Email / Phone: ${contact}
+Date: ${date || 'Not decided'}
+Location: ${location || 'Not decided'}
+
+Story:
+${message || '—'}`
+  );
+  window.location.href=`mailto:hello@uttarakarnatakaphotography.com?subject=${subject}&body=${body}`;
+});
+
 /* ---------------- Scroll reveals ---------------- */
 const revealEls=[...document.querySelectorAll('.intro,.editorial-story,.moving,.archive-grid,.fashion-story,.about,.contact')];
 const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
