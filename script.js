@@ -153,7 +153,28 @@ function closeFilm(){
 }
 document.querySelectorAll('.film').forEach(film=>{
   const video=film.querySelector('.film-video');
-  video?.play().catch(()=>{});
+  const setLoading=(loading)=>{
+    film.classList.toggle('is-loading',loading);
+    film.classList.toggle('is-ready',!loading);
+  };
+  setLoading(true);
+
+  video?.addEventListener('loadeddata',()=>setLoading(false),{once:true});
+  video?.addEventListener('canplay',()=>setLoading(false));
+  video?.addEventListener('playing',()=>setLoading(false));
+  video?.addEventListener('waiting',()=>setLoading(true));
+  video?.addEventListener('stalled',()=>setLoading(true));
+  video?.addEventListener('error',()=>setLoading(false));
+
+  const start=()=>{
+    if(!video) return;
+    video.muted=true;
+    const promise=video.play();
+    if(promise?.catch) promise.catch(()=>setLoading(false));
+  };
+
+  start();
+  film.addEventListener('mouseenter',start,{passive:true});
   film.addEventListener('click',()=>openFilm(film));
 });
 filmClose?.addEventListener('click',closeFilm);
