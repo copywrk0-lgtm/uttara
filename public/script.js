@@ -204,7 +204,34 @@ const io = new IntersectionObserver(
 );
 revealEls.forEach((element) => io.observe(element));
 
-// Give the opening archive its own arrival beat before interaction begins.
-window.addEventListener('load', () => {
-  window.setTimeout(() => hero.classList.add('archive-ready'), 120);
-});
+// --- Page preloader --------------------------------------------------------
+const preloader = document.querySelector('.site-preloader');
+const preloaderLine = preloader?.querySelector('.preloader-line span');
+const preloaderStatus = preloader?.querySelector('.preloader-status');
+
+async function finishPageLoad() {
+  const heroImages = [...document.querySelectorAll('.archive-hero img')];
+
+  await Promise.allSettled(heroImages.map((img) => {
+    if (img.complete) return Promise.resolve();
+    return new Promise((resolve) => {
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    });
+  }));
+
+  if (preloaderLine) preloaderLine.style.width = '100%';
+  if (preloaderStatus) preloaderStatus.textContent = 'ARCHIVE READY';
+
+  hero?.classList.add('archive-ready');
+
+  requestAnimationFrame(() => {
+    document.body.classList.add('preloader-done');
+  });
+}
+
+if (document.readyState === 'complete') {
+  finishPageLoad();
+} else {
+  window.addEventListener('load', finishPageLoad, { once: true });
+}
