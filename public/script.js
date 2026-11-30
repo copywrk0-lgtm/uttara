@@ -239,6 +239,11 @@ async function finishPageLoad() {
   if (preloaderPercent) preloaderPercent.textContent = '100%';
   hero?.classList.add('archive-ready');
 
+  // Camera-style finish: lock the frame, fire a quick flash, then reveal the site.
+  await new Promise((resolve) => setTimeout(resolve, 260));
+  preloader?.classList.add('flash');
+  await new Promise((resolve) => setTimeout(resolve, 500));
+
   requestAnimationFrame(() => {
     document.body.classList.add('preloader-done');
   });
