@@ -153,8 +153,7 @@ function closeFilm(){
 }
 document.querySelectorAll('.film').forEach(film=>{
   const video=film.querySelector('.film-video');
-  film.addEventListener('pointerenter',()=>{if(matchMedia('(pointer:fine)').matches)video?.play().catch(()=>{});});
-  film.addEventListener('pointerleave',()=>{if(matchMedia('(pointer:fine)').matches){video?.pause();if(video)video.currentTime=0;}});
+  video?.play().catch(()=>{});
   film.addEventListener('click',()=>openFilm(film));
 });
 filmClose?.addEventListener('click',closeFilm);
