@@ -54,6 +54,7 @@ export default function Home() {
         ])
         if (cancelled) return
         gsap.registerPlugin(ScrollTrigger)
+        document.documentElement.classList.add('motion-ready')
         const lenis = new Lenis({ smoothWheel: true, lerp: 0.08 })
         let rafId
         const raf = (time) => { lenis.raf(time * 1000); rafId = requestAnimationFrame(raf) }
@@ -67,16 +68,43 @@ export default function Home() {
             })
           })
 
-          gsap.utils.toArray('.masonry-item').forEach((item, index) => {
-            const image = item.querySelector('img')
-            gsap.fromTo(item, { y: 20, opacity: .86, clipPath: 'inset(8% 0 0 0)' }, {
-              y: 0, opacity: 1, clipPath: 'inset(0% 0 0 0)', duration: .85, delay: (index % 3) * .06, ease: 'power3.out',
-              scrollTrigger: { trigger: item, start: 'top 92%', once: true }
+          gsap.utils.toArray('[data-reveal-group="approach"]').forEach((mask, index) => {
+            gsap.to(mask, {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 1.05,
+              delay: index * 0.12,
+              ease: 'power3.inOut',
+              scrollTrigger: { trigger: mask, start: 'top 82%', once: true }
             })
+            const image = mask.querySelector('img')
             if (image) {
-              gsap.fromTo(image, { scale: 1.08 }, {
-                scale: 1, duration: 1.1, delay: (index % 3) * .06, ease: 'power2.out',
-                scrollTrigger: { trigger: item, start: 'top 92%', once: true }
+              gsap.to(image, {
+                scale: 1,
+                duration: 1.2,
+                delay: index * 0.12,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: mask, start: 'top 82%', once: true }
+              })
+            }
+          })
+
+          gsap.utils.toArray('[data-reveal-group="archive"]').forEach((mask, index) => {
+            const delay = (index % 3) * 0.1
+            gsap.to(mask, {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 0.95,
+              delay,
+              ease: 'power3.inOut',
+              scrollTrigger: { trigger: mask, start: 'top 88%', once: true }
+            })
+            const image = mask.querySelector('img')
+            if (image) {
+              gsap.to(image, {
+                scale: 1,
+                duration: 1.1,
+                delay,
+                ease: 'power2.out',
+                scrollTrigger: { trigger: mask, start: 'top 88%', once: true }
               })
             }
           })
@@ -89,7 +117,12 @@ export default function Home() {
           })
         })
 
-        cleanup = () => { ctx.revert(); lenis.destroy(); cancelAnimationFrame(rafId) }
+        cleanup = () => {
+          ctx.revert()
+          lenis.destroy()
+          cancelAnimationFrame(rafId)
+          document.documentElement.classList.remove('motion-ready')
+        }
       } catch (error) {
         console.error('Motion setup failed:', error)
       }
@@ -141,8 +174,8 @@ export default function Home() {
 
       <section className="ukp-intro" id="about">
         <div className="intro-collage">
-          <figure className="intro-photo intro-photo-a"><img src={photos[0]} alt="Wedding portrait" /></figure>
-          <figure className="intro-photo intro-photo-b"><img src={photos[7]} alt="Wedding couple" /></figure>
+          <figure className="intro-photo intro-photo-a"><span className="masked-image" data-reveal-group="approach"><img src={photos[0]} alt="Wedding portrait" /></span></figure>
+          <figure className="intro-photo intro-photo-b"><span className="masked-image" data-reveal-group="approach"><img src={photos[7]} alt="Wedding couple" /></span></figure>
         </div>
         <div className="intro-copy">
           <p className="eyebrow">01 / THE APPROACH</p>
@@ -161,7 +194,7 @@ export default function Home() {
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
               <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
-                <img src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} loading="eager" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.classList.add('image-failed') }} />
+                <span className="masked-image" data-reveal-group="archive"><img src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} loading="eager" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.parentElement.classList.add('image-failed') }} /></span>
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
             ))}
