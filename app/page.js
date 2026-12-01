@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
 const heroSlides = [26, 14, 5]
-const galleryPhotos = [0,1,9,3,4,5,6,7,8,14,15,16,17,18,19,20,21,26,27,28]
+const galleryPhotos = [0,1,9,3,4,5,6,7,14,15,16,17,18,19,20,21,26,27,28,29]
 const films = [
   { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
   { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[5] },
