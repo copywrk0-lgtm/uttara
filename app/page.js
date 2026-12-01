@@ -68,10 +68,17 @@ export default function Home() {
           })
 
           gsap.utils.toArray('.masonry-item').forEach((item, index) => {
-            gsap.fromTo(item, { y: 20, opacity: .8, scale: .985 }, {
-              y: 0, opacity: 1, scale: 1, duration: .75, delay: (index % 3) * .06, ease: 'power3.out',
+            const image = item.querySelector('img')
+            gsap.fromTo(item, { y: 20, opacity: .86, clipPath: 'inset(8% 0 0 0)' }, {
+              y: 0, opacity: 1, clipPath: 'inset(0% 0 0 0)', duration: .85, delay: (index % 3) * .06, ease: 'power3.out',
               scrollTrigger: { trigger: item, start: 'top 92%', once: true }
             })
+            if (image) {
+              gsap.fromTo(image, { scale: 1.08 }, {
+                scale: 1, duration: 1.1, delay: (index % 3) * .06, ease: 'power2.out',
+                scrollTrigger: { trigger: item, start: 'top 92%', once: true }
+              })
+            }
           })
 
           gsap.utils.toArray('.gallery-rule').forEach((line) => {
