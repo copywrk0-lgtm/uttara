@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
-const heroSlides = [26, 14, 5]
+const heroSlides = [26, 0, 5]
 const galleryPhotos = [0,1,9,3,4,5,6,7,14,15,16,17,18,19,20,21,26,27,28,29]
 const films = [
   { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
@@ -16,6 +16,7 @@ export default function Home() {
   const [menu, setMenu] = useState(false)
   const [lightbox, setLightbox] = useState(null)
   const [heroSlide, setHeroSlide] = useState(0)
+  const [formState, setFormState] = useState('idle')
 
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide((value) => (value + 1) % heroSlides.length), 5000)
@@ -172,7 +173,7 @@ export default function Home() {
 
       <section className="interlude" id="in-between">
         <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
-        <div className="interlude-copy"><span>04 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
+        <div className="interlude-copy"><span>03 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
       <section className="films" id="films" data-section="films">
@@ -255,7 +256,7 @@ export default function Home() {
       </section>
 
       <section className="contact-section" id="contact-form">
-        <div className="section-index">10 / ENQUIRE</div>
+        <div className="section-index">11 / ENQUIRE</div>
         <div className="contact-grid">
           <div className="contact-copy">
             <p className="eyebrow">LET'S TALK ABOUT YOUR DAY</p>
@@ -263,13 +264,33 @@ export default function Home() {
             <p>Share your date, location and a little about what you're planning. We'll get back to you with availability and the next steps.</p>
             <a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a>
           </div>
-          <form className="enquiry-form" onSubmit={e => e.preventDefault()}>
+          <form className="enquiry-form" onSubmit={async (e) => {
+              e.preventDefault()
+              setFormState('sending')
+              try {
+                const form = new FormData(e.currentTarget)
+                const payload = Object.fromEntries(form.entries())
+                const response = await fetch('/api/enquiry', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(payload),
+                })
+                if (!response.ok) throw new Error('Enquiry failed')
+                e.currentTarget.reset()
+                setFormState('sent')
+              } catch (error) {
+                console.error('Enquiry submission failed:', error)
+                setFormState('error')
+              }
+            }}>
             <label>YOUR NAME<input name="name" type="text" required /></label>
             <label>EMAIL<input name="email" type="email" required /></label>
             <label>WEDDING DATE<input name="date" type="date" /></label>
             <label>LOCATION<input name="location" type="text" /></label>
             <label className="full">MESSAGE<textarea name="message" rows="5" /></label>
-            <button className="accent-button" type="submit">SEND ENQUIRY →</button>
+            <button className="accent-button" type="submit" disabled={formState === 'sending'}>{formState === 'sending' ? 'SENDING…' : 'SEND ENQUIRY →'}</button>
+            {formState === 'sent' && <p className="form-status success" role="status">Thanks — your enquiry has been sent.</p>}
+            {formState === 'error' && <p className="form-status error" role="alert">We couldn't send that just now. Please email us directly.</p>}
           </form>
         </div>
       </section>
