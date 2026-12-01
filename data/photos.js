@@ -1,0 +1,1 @@
+export const photos=Array.from({length:30},(_,i)=>({id:i+1,src:'/images/wedding_'+String(i+1).padStart(2,'0')+'.webp',alt:'Wedding photograph '+String(i+1).padStart(2,'0')}));
