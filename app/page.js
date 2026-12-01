@@ -49,6 +49,19 @@ export default function Home() {
   }, [lightbox])
 
   useEffect(() => {
+    if (lightbox === null) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setLightbox(null)
+      if (typeof lightbox === 'number') {
+        if (event.key === 'ArrowRight') setLightbox((lightbox + 1) % photos.length)
+        if (event.key === 'ArrowLeft') setLightbox((lightbox - 1 + photos.length) % photos.length)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightbox])
+
+  useEffect(() => {
     const revealEls = document.querySelectorAll('[data-reveal]')
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -142,7 +155,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="gallery" id="work">
+      <section className="gallery" id="work" data-section="gallery">
         <div className="gallery-head">
           <div><span className="section-index">03 / THE GALLERY</span><h2>Collected<br /><i>moments.</i></h2></div>
           <p>Thirty frames from the archive.<br />Open any photograph to enter.</p>
@@ -154,7 +167,7 @@ export default function Home() {
                 <span>{String(chapterIndex + 1).padStart(2, '0')}</span>
                 <div><strong>{chapter.title}</strong><small>{chapter.note}</small></div>
               </div>
-              <div className="chapter-grid">
+              <div className={`chapter-grid chapter-grid-${chapter.title.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
                 {chapter.items.map(([photoIndex, caption], i) => (
                   <button
                     className={`gallery-item gallery-item-${i % 4}`}
@@ -177,12 +190,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="interlude">
+      <section className="interlude" id="in-between">
         <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
         <div className="interlude-copy" data-reveal="heading"><span>04 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
-      <section className="films" id="films">
+      <section className="films" id="films" data-section="films">
         <div className="films-head"><span className="section-index">05 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
         <div className="film-stack" data-reveal-group>
           {films.map((film, i) => (
@@ -194,7 +207,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="process">
+      <section className="process" id="process">
         <div className="section-index">06 / THE PROCESS</div>
         <div className="process-body" data-reveal-group>
           <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
@@ -206,7 +219,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="services">
+      <section className="services" id="services">
         <div className="section-index">06 / WHAT WE DO</div>
         <div className="service-list" data-reveal-group>
           <div data-reveal="row"><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE →</a></div>
@@ -215,9 +228,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div></section>
+      <section className="availability" id="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div></section>
 
-      <section className="closing">
+      <section className="closing" id="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
         <div className="closing-copy" data-reveal="heading"><span>07 / YOUR STORY</span><h2>Your day.<br />Your people.<br /><i>Your photographs.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
@@ -229,9 +242,20 @@ export default function Home() {
       </footer>
 
       {lightbox !== null && (
-        <div className="lightbox" onClick={() => setLightbox(null)}>
-          <button className="close" onClick={() => setLightbox(null)}>CLOSE ×</button>
-          {typeof lightbox === 'object' ? <video src={lightbox.film.src} poster={lightbox.film.poster} controls autoPlay playsInline onClick={e => e.stopPropagation()} /> : <img src={photos[lightbox]} alt="" onClick={e => e.stopPropagation()} />}
+        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}>
+          <button className="close" onClick={() => setLightbox(null)} aria-label="Close viewer">CLOSE ×</button>
+          {typeof lightbox === 'object' ? (
+            <video className="lightbox-media" src={lightbox.film.src} poster={lightbox.film.poster} controls autoPlay playsInline onClick={e => e.stopPropagation()} />
+          ) : (
+            <>
+              <button className="viewer-arrow viewer-prev" onClick={e => { e.stopPropagation(); setLightbox((lightbox - 1 + photos.length) % photos.length) }} aria-label="Previous photograph">←</button>
+              <figure className="viewer-frame" onClick={e => e.stopPropagation()}>
+                <img className="lightbox-media" src={photos[lightbox]} alt="" />
+                <figcaption><span>{String(lightbox + 1).padStart(2, '0')}</span><span>{String(lightbox + 1).padStart(2, '0')} / {photos.length}</span></figcaption>
+              </figure>
+              <button className="viewer-arrow viewer-next" onClick={e => { e.stopPropagation(); setLightbox((lightbox + 1) % photos.length) }} aria-label="Next photograph">→</button>
+            </>
+          )}
         </div>
       )}
     </main>
