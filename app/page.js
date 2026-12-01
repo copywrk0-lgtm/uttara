@@ -298,7 +298,7 @@ export default function Home() {
       <footer className="footer" id="contact">
         <div className="footer-top"><span>UTTARA KARNATAKA PHOTOGRAPHY</span><span>KARNATAKA, INDIA</span></div>
         <div className="footer-main">
-          <div className="footer-brand"><p className="big">Let's make<br /><i>something real.</i></p><a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a></div>
+          <div className="footer-brand"><p className="big">Let's make<br /><i>something real.</i></p></div>
           <div><span className="footer-label">EXPLORE</span><a href="#gallery">WORK →</a><a href="#films">FILMS →</a><a href="#about">ABOUT →</a></div>
           <div><span className="footer-label">STUDIO</span><span>KARNATAKA, INDIA</span><span>WEDDINGS / PORTRAITS / FILMS</span></div>
           <div><span className="footer-label">SOCIAL</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="#contact">ENQUIRE ↗</a></div>
