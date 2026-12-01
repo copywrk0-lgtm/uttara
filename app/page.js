@@ -189,7 +189,7 @@ export default function Home() {
         <div className="section-index">02 / THE APPROACH</div>
         <div className="manifesto-copy">
           <p className="kicker">NOT JUST A RECORD OF THE DAY.</p>
-          <h2 data-reveal="text">We want you to <i>feel</i> it again.</h2>
+          <h2>We want you to <i>feel</i> it again.</h2>
           <div className="manifesto-grid">
             <p>Years from now, the important photographs won't be the ones where everyone looked at the camera. They'll be the hand on your shoulder, your mother's face, the friend laughing too hard.</p>
             <p>We work quietly and intuitively — letting the day unfold instead of forcing it into a template. The result is honest, cinematic and unmistakably yours.</p>
@@ -217,7 +217,7 @@ export default function Home() {
                     onClick={() => setLightbox(photoIndex)}
                   >
                     <img
-                      data-parallax
+                     
                       src={photos[photoIndex]}
                       alt={caption.replace(/^\d+ — /, '')}
                       loading="lazy"
@@ -234,14 +234,14 @@ export default function Home() {
 
       <section className="interlude" id="in-between">
         <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
-        <div className="interlude-copy" data-reveal="heading"><span>04 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
+        <div className="interlude-copy"><span>04 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
       <section className="films" id="films" data-section="films">
         <div className="films-head"><span className="section-index">05 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
-        <div className="film-stack" data-reveal-group>
+        <div className="film-stack"-group>
           {films.map((film, i) => (
-            <button data-reveal="card" className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
+            <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
               <div className="film-media">
   <img
     src={film.poster}
@@ -262,22 +262,22 @@ export default function Home() {
 
       <section className="process" id="process">
         <div className="section-index">06 / THE PROCESS</div>
-        <div className="process-body" data-reveal-group>
+        <div className="process-body"-group>
           <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
           <div className="process-list">
-            <div data-reveal="row"><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
-            <div data-reveal="row"><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
-            <div data-reveal="row"><span>03</span><h3>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
+            <div><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
+            <div><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
+            <div><span>03</span><h3>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
           </div>
         </div>
       </section>
 
       <section className="services" id="services">
         <div className="section-index">06 / WHAT WE DO</div>
-        <div className="service-list" data-reveal-group>
-          <div data-reveal="row"><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE →</a></div>
-          <div data-reveal="row"><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION →</a></div>
-          <div data-reveal="row"><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
+        <div className="service-list"-group>
+          <div><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE →</a></div>
+          <div><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION →</a></div>
+          <div><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
         </div>
       </section>
 
@@ -288,7 +288,7 @@ export default function Home() {
 
       <section className="closing" id="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
-        <div className="closing-copy" data-reveal="heading"><span>07 / YOUR STORY</span><h2>Your day.<br />Your people.<br /><i>Your photographs.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a href="#contact">CHECK YOUR DATE ↗</a></div>
+        <div className="closing-copy"><span>07 / YOUR STORY</span><h2>Your day.<br />Your people.<br /><i>Your photographs.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
       <footer className="footer" id="contact">
