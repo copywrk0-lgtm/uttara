@@ -264,3 +264,36 @@ section[id],footer[id]{scroll-margin-top:96px}
 .hero-line-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
 .hero-line-mask>span{display:inline-block;will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.hero-line-mask{overflow:visible}.hero-line-mask>span{transform:none!important;opacity:1!important}}
+
+/* CONSISTENCY PASS */
+:root{--headline:var(--font-headline),"Playfair Display",serif}
+.hero h1,.manifesto h2,.gallery-head h2,.chapter-label strong,.interlude h2,.films h2,.film-info h3,.process-intro h2,.service-list h3,.availability h2,.closing h2,.big{font-family:var(--headline)!important}
+
+/* Every gallery tile is a single clean photograph — no mats, cards or collage offsets. */
+.gallery-item{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.gallery-item img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;box-shadow:none!important}
+.gallery-item span{background:transparent!important}
+
+/* Balanced chapter grids: no orphan portrait row. */
+.chapter-grid-weddings{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.chapter-grid-portraits{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.chapter-grid-pre-wedding{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.chapter-grid-weddings .gallery-item,
+.chapter-grid-portraits .gallery-item,
+.chapter-grid-pre-wedding .gallery-item{grid-column:auto!important;margin:0!important}
+.chapter-grid-weddings .gallery-item:nth-child(n),
+.chapter-grid-portraits .gallery-item:nth-child(n),
+.chapter-grid-pre-wedding .gallery-item:nth-child(n){max-width:none!important}
+
+/* What we do: tighter left rail, comfortable rows, non-colliding CTA column. */
+.services{grid-template-columns:minmax(90px,180px) minmax(0,1fr)!important;gap:clamp(2rem,4vw,4rem)!important}
+.service-list>div{grid-template-columns:44px minmax(160px,1fr) minmax(260px,1fr) max-content!important;gap:24px!important;padding:32px 0!important;align-items:center}
+.service-list p{font-size:17px!important;line-height:1.6!important;max-width:34ch}
+.service-list a{white-space:nowrap;justify-self:end;text-align:right!important}
+@media(max-width:800px){
+  .chapter-grid-weddings,.chapter-grid-portraits,.chapter-grid-pre-wedding{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .services{grid-template-columns:1fr!important;gap:32px!important}
+  .service-list>div{grid-template-columns:34px minmax(0,1fr)!important;gap:14px!important;padding:32px 0!important}
+  .service-list p,.service-list a{grid-column:2!important}
+  .service-list a{justify-self:start!important;text-align:left!important}
+}
