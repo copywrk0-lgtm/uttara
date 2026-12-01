@@ -32,6 +32,21 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
+    let raf = 0
+    const tick = () => {
+      document.querySelectorAll('[data-parallax]').forEach(el => {
+        const r = el.getBoundingClientRect()
+        const center = window.innerHeight * 0.5
+        const delta = (center - (r.top + r.height * 0.5)) / window.innerHeight
+        el.style.setProperty('--parallax-y', `${Math.max(-14, Math.min(14, delta * 18))}px`)
+      })
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
       setProgress(max ? window.scrollY / max : 0)
@@ -91,7 +106,7 @@ export default function Home() {
         <div className="section-index">02 / THE APPROACH</div>
         <div className="manifesto-copy">
           <p className="kicker">NOT JUST A RECORD OF THE DAY.</p>
-          <h2 data-reveal="heading">We want you to <i>feel</i> it again.</h2>
+          <h2 data-reveal="text">We want you to <i>feel</i> it again.</h2>
           <div className="manifesto-grid">
             <p>Years from now, the important photographs won't be the ones where everyone looked at the camera. They'll be the hand on your shoulder, your mother's face, the friend laughing too hard.</p>
             <p>We work quietly and intuitively — letting the day unfold instead of forcing it into a template. The result is honest, cinematic and unmistakably yours.</p>
@@ -106,8 +121,8 @@ export default function Home() {
         </div>
         <div className="masonry" data-reveal-group>
           {photos.map((src, i) => (
-            <button data-reveal="photo" className={`gallery-item item-${i + 1}`} key={src} onClick={() => setLightbox(i)}>
-              <img src={src} alt={`Wedding photograph ${i + 1}`} loading={i < 8 ? 'eager' : 'lazy'} onError={(e) => { if (i === 8) e.currentTarget.src = photos[9] }} />
+            <button data-reveal="image" className={`gallery-item item-${i + 1}`} key={src} onClick={() => setLightbox(i)}>
+              <img data-parallax src={src} alt={`Wedding photograph ${i + 1}`} loading={i < 8 ? 'eager' : 'lazy'} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = photos[0] }} />
               <span>{String(i + 1).padStart(2, '0')}</span>
             </button>
           ))}
@@ -123,7 +138,7 @@ export default function Home() {
         <div className="films-head"><span className="section-index">05 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
         <div className="film-stack" data-reveal-group>
           {films.map((film, i) => (
-            <button data-reveal="film" className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
+            <button data-reveal="card" className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
               <div className="film-media"><img src={film.poster} alt="" /><video src={film.src} muted loop playsInline onMouseEnter={e => e.currentTarget.play().catch(() => {})} onMouseLeave={e => { e.currentTarget.pause(); e.currentTarget.currentTime = 0 }} /></div>
               <div className="film-info"><span>0{i + 1}</span><div><h3>{film.title}</h3><p>{film.meta}</p></div><b>PLAY ↗</b></div>
             </button>
