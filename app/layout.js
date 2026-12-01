@@ -1,5 +1,12 @@
-import Script from "next/script";
 import "./globals.css";
+import { Playfair_Display } from "next/font/google";
+
+const headline = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  variable: "--font-headline",
+});
 
 export const metadata = {
   title: "Uttara Karnataka Photography — Stories in Frames",
@@ -9,7 +16,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}<Script src="/script.js" strategy="afterInteractive" /></body>
+      <body className={headline.variable}>{children}</body>
     </html>
   );
 }
