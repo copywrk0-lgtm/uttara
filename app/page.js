@@ -200,7 +200,18 @@ export default function Home() {
         <div className="film-stack" data-reveal-group>
           {films.map((film, i) => (
             <button data-reveal="card" className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
-              <div className="film-media"><img src={film.poster} alt="" /><video src={film.src} muted loop playsInline onMouseEnter={e => e.currentTarget.play().catch(() => {})} onMouseLeave={e => { e.currentTarget.pause(); e.currentTarget.currentTime = 0 }} /></div>
+              <div className="film-media">
+  <img
+    src={film.poster}
+    alt=""
+    onError={(e) => {
+      console.error('Film poster failed to load:', film.poster)
+      e.currentTarget.style.display = 'none'
+      e.currentTarget.nextElementSibling?.classList.add('is-visible')
+    }}
+  />
+  <div className="film-fallback" aria-hidden="true">PHOTOGRAPH UNAVAILABLE</div>
+</div>
               <div className="film-info"><span>0{i + 1}</span><div><h3>{film.title}</h3><p>{film.meta}</p></div><b>PLAY ↗</b></div>
             </button>
           ))}
@@ -228,7 +239,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="availability" id="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div><div className="availability-photo"><img src={photos[26]} alt="Wedding moment" /></div></section>
+      <section className="availability" id="availability">
+  <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><img src={photos[26]} alt="Wedding moment" /></div></div>
+  <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div>
+</section>
 
       <section className="closing" id="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
