@@ -4,8 +4,9 @@ import { Playfair_Display } from "next/font/google";
 const headline = Playfair_Display({
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-headline",
+  variable: "--font-display",
 });
 
 export const metadata = {
