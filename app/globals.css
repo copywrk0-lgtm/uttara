@@ -171,7 +171,7 @@ section[id],footer[id]{scroll-margin-top:96px}
 .availability{padding-block:clamp(4rem,7vw,7rem);min-height:0;align-items:center}
 .availability>div:last-child{display:grid;align-content:center}
 .availability p{margin-top:0;font-size:18px;line-height:1.65;color:#4f4b45}
-.availability:after{content:'';display:block;grid-column:2;grid-row:1;background:url('/images/wedding_27.webp') center/cover no-repeat;min-height:360px}
+.availability-photo{grid-column:2;grid-row:1;align-self:stretch;min-height:360px;overflow:hidden}.availability-photo img{height:100%;object-fit:cover;object-position:center 42%}
 .closing{margin-top:0}
 .footer{padding-top:clamp(3rem,5vw,5rem)}
 .footer-main{padding-block:clamp(5rem,8vw,8rem)}
@@ -216,10 +216,16 @@ section[id],footer[id]{scroll-margin-top:96px}
  .films{padding-block:clamp(4rem,18vw,7rem)}
  .process{padding-block:clamp(4rem,18vw,7rem)}
  .availability{grid-template-columns:1fr;padding-block:clamp(4rem,18vw,7rem)}
- .availability:after{grid-column:1;grid-row:auto;min-height:58vw;order:3}
+ .availability-photo{grid-column:1;grid-row:auto;min-height:58vw;order:3}
  .closing-copy{padding-block:clamp(4rem,18vw,7rem)}
  .footer-main{padding-block:clamp(4rem,18vw,7rem)}
  .viewer-frame{max-width:calc(100vw - 48px);max-height:calc(100vh - 90px)}
  .lightbox-media{max-width:calc(100vw - 48px)!important;max-height:calc(100vh - 90px)!important}
  .viewer-arrow{padding:12px;font-size:24px}.viewer-prev{left:4px}.viewer-next{right:4px}
 }
+
+/* CONTENT MUST NEVER DEPEND ON A SCROLL TRIGGER */
+.manifesto [data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}
+.nav-current{font-size:12px!important}
+.closing{margin-bottom:0}
+.gallery-chapter:last-child{margin-bottom:0}
