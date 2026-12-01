@@ -239,7 +239,7 @@ export default function Home() {
 
       <section className="films" id="films" data-section="films">
         <div className="films-head"><span className="section-index">05 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
-        <div className="film-stack"-group>
+        <div className="film-stack">
           {films.map((film, i) => (
             <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
               <div className="film-media">
