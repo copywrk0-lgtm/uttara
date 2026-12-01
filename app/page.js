@@ -225,13 +225,28 @@ export default function Home() {
   <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact-form">CHECK YOUR DATE →</a></div>
 </section>
 
-      <section className="packages" id="packages">
-        <div className="section-index">08 / PACKAGES</div>
-        <div className="packages-head"><div><p className="eyebrow">COVERAGE, YOUR WAY</p><h2>Choose the way<br /><i>you want to remember.</i></h2></div><p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p></div>
-        <div className="package-grid">
-          <article><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
-          <article><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
-          <article><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
+      <section className="packages remember-section" id="packages">
+        <div className="section-index">08 / COVERAGE</div>
+        <div className="remember-layout">
+          <div className="remember-sticky">
+            <p className="eyebrow">COVERAGE, YOUR WAY</p>
+            <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i>you want to remember.</i></h2></div>
+            <p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p>
+          </div>
+          <div className="remember-cards">
+            <article className="remember-card">
+              <div className="remember-image"><img src={photos[14]} alt="Wedding celebration" loading="eager" /></div>
+              <div className="remember-card-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
+            </article>
+            <article className="remember-card">
+              <div className="remember-image"><img src={photos[15]} alt="Wedding portrait" loading="eager" /></div>
+              <div className="remember-card-copy"><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
+            </article>
+            <article className="remember-card">
+              <div className="remember-image"><img src={photos[16]} alt="Wedding detail" loading="eager" /></div>
+              <div className="remember-card-copy"><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
+            </article>
+          </div>
         </div>
       </section>
 
