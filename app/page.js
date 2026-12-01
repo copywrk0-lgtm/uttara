@@ -71,12 +71,12 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-top"><span>WEDDING / PORTRAIT / FILM</span><span>KARNATAKA — INDIA</span></div>
-        <div className="hero-title" data-reveal="hero">
+        <div className="hero-title">
           <p className="eyebrow">01 / THE BEGINNING</p>
           <h1>Stories<br /><em>worth</em><br />remembering.</h1>
           <p className="hero-note">Photography for the loud celebrations,<br />the quiet glances and everything between.</p>
         </div>
-        <div className="hero-orbit" data-reveal="images">
+        <div className="hero-orbit">
           <button className="hero-photo hero-photo-a" onClick={() => setLightbox(0)}><img src={photos[0]} alt="Wedding moment" /></button>
           <button className="hero-photo hero-photo-b" onClick={() => setLightbox(7)}><img src={photos[7]} alt="Wedding moment" /></button>
           <button className="hero-photo hero-photo-c" onClick={() => setLightbox(13)}><img src={photos[13]} alt="Wedding moment" /></button>
@@ -107,7 +107,7 @@ export default function Home() {
         <div className="masonry" data-reveal-group>
           {photos.map((src, i) => (
             <button data-reveal="photo" className={`gallery-item item-${i + 1}`} key={src} onClick={() => setLightbox(i)}>
-              <img src={src} alt={`Wedding photograph ${i + 1}`} loading={i < 8 ? 'eager' : 'lazy'} />
+              <img src={src} alt={`Wedding photograph ${i + 1}`} loading={i < 8 ? 'eager' : 'lazy'} onError={(e) => { if (i === 8) e.currentTarget.src = photos[9] }} />
               <span>{String(i + 1).padStart(2, '0')}</span>
             </button>
           ))}
