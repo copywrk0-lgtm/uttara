@@ -21,6 +21,17 @@ export default function Home() {
   }, [lightbox])
 
   useEffect(() => {
+    const revealEls = document.querySelectorAll('[data-reveal]')
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target) }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
+    revealEls.forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
       setProgress(max ? window.scrollY / max : 0)
@@ -60,12 +71,12 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-top"><span>WEDDING / PORTRAIT / FILM</span><span>KARNATAKA — INDIA</span></div>
-        <div className="hero-title">
+        <div className="hero-title" data-reveal="hero">
           <p className="eyebrow">01 / THE BEGINNING</p>
           <h1>Stories<br /><em>worth</em><br />remembering.</h1>
           <p className="hero-note">Photography for the loud celebrations,<br />the quiet glances and everything between.</p>
         </div>
-        <div className="hero-orbit">
+        <div className="hero-orbit" data-reveal="images">
           <button className="hero-photo hero-photo-a" onClick={() => setLightbox(0)}><img src={photos[0]} alt="Wedding moment" /></button>
           <button className="hero-photo hero-photo-b" onClick={() => setLightbox(7)}><img src={photos[7]} alt="Wedding moment" /></button>
           <button className="hero-photo hero-photo-c" onClick={() => setLightbox(13)}><img src={photos[13]} alt="Wedding moment" /></button>
@@ -80,7 +91,7 @@ export default function Home() {
         <div className="section-index">02 / THE APPROACH</div>
         <div className="manifesto-copy">
           <p className="kicker">NOT JUST A RECORD OF THE DAY.</p>
-          <h2>We want you to <i>feel</i> it again.</h2>
+          <h2 data-reveal="heading">We want you to <i>feel</i> it again.</h2>
           <div className="manifesto-grid">
             <p>Years from now, the important photographs won't be the ones where everyone looked at the camera. They'll be the hand on your shoulder, your mother's face, the friend laughing too hard.</p>
             <p>We work quietly and intuitively — letting the day unfold instead of forcing it into a template. The result is honest, cinematic and unmistakably yours.</p>
@@ -93,9 +104,9 @@ export default function Home() {
           <div><span className="section-index">03 / THE GALLERY</span><h2>Collected<br /><i>moments.</i></h2></div>
           <p>Thirty frames from the archive.<br />Open any photograph to enter.</p>
         </div>
-        <div className="masonry">
+        <div className="masonry" data-reveal-group>
           {photos.map((src, i) => (
-            <button className={`gallery-item item-${i + 1}`} key={src} onClick={() => setLightbox(i)}>
+            <button data-reveal="photo" className={`gallery-item item-${i + 1}`} key={src} onClick={() => setLightbox(i)}>
               <img src={src} alt={`Wedding photograph ${i + 1}`} loading={i < 8 ? 'eager' : 'lazy'} />
               <span>{String(i + 1).padStart(2, '0')}</span>
             </button>
@@ -105,14 +116,14 @@ export default function Home() {
 
       <section className="interlude">
         <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
-        <div className="interlude-copy"><span>04 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
+        <div className="interlude-copy" data-reveal="heading"><span>04 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
       <section className="films" id="films">
         <div className="films-head"><span className="section-index">05 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
-        <div className="film-stack">
+        <div className="film-stack" data-reveal-group>
           {films.map((film, i) => (
-            <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
+            <button data-reveal="film" className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
               <div className="film-media"><img src={film.poster} alt="" /><video src={film.src} muted loop playsInline onMouseEnter={e => e.currentTarget.play().catch(() => {})} onMouseLeave={e => { e.currentTarget.pause(); e.currentTarget.currentTime = 0 }} /></div>
               <div className="film-info"><span>0{i + 1}</span><div><h3>{film.title}</h3><p>{film.meta}</p></div><b>PLAY ↗</b></div>
             </button>
@@ -122,22 +133,22 @@ export default function Home() {
 
       <section className="process">
         <div className="section-index">06 / THE PROCESS</div>
-        <div className="process-body">
+        <div className="process-body" data-reveal-group>
           <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
           <div className="process-list">
-            <div><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
-            <div><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
-            <div><span>03</span><h3>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
+            <div data-reveal="row"><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
+            <div data-reveal="row"><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
+            <div data-reveal="row"><span>03</span><h3>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
           </div>
         </div>
       </section>
 
       <section className="services">
         <div className="section-index">06 / WHAT WE DO</div>
-        <div className="service-list">
-          <div><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE ↗</a></div>
-          <div><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION ↗</a></div>
-          <div><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS ↗</a></div>
+        <div className="service-list" data-reveal-group>
+          <div data-reveal="row"><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE ↗</a></div>
+          <div data-reveal="row"><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION ↗</a></div>
+          <div data-reveal="row"><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS ↗</a></div>
         </div>
       </section>
 
@@ -145,7 +156,7 @@ export default function Home() {
 
       <section className="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
-        <div className="closing-copy"><span>07 / YOUR STORY</span><h2>Your day.<br />Your people.<br /><i>Your photographs.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a href="#contact">CHECK YOUR DATE ↗</a></div>
+        <div className="closing-copy" data-reveal="heading"><span>07 / YOUR STORY</span><h2>Your day.<br />Your people.<br /><i>Your photographs.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
       <footer className="footer" id="contact">
