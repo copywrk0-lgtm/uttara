@@ -586,3 +586,33 @@ section[id],footer[id]{scroll-margin-top:96px}
  .intro-copy h2{font-size:clamp(2.5rem,10vw,4rem)!important}
  .contact-section{padding-block:clamp(4rem,10vw,7rem)!important}
 }
+
+/* FIXES-ONLY QA PASS */
+.ukp-new section{padding-block:clamp(3rem,7vw,6rem)!important}
+.ukp-gallery{padding-block:clamp(3rem,7vw,6rem)!important}
+.ukp-intro{padding-block:clamp(3rem,7vw,6rem)!important}
+.packages,.faq{padding-block:clamp(3rem,7vw,6rem)!important}
+.masonry-grid{gap:clamp(1.5rem,2.8vw,3rem) 2.5vw!important}
+.masonry-item,.masonry-item img{opacity:1!important;visibility:visible!important}
+.masonry-item img{display:block!important;object-fit:contain!important}
+.masonry-item.image-failed{min-height:180px;background:#d8d1c4!important;border:1px solid #aaa59b!important}
+.masonry-item.image-failed::after{content:"IMAGE UNAVAILABLE";display:grid;place-items:center;height:180px;font:12px 'DM Mono',monospace;letter-spacing:.08em;color:#4f4b45}
+.film-card,.film-media,.film-info{border:0!important;outline:0!important;box-shadow:none!important}
+.film-stack{background:transparent!important;gap:clamp(2rem,4vw,5rem)!important}
+.film-card:nth-child(2),.film-card:nth-child(3){border-top:0!important}
+.hero-slide img{object-fit:cover!important;object-position:center 35%!important}
+.hero-slide:nth-child(2) img{object-position:center 30%!important}
+.hero-slide:nth-child(3) img{object-position:center 35%!important}
+.hero-overlay{background:linear-gradient(180deg,rgba(18,16,14,.12) 0%,rgba(18,16,14,.24) 55%,rgba(18,16,14,.42) 100%)!important}
+.hero-indicators{bottom:34px!important}
+.hero-actions{margin-bottom:58px!important}
+.ukp-new .eyebrow,.ukp-new .section-index,.ukp-new .gallery-item span,.ukp-new .film-info span,.ukp-new .film-info p,.ukp-new .film-info b,.ukp-new .footer-top,.ukp-new .footer-bottom,.ukp-new .footer-label,.ukp-new .footer-main a,.ukp-new .footer-main span,.ukp-new .footer input,.ukp-new .footer textarea,.ukp-new .footer button{font-size:12px!important}
+.whatsapp-float{right:24px!important;bottom:24px!important}
+@media(max-width:600px){
+ .whatsapp-float{right:18px!important;bottom:18px!important;width:54px;height:54px}
+ .ukp-new section{padding-block:clamp(3rem,10vw,5rem)!important}
+ .hero-actions{margin-bottom:68px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .masonry-item,.masonry-item img{opacity:1!important;transform:none!important}
+}
