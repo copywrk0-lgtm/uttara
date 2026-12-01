@@ -12,14 +12,34 @@ const films = [
 export default function Home() {
   const [menu, setMenu] = useState(false)
   const [lightbox, setLightbox] = useState(null)
+  const [progress, setProgress] = useState(0)
+  const [activeSection, setActiveSection] = useState('WORK')
 
   useEffect(() => {
     document.body.style.overflow = lightbox !== null ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [lightbox])
 
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max ? window.scrollY / max : 0)
+      const ids = ['work','films','about','contact']
+      const current = ids.find(id => {
+        const el = document.getElementById(id)
+        return el && el.getBoundingClientRect().top < window.innerHeight * 0.45
+      })
+      if (current) setActiveSection(current === 'work' ? 'WORK' : current.toUpperCase())
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <main>
+      <div className="progress" style={{ transform: `scaleX(${progress})` }} />
+      <div className="cursor-dot" />
       <div className="loader">
         <span>UKP / 001</span>
         <div className="loader-name">UTTARA<br /><i>KARNATAKA</i></div>
@@ -28,7 +48,7 @@ export default function Home() {
 
       <header className="nav">
         <a className="brand" href="#top">UKP<span>UTTARA KARNATAKA</span></a>
-        <div className={`nav-links ${menu ? 'open' : ''}`}>
+        <div className="nav-current">{activeSection}</div><div className={`nav-links ${menu ? 'open' : ''}`}>
           <a href="#work" onClick={() => setMenu(false)}>WORK</a>
           <a href="#films" onClick={() => setMenu(false)}>FILMS</a>
           <a href="#about" onClick={() => setMenu(false)}>ABOUT</a>
@@ -100,6 +120,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="process">
+        <div className="section-index">06 / THE PROCESS</div>
+        <div className="process-body">
+          <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
+          <div className="process-list">
+            <div><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
+            <div><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
+            <div><span>03</span><h3>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section className="services">
         <div className="section-index">06 / WHAT WE DO</div>
         <div className="service-list">
@@ -108,6 +140,8 @@ export default function Home() {
           <div><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS ↗</a></div>
         </div>
       </section>
+
+      <section className="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE ↗</a></div></section>
 
       <section className="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
