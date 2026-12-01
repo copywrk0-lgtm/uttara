@@ -1,1 +1,16 @@
-{"name":"uttara-karnataka-photography","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"next":"^16.4.6","react":"^19.1.0","react-dom":"^19.1.0"}}
+{
+  "name": "uttara-karnataka-photography",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.17"
+  }
+}
