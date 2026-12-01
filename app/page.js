@@ -262,7 +262,7 @@ export default function Home() {
 
       <section className="process" id="process">
         <div className="section-index">06 / THE PROCESS</div>
-        <div className="process-body"-group>
+        <div className="process-body-group">
           <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
           <div className="process-list">
             <div><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
@@ -274,7 +274,7 @@ export default function Home() {
 
       <section className="services" id="services">
         <div className="section-index">06 / WHAT WE DO</div>
-        <div className="service-list"-group>
+        <div className="service-list-group">
           <div><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE →</a></div>
           <div><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION →</a></div>
           <div><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
