@@ -83,7 +83,7 @@ export default function Home() {
         rafId = requestAnimationFrame(raf)
 
         const ctx = gsap.context(() => {
-          gsap.fromTo('.hero h1', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, stagger: 0.1, ease: 'power4.out', delay: 0.1 })
+          gsap.fromTo('.hero-line-mask > span', { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.1, ease: 'power4.out', delay: 0.08 })
           const heroPhotos = gsap.utils.toArray('.hero-photo')
           gsap.fromTo(heroPhotos, { y: -28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, stagger: 0.14, ease: 'power3.out', delay: 0.15 })
 
