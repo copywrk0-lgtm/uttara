@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
-const heroSlides = [26, 1, 5]
-const galleryPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,26,27,28]
+const heroSlides = [26, 14, 5]
+const galleryPhotos = [0,1,9,3,4,5,6,7,8,14,15,16,17,18,19,20,21,26,27,28]
 const films = [
   { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
   { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[5] },
@@ -160,7 +160,7 @@ export default function Home() {
           </div>
         </div>
         <div className="portfolio-links">
-          <a href="#contact">Wedding portfolio <span>→</span></a>
+          <a href="#gallery">Wedding portfolio <span>→</span></a>
           <a href="#contact">Pre-wedding portfolio <span>→</span></a>
           <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">More on Instagram <span>↗</span></a>
         </div>
@@ -176,7 +176,7 @@ export default function Home() {
       </section>
 
       <section className="films" id="films" data-section="films">
-        <div className="films-head"><span className="section-index">05 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
+        <div className="films-head"><span className="section-index">04 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
         <div className="film-stack">
           {films.map((film, i) => (
             <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
@@ -199,7 +199,7 @@ export default function Home() {
       </section>
 
       <section className="process" id="process">
-        <div className="section-index">06 / THE PROCESS</div>
+        <div className="section-index">05 / THE PROCESS</div>
         <div className="process-body-group">
           <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
           <div className="process-list">
@@ -213,19 +213,19 @@ export default function Home() {
       <section className="services" id="services">
         <div className="section-index">06 / WHAT WE DO</div>
         <div className="service-list-group">
-          <div><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE →</a></div>
-          <div><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION →</a></div>
+          <div><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact-form">VIEW EXPERIENCE →</a></div>
+          <div><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact-form">START A CONVERSATION →</a></div>
           <div><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
         </div>
       </section>
 
       <section className="availability" id="availability">
   <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><img src={photos[26]} alt="Wedding moment" /></div></div>
-  <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div>
+  <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact-form">CHECK YOUR DATE →</a></div>
 </section>
 
       <section className="packages" id="packages">
-        <div className="section-index">07 / PACKAGES</div>
+        <div className="section-index">08 / PACKAGES</div>
         <div className="packages-head"><div><p className="eyebrow">COVERAGE, YOUR WAY</p><h2>Choose the way<br /><i>you want to remember.</i></h2></div><p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p></div>
         <div className="package-grid">
           <article><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
@@ -235,7 +235,7 @@ export default function Home() {
       </section>
 
       <section className="faq" id="faq">
-        <div className="section-index">08 / FAQ</div>
+        <div className="section-index">09 / FAQ</div>
         <div className="faq-grid">
           <div><p className="eyebrow">GOOD TO KNOW</p><h2>Before we<br /><i>get started.</i></h2></div>
           <div className="faq-list">
@@ -251,7 +251,27 @@ export default function Home() {
 
       <section className="closing" id="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
-        <div className="closing-copy"><span>09 / YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
+        <div className="closing-copy"><span>10 / YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
+      </section>
+
+      <section className="contact-section" id="contact-form">
+        <div className="section-index">10 / ENQUIRE</div>
+        <div className="contact-grid">
+          <div className="contact-copy">
+            <p className="eyebrow">LET'S TALK ABOUT YOUR DAY</p>
+            <h2>Tell us<br /><i>everything.</i></h2>
+            <p>Share your date, location and a little about what you're planning. We'll get back to you with availability and the next steps.</p>
+            <a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a>
+          </div>
+          <form className="enquiry-form" onSubmit={e => e.preventDefault()}>
+            <label>YOUR NAME<input name="name" type="text" required /></label>
+            <label>EMAIL<input name="email" type="email" required /></label>
+            <label>WEDDING DATE<input name="date" type="date" /></label>
+            <label>LOCATION<input name="location" type="text" /></label>
+            <label className="full">MESSAGE<textarea name="message" rows="5" /></label>
+            <button className="accent-button" type="submit">SEND ENQUIRY →</button>
+          </form>
+        </div>
       </section>
 
       <footer className="footer" id="contact">
