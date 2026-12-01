@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
-const heroSlides = [1, 15, 26]
+const heroSlides = [26, 1, 5]
 const galleryPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,26,27,28]
 const films = [
   { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
@@ -140,11 +140,6 @@ export default function Home() {
           <p className="eyebrow">01 / THE APPROACH</p>
           <div className="heading-mask"><h2 data-motion-heading>Every wedding is a story.<br /><em>We photograph yours.</em></h2></div>
           <p className="intro-body">We work quietly, observe closely and make photographs that feel like you — the grand gestures, the small glances and everything in between.</p>
-          <div className="stats">
-            <div><strong>{'{YEARS}+'}</strong><span>YEARS OF WORK</span></div>
-            <div><strong>{'{WEDDINGS}+'}</strong><span>WEDDINGS PHOTOGRAPHED</span></div>
-            <div><strong>30</strong><span>FRAMES IN THE ARCHIVE</span></div>
-          </div>
         </div>
       </section>
 
@@ -171,7 +166,9 @@ export default function Home() {
         </div>
       </section>
 
-      <a className="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">WA</a>
+      <a className="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27.5 4.6A14.4 14.4 0 0 0 4.8 21.9L3 28.7l7-1.8a14.4 14.4 0 0 0 17.5-22.3ZM16 27a11.9 11.9 0 0 1-6.1-1.7l-.4-.2-4.1 1.1 1.1-4-.3-.4A11.9 11.9 0 1 1 16 27Zm6.5-8.9c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.5.3-.9.1-2.4-1.2-4-2.2-5.6-5-.4-.7.4-.7 1.1-2.3.1-.3 0-.6-.1-.8-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.2s1.3 3.7 1.5 4c.2.3 2.5 3.9 6 5.4 2.2 1 3 1.1 4.1.9.7-.1 2.4-1 2.8-1.9.4-.9.4-1.7.3-1.9-.1-.2-.3-.3-.7-.5Z"/></svg>
+</a>
 
       <section className="interlude" id="in-between">
         <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
@@ -227,15 +224,45 @@ export default function Home() {
   <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div>
 </section>
 
+      <section className="packages" id="packages">
+        <div className="section-index">07 / PACKAGES</div>
+        <div className="packages-head"><div><p className="eyebrow">COVERAGE, YOUR WAY</p><h2>Choose the way<br /><i>you want to remember.</i></h2></div><p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p></div>
+        <div className="package-grid">
+          <article><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
+          <article><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
+          <article><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></article>
+        </div>
+      </section>
+
+      <section className="faq" id="faq">
+        <div className="section-index">08 / FAQ</div>
+        <div className="faq-grid">
+          <div><p className="eyebrow">GOOD TO KNOW</p><h2>Before we<br /><i>get started.</i></h2></div>
+          <div className="faq-list">
+            <details><summary>Where do you cover?</summary><p>We photograph weddings across Karnataka and can travel for destination celebrations.</p></details>
+            <details><summary>How far in advance should we book?</summary><p>Popular dates can fill early, so reaching out as soon as you have your date is the safest move.</p></details>
+            <details><summary>What's included?</summary><p>Your final collection is shaped around the coverage you choose. We'll walk you through the options before you book.</p></details>
+            <details><summary>Do you shoot candid or traditional?</summary><p>Both. We stay observant and unobtrusive while making sure the important rituals and family photographs are covered.</p></details>
+            <details><summary>When will we receive our photographs?</summary><p>Delivery timing depends on the collection and season. We'll confirm the expected timeline when you book.</p></details>
+            <details><summary>Do you travel?</summary><p>Yes. Tell us where you're getting married and we'll work out the travel details with you.</p></details>
+          </div>
+        </div>
+      </section>
+
       <section className="closing" id="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
-        <div className="closing-copy"><span>07 / YOUR STORY</span><h2>Your day.<br />Your people.<br /><i>Your photographs.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a href="#contact">CHECK YOUR DATE ↗</a></div>
+        <div className="closing-copy"><span>09 / YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
       <footer className="footer" id="contact">
         <div className="footer-top"><span>UTTARA KARNATAKA PHOTOGRAPHY</span><span>EST. 2015 / KARNATAKA, INDIA</span></div>
-        <div className="footer-main"><div><p className="big">Let's make<br /><i>something real.</i></p><div className="contact-meta"><a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM →</a><span>AVAILABLE FOR 2027 DATES</span></div></div><form onSubmit={e => e.preventDefault()}><input placeholder="YOUR NAME" required /><input placeholder="EMAIL" type="email" required /><input placeholder="WEDDING DATE" type="date" /><input placeholder="LOCATION" /><textarea placeholder="TELL US A LITTLE ABOUT YOUR DAY" /><button>SEND ENQUIRY →</button></form></div>
-        <div className="footer-bottom"><span>© 2026 UKP</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM →</a><span>BACK TO TOP ↑</span></div>
+        <div className="footer-main">
+          <div className="footer-brand"><p className="big">Let's make<br /><i>something real.</i></p><a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a></div>
+          <div><span className="footer-label">EXPLORE</span><a href="#gallery">WORK →</a><a href="#films">FILMS →</a><a href="#about">ABOUT →</a></div>
+          <div><span className="footer-label">STUDIO</span><span>KARNATAKA, INDIA</span><span>AVAILABLE FOR 2027 DATES</span><span>WEDDINGS / PORTRAITS / FILMS</span></div>
+          <div><span className="footer-label">SOCIAL</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://wa.me/" target="_blank" rel="noreferrer">WHATSAPP ↗</a><a href="#contact">ENQUIRE ↗</a></div>
+        </div>
+        <div className="footer-bottom"><span>© 2026 UKP</span><span>UTTARA KARNATAKA</span><a href="#top">BACK TO TOP ↑</a></div>
       </footer>
 
       {lightbox !== null && (
