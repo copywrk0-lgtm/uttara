@@ -171,7 +171,7 @@ export default function Home() {
         <div className="hero-top"><span>WEDDING / PORTRAIT / FILM</span><span>KARNATAKA — INDIA</span></div>
         <div className="hero-title">
           <p className="eyebrow">01 / THE BEGINNING</p>
-          <h1>Stories<br /><em>worth</em><br />remembering.</h1>
+          <h1 aria-label="Stories worth remembering"><span className="hero-line-mask"><span>Stories</span></span><br /><span className="hero-line-mask"><span><em>worth</em></span></span><br /><span className="hero-line-mask"><span>remembering.</span></span></h1>
           <p className="hero-note">Photography for the loud celebrations,<br />the quiet glances and everything between.</p>
         </div>
         <div className="hero-orbit">
