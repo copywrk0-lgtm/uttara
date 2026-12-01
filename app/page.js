@@ -3,11 +3,35 @@
 import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
-const films = [
-  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[13] },
-  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[1] },
-  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: photos[2] },
+
+const galleryChapters = [
+  {
+    title: 'Weddings',
+    note: 'CEREMONY / PEOPLE / THE DETAILS',
+    items: [
+      [0, '01 — The quiet before'], [1, '02 — Together'], [2, '03 — Getting ready'], [3, '04 — A shared glance'],
+      [4, '05 — Mehendi'], [5, '06 — The bride'], [6, '07 — Bridal details'], [7, '08 — The two of you'], [8, '09 — After the ceremony']
+    ]
+  },
+  {
+    title: 'Portraits',
+    note: 'PEOPLE / PLACE / PRESENCE',
+    items: [
+      [14, '15 — Portrait / I'], [15, '16 — Portrait / II'], [16, '17 — Portrait / III'], [17, '18 — Portrait / IV'],
+      [18, '19 — Portrait / V'], [19, '20 — Portrait / VI'], [20, '21 — Portrait / VII'], [21, '22 — Portrait / VIII'],
+      [22, '23 — Portrait / IX'], [23, '24 — Portrait / X']
+    ]
+  },
+  {
+    title: 'Pre-wedding',
+    note: 'SLOW DAYS / OPEN AIR / TWO PEOPLE',
+    items: [
+      [26, '27 — Out in the open'], [27, '28 — An afternoon together'], [28, '29 — In the light']
+    ]
+  }
 ]
+
+const films = [
 
 export default function Home() {
   const [menu, setMenu] = useState(false)
@@ -80,7 +104,7 @@ export default function Home() {
           <a href="#about" onClick={() => setMenu(false)}>ABOUT</a>
           <a href="#contact" onClick={() => setMenu(false)}>CONTACT</a>
         </div>
-        <a className="nav-cta" href="#contact">CHECK AVAILABILITY ↗</a>
+        <a className="nav-cta" href="#contact">CHECK AVAILABILITY →</a>
         <button className="menu-btn" onClick={() => setMenu(!menu)} aria-label="Menu"><span/><span/></button>
       </header>
 
@@ -119,12 +143,32 @@ export default function Home() {
           <div><span className="section-index">03 / THE GALLERY</span><h2>Collected<br /><i>moments.</i></h2></div>
           <p>Thirty frames from the archive.<br />Open any photograph to enter.</p>
         </div>
-        <div className="masonry" data-reveal-group>
-          {photos.map((src, i) => (
-            <button data-reveal="image" className={`gallery-item item-${i + 1}`} key={src} onClick={() => setLightbox(i)}>
-              <img data-parallax src={src} alt={`Wedding photograph ${i + 1}`} loading={i < 8 ? 'eager' : 'lazy'} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = photos[0] }} />
-              <span>{String(i + 1).padStart(2, '0')}</span>
-            </button>
+        <div className="gallery-chapters">
+          {galleryChapters.map((chapter, chapterIndex) => (
+            <section className="gallery-chapter" key={chapter.title}>
+              <div className="chapter-label">
+                <span>{String(chapterIndex + 1).padStart(2, '0')}</span>
+                <div><strong>{chapter.title}</strong><small>{chapter.note}</small></div>
+              </div>
+              <div className="chapter-grid">
+                {chapter.items.map(([photoIndex, caption], i) => (
+                  <button
+                    className={`gallery-item gallery-item-${i % 4}`}
+                    key={photos[photoIndex]}
+                    onClick={() => setLightbox(photoIndex)}
+                  >
+                    <img
+                      data-parallax
+                      src={photos[photoIndex]}
+                      alt={caption.replace(/^\d+ — /, '')}
+                      loading="lazy"
+                      onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = photos[0] }}
+                    />
+                    <span>{caption}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </section>
@@ -161,13 +205,13 @@ export default function Home() {
       <section className="services">
         <div className="section-index">06 / WHAT WE DO</div>
         <div className="service-list" data-reveal-group>
-          <div data-reveal="row"><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE ↗</a></div>
-          <div data-reveal="row"><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION ↗</a></div>
-          <div data-reveal="row"><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS ↗</a></div>
+          <div data-reveal="row"><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact">VIEW EXPERIENCE →</a></div>
+          <div data-reveal="row"><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact">START A CONVERSATION →</a></div>
+          <div data-reveal="row"><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
         </div>
       </section>
 
-      <section className="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE ↗</a></div></section>
+      <section className="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div></section>
 
       <section className="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
@@ -176,8 +220,8 @@ export default function Home() {
 
       <footer className="footer" id="contact">
         <div className="footer-top"><span>UTTARA KARNATAKA PHOTOGRAPHY</span><span>EST. 2015 / KARNATAKA, INDIA</span></div>
-        <div className="footer-main"><div><p className="big">Let's make<br /><i>something real.</i></p><a href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com ↗</a></div><form onSubmit={e => e.preventDefault()}><input placeholder="YOUR NAME" required /><input placeholder="EMAIL" type="email" required /><input placeholder="WEDDING DATE" type="date" /><input placeholder="LOCATION" /><textarea placeholder="TELL US A LITTLE ABOUT YOUR DAY" /><button>SEND ENQUIRY ↗</button></form></div>
-        <div className="footer-bottom"><span>© 2026 UKP</span><span>INSTAGRAM ↗</span><span>BACK TO TOP ↑</span></div>
+        <div className="footer-main"><div><p className="big">Let's make<br /><i>something real.</i></p><div className="contact-meta"><a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM →</a><span>AVAILABLE FOR 2027 DATES</span></div></div><form onSubmit={e => e.preventDefault()}><input placeholder="YOUR NAME" required /><input placeholder="EMAIL" type="email" required /><input placeholder="WEDDING DATE" type="date" /><input placeholder="LOCATION" /><textarea placeholder="TELL US A LITTLE ABOUT YOUR DAY" /><button>SEND ENQUIRY →</button></form></div>
+        <div className="footer-bottom"><span>© 2026 UKP</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM →</a><span>BACK TO TOP ↑</span></div>
       </footer>
 
       {lightbox !== null && (
