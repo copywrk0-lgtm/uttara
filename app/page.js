@@ -133,7 +133,7 @@ export default function Home() {
         </div>
         <div className="intro-copy">
           <p className="eyebrow">01 / THE APPROACH</p>
-          <h2 data-motion-heading>Every wedding is a story.<br /><em>We photograph yours.</em></h2>
+          <div className="heading-mask"><h2 data-motion-heading>Every wedding is a story.<br /><em>We photograph yours.</em></h2></div>
           <p className="intro-body">We work quietly, observe closely and make photographs that feel like you — the grand gestures, the small glances and everything in between.</p>
           <div className="stats">
             <div><strong>{'{YEARS}+'}</strong><span>YEARS OF WORK</span></div>
@@ -145,7 +145,7 @@ export default function Home() {
 
       <section className="ukp-gallery" id="gallery">
         <div className="gallery-title">
-          <div><p className="eyebrow">02 / THE ARCHIVE</p><h2 data-motion-heading>Moments we've <em>captured.</em></h2></div>
+          <div><p className="eyebrow">02 / THE ARCHIVE</p><div className="heading-mask"><h2 data-motion-heading>Moments we've <em>captured.</em></h2></div></div>
           <p className="gallery-description">A selection of real celebrations, portraits and quiet in-between moments from the UKP archive.</p>
         </div>
         <div className="gallery-wrap">
