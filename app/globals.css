@@ -261,3 +261,8 @@ section[id],footer[id]{scroll-margin-top:96px}
   .chapter-grid-weddings,.chapter-grid-portraits,.chapter-grid-pre-wedding{grid-template-columns:1fr 1fr}
   .gallery-item span{font-size:12px!important}
 }
+
+/* GSAP motion-ready headline masks */
+.hero-line-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hero-line-mask>span{display:inline-block;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.hero-line-mask{overflow:visible}.hero-line-mask>span{transform:none!important;opacity:1!important}}
