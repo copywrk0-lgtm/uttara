@@ -228,7 +228,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="availability" id="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div></section>
+      <section className="availability" id="availability"><div><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2></div><div><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact">CHECK YOUR DATE →</a></div><div className="availability-photo"><img src={photos[26]} alt="Wedding moment" /></div></section>
 
       <section className="closing" id="closing">
         <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
