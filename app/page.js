@@ -3,44 +3,19 @@
 import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
-
-const galleryChapters = [
-  {
-    title: 'Weddings',
-    note: 'CEREMONY / PEOPLE / THE DETAILS',
-    items: [
-      [0, '01 — The quiet before'], [1, '02 — Together'], [6, '03 — Getting ready'], [5, '04 — A shared glance']
-    ]
-  },
-  {
-    title: 'Portraits',
-    note: 'PEOPLE / PLACE / PRESENCE',
-    items: [
-      [14, '15 — Portrait / I'], [15, '16 — Portrait / II'], [16, '17 — Portrait / III'],
-      [18, '19 — Portrait / V'], [19, '20 — Portrait / VI'], [20, '21 — Portrait / VII'],
-      [21, '22 — Portrait / VIII'], [22, '23 — Portrait / IX'], [23, '24 — Portrait / X']
-    ]
-  },
-  {
-    title: 'Pre-wedding',
-    note: 'SLOW DAYS / OPEN AIR / TWO PEOPLE',
-    items: [
-      [26, '27 — Out in the open'], [27, '28 — An afternoon together'], [28, '29 — In the light']
-    ]
-  }
-]
-
-const films = [
-  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
-  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[5] },
-  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: photos[6] },
-]
+const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
+const heroSlides = [1, 15, 26]
+const galleryPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,26,27,28]
 
 export default function Home() {
   const [menu, setMenu] = useState(false)
   const [lightbox, setLightbox] = useState(null)
-  const [progress, setProgress] = useState(0)
-  const [activeSection, setActiveSection] = useState('WORK')
+  const [heroSlide, setHeroSlide] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setHeroSlide((value) => (value + 1) % heroSlides.length), 5000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = lightbox !== null ? 'hidden' : ''
@@ -48,13 +23,11 @@ export default function Home() {
   }, [lightbox])
 
   useEffect(() => {
-    if (lightbox === null) return
+    if (lightbox === null || typeof lightbox !== 'number') return
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setLightbox(null)
-      if (typeof lightbox === 'number') {
-        if (event.key === 'ArrowRight') setLightbox((lightbox + 1) % photos.length)
-        if (event.key === 'ArrowLeft') setLightbox((lightbox - 1 + photos.length) % photos.length)
-      }
+      if (event.key === 'ArrowRight') setLightbox((value) => (value + 1) % photos.length)
+      if (event.key === 'ArrowLeft') setLightbox((value) => (value - 1 + photos.length) % photos.length)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -75,50 +48,34 @@ export default function Home() {
         ])
         if (cancelled) return
         gsap.registerPlugin(ScrollTrigger)
-
-        const lenis = new Lenis({ smoothWheel: true, lerp: 0.085 })
+        const lenis = new Lenis({ smoothWheel: true, lerp: 0.08 })
         let rafId
         const raf = (time) => { lenis.raf(time * 1000); rafId = requestAnimationFrame(raf) }
         rafId = requestAnimationFrame(raf)
 
         const ctx = gsap.context(() => {
-          gsap.fromTo('.hero-line-mask > span', { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.1, ease: 'power4.out', delay: 0.08 })
-          const heroPhotos = gsap.utils.toArray('.hero-photo')
-          gsap.fromTo(heroPhotos, { y: -28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, stagger: 0.14, ease: 'power3.out', delay: 0.15 })
-
-          heroPhotos.forEach((photo, index) => {
-            const depth = [8, 14, 20][index]
-            photo.addEventListener('pointermove', (event) => {
-              const rect = photo.getBoundingClientRect()
-              const nx = ((event.clientX - rect.left) / rect.width - 0.5) * depth
-              const ny = ((event.clientY - rect.top) / rect.height - 0.5) * depth
-              gsap.to(photo, { x: nx, y: ny, duration: 0.6, overwrite: true })
+          gsap.utils.toArray('[data-motion-heading]').forEach((heading) => {
+            gsap.fromTo(heading, { y: 36, opacity: 0 }, {
+              y: 0, opacity: 1, duration: .8, ease: 'power3.out',
+              scrollTrigger: { trigger: heading, start: 'top 88%', once: true }
             })
           })
 
-          gsap.utils.toArray('.gallery-item').forEach((item, index) => {
-            const img = item.querySelector('img')
-            gsap.fromTo(item, { clipPath: 'inset(100% 0 0 0)' }, {
-              clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'power3.inOut',
-              scrollTrigger: { trigger: item, start: 'top 88%', once: true }
-            })
-            gsap.fromTo(img, { scale: 1.15 }, {
-              scale: 1, duration: 1.35, ease: 'power3.out',
-              scrollTrigger: { trigger: item, start: 'top 88%', once: true }
-            })
-            gsap.to(img, {
-              y: index % 4 === 0 ? -40 : index % 4 === 1 ? 24 : index % 4 === 2 ? -18 : 32,
-              scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: 1.5 }
+          gsap.utils.toArray('.masonry-item').forEach((item, index) => {
+            gsap.fromTo(item, { y: 28, opacity: .45 }, {
+              y: 0, opacity: 1, duration: .75, delay: (index % 3) * .06, ease: 'power3.out',
+              scrollTrigger: { trigger: item, start: 'top 92%', once: true }
             })
           })
 
-          const ticker = document.querySelector('.ticker div')
-          if (ticker) {
-            const tween = gsap.to(ticker, { xPercent: -35, duration: 42, ease: 'none', repeat: -1 })
-            ticker.addEventListener('mouseenter', () => tween.timeScale(0))
-            ticker.addEventListener('mouseleave', () => tween.timeScale(1))
-          }
+          gsap.utils.toArray('.gallery-rule').forEach((line) => {
+            gsap.fromTo(line, { scaleY: 0, transformOrigin: 'top' }, {
+              scaleY: 1, duration: 1.2, ease: 'power2.out',
+              scrollTrigger: { trigger: line, start: 'top 85%', once: true }
+            })
+          })
         })
+
         cleanup = () => { ctx.revert(); lenis.destroy(); cancelAnimationFrame(rafId) }
       } catch (error) {
         console.error('Motion setup failed:', error)
@@ -128,108 +85,88 @@ export default function Home() {
     return () => { cancelled = true; cleanup() }
   }, [])
 
-  useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max ? window.scrollY / max : 0)
-      const ids = ['work','films','about','contact']
-      const current = ids.find(id => {
-        const el = document.getElementById(id)
-        return el && el.getBoundingClientRect().top < window.innerHeight * 0.45
-      })
-      if (current) setActiveSection(current === 'work' ? 'WORK' : current.toUpperCase())
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <main>
-      <div className="progress" style={{ transform: `scaleX(${progress})` }} />
-      <div className="cursor-dot" />
-      <div className="loader">
-        <span>UKP / 001</span>
-        <div className="loader-name">UTTARA<br /><i>KARNATAKA</i></div>
-        <span>PHOTOGRAPHY / FILMS</span>
-      </div>
-
-      <header className="nav">
-        <a className="brand" href="#top">UKP<span>UTTARA KARNATAKA</span></a>
-        <div className="nav-current">{activeSection}</div><div className={`nav-links ${menu ? 'open' : ''}`}>
-          <a href="#work" onClick={() => setMenu(false)}>WORK</a>
-          <a href="#films" onClick={() => setMenu(false)}>FILMS</a>
-          <a href="#about" onClick={() => setMenu(false)}>ABOUT</a>
-          <a href="#contact" onClick={() => setMenu(false)}>CONTACT</a>
-        </div>
-        <a className="nav-cta" href="#contact">CHECK AVAILABILITY →</a>
-        <button className="menu-btn" onClick={() => setMenu(!menu)} aria-label="Menu"><span/><span/></button>
+    <main className="ukp-new">
+      <header className="site-header">
+        <nav className="header-side header-left">
+          <a href="#gallery">WORK</a>
+          <a href="#films">FILMS</a>
+        </nav>
+        <a className="ukp-logo" href="#top" aria-label="Uttara Karnataka Photography">
+          <span>UKP</span><small>UTTARA KARNATAKA</small>
+        </a>
+        <nav className="header-side header-right">
+          <a href="#about">ABOUT</a>
+          <a href="#contact">CONTACT</a>
+          <a className="accent-button" href="#availability">CHECK AVAILABILITY</a>
+        </nav>
+        <button className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu"><span/><span/></button>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-top"><span>WEDDING / PORTRAIT / FILM</span><span>KARNATAKA — INDIA</span></div>
-        <div className="hero-title">
-          <p className="eyebrow">01 / THE BEGINNING</p>
-          <h1 aria-label="Stories worth remembering"><span className="hero-line-mask"><span>Stories</span></span><br /><span className="hero-line-mask"><span><em>worth</em></span></span><br /><span className="hero-line-mask"><span>remembering.</span></span></h1>
-          <p className="hero-note">Photography for the loud celebrations,<br />the quiet glances and everything between.</p>
+      {menu && <div className="mobile-nav"><a href="#gallery" onClick={() => setMenu(false)}>WORK</a><a href="#about" onClick={() => setMenu(false)}>ABOUT</a><a href="#contact" onClick={() => setMenu(false)}>CONTACT</a><a className="accent-button" href="#availability" onClick={() => setMenu(false)}>CHECK AVAILABILITY</a></div>}
+
+      <section className="ukp-hero" id="top">
+        <div className="hero-slides" aria-label="Wedding photography highlights">
+          {heroSlides.map((photoIndex, index) => (
+            <div className={`hero-slide ${heroSlide === index ? 'is-active' : ''}`} key={photoIndex}>
+              <img src={photos[photoIndex]} alt="Wedding photography by Uttara Karnataka Photography" />
+            </div>
+          ))}
         </div>
-        <div className="hero-orbit">
-          <button className="hero-photo hero-photo-a" onClick={() => setLightbox(0)}><img src={photos[0]} alt="Wedding moment" /></button>
-          <button className="hero-photo hero-photo-b" onClick={() => setLightbox(7)}><img src={photos[7]} alt="Wedding moment" /></button>
-          <button className="hero-photo hero-photo-c" onClick={() => setLightbox(13)}><img src={photos[13]} alt="Wedding moment" /></button>
-          <span className="orbit-copy">A collection of<br />real moments.</span>
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <p className="hero-kicker">WEDDING PHOTOGRAPHY / UTTARA KARNATAKA</p>
+          <h1><span>WEDDING PHOTOGRAPHER</span><em>in Uttara Karnataka</em></h1>
+          <p className="hero-sub">Honest photographs, cinematic films and the people you never want to forget.</p>
+          <div className="hero-actions"><a className="accent-button" href="#availability">CHECK AVAILABILITY</a><a className="ghost-button" href="#gallery">VIEW STORIES</a></div>
         </div>
-        <div className="hero-bottom"><span>SCROLL TO ENTER</span><span>↓</span><span>30 FRAMES / 03 FILMS</span></div>
+        <div className="hero-indicators" aria-label="Hero slides">
+          {heroSlides.map((_, index) => <button key={index} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)} aria-label={`Go to slide ${index + 1}`}><span /></button>)}
+        </div>
+        <div className="hero-meta"><span>WEDDINGS / PORTRAITS / FILMS</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
-      <div className="ticker"><div>WEDDINGS ✦ PRE-WEDDINGS ✦ PORTRAITS ✦ FILMS ✦ STORIES ✦ WEDDINGS ✦ PRE-WEDDINGS ✦ PORTRAITS ✦ FILMS ✦ STORIES ✦</div></div>
-
-      <section className="manifesto" id="about">
-        <div className="section-index">02 / THE APPROACH</div>
-        <div className="manifesto-copy">
-          <p className="kicker">NOT JUST A RECORD OF THE DAY.</p>
-          <h2>We want you to <i>feel</i> it again.</h2>
-          <div className="manifesto-grid">
-            <p>Years from now, the important photographs won't be the ones where everyone looked at the camera. They'll be the hand on your shoulder, your mother's face, the friend laughing too hard.</p>
-            <p>We work quietly and intuitively — letting the day unfold instead of forcing it into a template. The result is honest, cinematic and unmistakably yours.</p>
+      <section className="ukp-intro" id="about">
+        <div className="intro-collage">
+          <figure className="intro-photo intro-photo-a"><img src={photos[0]} alt="Wedding portrait" /></figure>
+          <figure className="intro-photo intro-photo-b"><img src={photos[7]} alt="Wedding couple" /></figure>
+        </div>
+        <div className="intro-copy">
+          <p className="eyebrow">01 / THE APPROACH</p>
+          <h2 data-motion-heading>Every wedding is a story.<br /><em>We photograph yours.</em></h2>
+          <p className="intro-body">We work quietly, observe closely and make photographs that feel like you — the grand gestures, the small glances and everything in between.</p>
+          <div className="stats">
+            <div><strong>{'{YEARS}+'}</strong><span>YEARS OF WORK</span></div>
+            <div><strong>{'{WEDDINGS}+'}</strong><span>WEDDINGS PHOTOGRAPHED</span></div>
+            <div><strong>30</strong><span>FRAMES IN THE ARCHIVE</span></div>
           </div>
         </div>
       </section>
 
-      <section className="gallery" id="work" data-section="gallery">
-        <div className="gallery-head">
-          <div><span className="section-index">03 / THE GALLERY</span><h2>Collected<br /><i>moments.</i></h2></div>
-          <p>Thirty frames from the archive.<br />Open any photograph to enter.</p>
+      <section className="ukp-gallery" id="gallery">
+        <div className="gallery-title">
+          <div><p className="eyebrow">02 / THE ARCHIVE</p><h2 data-motion-heading>Moments we've <em>captured.</em></h2></div>
+          <p className="gallery-description">A selection of real celebrations, portraits and quiet in-between moments from the UKP archive.</p>
         </div>
-        <div className="gallery-chapters">
-          {galleryChapters.map((chapter, chapterIndex) => (
-            <section className="gallery-chapter" key={chapter.title}>
-              <div className="chapter-label">
-                <span>{String(chapterIndex + 1).padStart(2, '0')}</span>
-                <div><strong>{chapter.title}</strong><small>{chapter.note}</small></div>
-              </div>
-              <div className={`chapter-grid chapter-grid-${chapter.title.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
-                {chapter.items.map(([photoIndex, caption], i) => (
-                  <button
-                    className={`gallery-item gallery-item-${i % 4}`}
-                    key={photos[photoIndex]}
-                    onClick={() => setLightbox(photoIndex)}
-                  >
-                    <img
-                     
-                      src={photos[photoIndex]}
-                      alt={caption.replace(/^\d+ — /, '')}
-                      loading="lazy"
-                      onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = photos[0] }}
-                    />
-                    <span>{caption}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div className="gallery-wrap">
+          <div className="gallery-rule" />
+          <div className="masonry-grid">
+            {galleryPhotos.slice(0,15).map((photoIndex, index) => (
+              <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
+                <img src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} loading={index < 4 ? 'eager' : 'lazy'} />
+                <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="portfolio-links">
+          <a href="#contact">Wedding portfolio <span>→</span></a>
+          <a href="#contact">Pre-wedding portfolio <span>→</span></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">More on Instagram <span>↗</span></a>
         </div>
       </section>
+
+      <a className="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">WA</a>
 
       <section className="interlude" id="in-between">
         <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
