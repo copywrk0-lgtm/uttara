@@ -68,8 +68,8 @@ export default function Home() {
           })
 
           gsap.utils.toArray('.masonry-item').forEach((item, index) => {
-            gsap.fromTo(item, { y: 28, opacity: .45 }, {
-              y: 0, opacity: 1, duration: .75, delay: (index % 3) * .06, ease: 'power3.out',
+            gsap.fromTo(item, { y: 20, opacity: .8, scale: .985 }, {
+              y: 0, opacity: 1, scale: 1, duration: .75, delay: (index % 3) * .06, ease: 'power3.out',
               scrollTrigger: { trigger: item, start: 'top 92%', once: true }
             })
           })
