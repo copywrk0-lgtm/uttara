@@ -9,7 +9,7 @@ const galleryChapters = [
     title: 'Weddings',
     note: 'CEREMONY / PEOPLE / THE DETAILS',
     items: [
-      [0, '01 — The quiet before'], [1, '02 — Together'], [2, '03 — Getting ready'], [3, '04 — A shared glance'],
+      [0, '01 — The quiet before'], [1, '02 — Together'], [3, '03 — Getting ready'], [3, '04 — A shared glance'],
       [4, '05 — Mehendi'], [5, '06 — The bride'], [6, '07 — Bridal details'], [7, '08 — The two of you'], [8, '09 — After the ceremony']
     ]
   },
@@ -62,29 +62,71 @@ export default function Home() {
   }, [lightbox])
 
   useEffect(() => {
-    const revealEls = document.querySelectorAll('[data-reveal]')
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target) }
-      })
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
-    revealEls.forEach(el => io.observe(el))
-    return () => io.disconnect()
-  }, [])
+    let cleanup = () => {}
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
 
-  useEffect(() => {
-    let raf = 0
-    const tick = () => {
-      document.querySelectorAll('[data-parallax]').forEach(el => {
-        const r = el.getBoundingClientRect()
-        const center = window.innerHeight * 0.5
-        const delta = (center - (r.top + r.height * 0.5)) / window.innerHeight
-        el.style.setProperty('--parallax-y', `${Math.max(-14, Math.min(14, delta * 18))}px`)
-      })
-      raf = requestAnimationFrame(tick)
+    let cancelled = false
+    const loadMotion = async () => {
+      try {
+        const [{ gsap }, { ScrollTrigger }, { Lenis }] = await Promise.all([
+          import('gsap'),
+          import('gsap/ScrollTrigger'),
+          import('lenis'),
+        ])
+        if (cancelled) return
+        gsap.registerPlugin(ScrollTrigger)
+
+        const lenis = new Lenis({ smoothWheel: true, lerp: 0.085 })
+        let rafId
+        const raf = (time) => { lenis.raf(time * 1000); rafId = requestAnimationFrame(raf) }
+        rafId = requestAnimationFrame(raf)
+
+        const ctx = gsap.context(() => {
+          gsap.fromTo('.hero h1', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, stagger: 0.1, ease: 'power4.out', delay: 0.1 })
+          const heroPhotos = gsap.utils.toArray('.hero-photo')
+          gsap.fromTo(heroPhotos, { y: -28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, stagger: 0.14, ease: 'power3.out', delay: 0.15 })
+
+          heroPhotos.forEach((photo, index) => {
+            const depth = [8, 14, 20][index]
+            photo.addEventListener('pointermove', (event) => {
+              const rect = photo.getBoundingClientRect()
+              const nx = ((event.clientX - rect.left) / rect.width - 0.5) * depth
+              const ny = ((event.clientY - rect.top) / rect.height - 0.5) * depth
+              gsap.to(photo, { x: nx, y: ny, duration: 0.6, overwrite: true })
+            })
+          })
+
+          gsap.utils.toArray('.gallery-item').forEach((item, index) => {
+            const img = item.querySelector('img')
+            gsap.fromTo(item, { clipPath: 'inset(100% 0 0 0)' }, {
+              clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'power3.inOut',
+              scrollTrigger: { trigger: item, start: 'top 88%', once: true }
+            })
+            gsap.fromTo(img, { scale: 1.15 }, {
+              scale: 1, duration: 1.35, ease: 'power3.out',
+              scrollTrigger: { trigger: item, start: 'top 88%', once: true }
+            })
+            gsap.to(img, {
+              y: index % 4 === 0 ? -40 : index % 4 === 1 ? 24 : index % 4 === 2 ? -18 : 32,
+              scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: 1.5 }
+            })
+          })
+
+          const ticker = document.querySelector('.ticker div')
+          if (ticker) {
+            const tween = gsap.to(ticker, { xPercent: -35, duration: 42, ease: 'none', repeat: -1 })
+            ticker.addEventListener('mouseenter', () => tween.timeScale(0))
+            ticker.addEventListener('mouseleave', () => tween.timeScale(1))
+          }
+        })
+        cleanup = () => { ctx.revert(); lenis.destroy(); cancelAnimationFrame(rafId) }
+      } catch (error) {
+        console.error('Motion setup failed:', error)
+      }
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    loadMotion()
+    return () => { cancelled = true; cleanup() }
   }, [])
 
   useEffect(() => {
