@@ -818,3 +818,46 @@ section[id],footer[id]{scroll-margin-top:96px}
 @media(prefers-reduced-motion:reduce){
   .remember-image img{transform:none!important;transition:none!important}
 }
+
+
+/* MASKED IMAGE REVEALS — approach + archive
+   Images remain fully visible by default. The hidden start state is only
+   enabled after GSAP/ScrollTrigger successfully initialize. */
+.masked-image{
+  display:block;
+  width:100%;
+  overflow:hidden;
+  clip-path:inset(0 0 0 0);
+  will-change:clip-path;
+}
+.masked-image img{
+  display:block;
+  width:100%;
+  transform:scale(1);
+  will-change:transform;
+}
+html.motion-ready .masked-image{
+  clip-path:inset(100% 0 0 0);
+}
+html.motion-ready .masked-image img{
+  transform:scale(1.1);
+}
+.intro-photo .masked-image,
+.masonry-item .masked-image{
+  height:100%;
+}
+.intro-photo .masked-image img{
+  height:100%;
+  object-fit:cover;
+}
+.masonry-item .masked-image img{
+  height:auto;
+  object-fit:contain;
+}
+@media(prefers-reduced-motion:reduce){
+  html.motion-ready .masked-image,
+  html.motion-ready .masked-image img{
+    clip-path:inset(0 0 0 0)!important;
+    transform:none!important;
+  }
+}
