@@ -9,17 +9,16 @@ const galleryChapters = [
     title: 'Weddings',
     note: 'CEREMONY / PEOPLE / THE DETAILS',
     items: [
-      [0, '01 — The quiet before'], [1, '02 — Together'], [3, '03 — Getting ready'], [3, '04 — A shared glance'],
-      [4, '05 — Mehendi'], [5, '06 — The bride'], [6, '07 — Bridal details'], [7, '08 — The two of you'], [8, '09 — After the ceremony']
+      [0, '01 — The quiet before'], [1, '02 — Together'], [6, '03 — Getting ready'], [5, '04 — A shared glance']
     ]
   },
   {
     title: 'Portraits',
     note: 'PEOPLE / PLACE / PRESENCE',
     items: [
-      [14, '15 — Portrait / I'], [15, '16 — Portrait / II'], [16, '17 — Portrait / III'], [17, '18 — Portrait / IV'],
-      [18, '19 — Portrait / V'], [19, '20 — Portrait / VI'], [20, '21 — Portrait / VII'], [21, '22 — Portrait / VIII'],
-      [22, '23 — Portrait / IX'], [23, '24 — Portrait / X']
+      [14, '15 — Portrait / I'], [15, '16 — Portrait / II'], [16, '17 — Portrait / III'],
+      [18, '19 — Portrait / V'], [19, '20 — Portrait / VI'], [20, '21 — Portrait / VII'],
+      [21, '22 — Portrait / VIII'], [22, '23 — Portrait / IX'], [23, '24 — Portrait / X']
     ]
   },
   {
@@ -32,9 +31,9 @@ const galleryChapters = [
 ]
 
 const films = [
-  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[13] },
+  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
   { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[1] },
-  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: photos[2] },
+  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: photos[6] },
 ]
 
 export default function Home() {
