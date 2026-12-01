@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
-const heroSlides = [26, 0, 5]
-const galleryPhotos = [0,1,9,3,4,5,6,7,14,15,16,17,18,19,20,21,26,27,28,29]
+const heroSlides = [26, 14, 5]
+const galleryPhotos = [0,1,2,3,4,5,6,7,14,15,16,17,18,19,20,21,26,27,28]
 const films = [
   { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[1] },
   { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[5] },
@@ -154,7 +154,7 @@ export default function Home() {
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
               <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
-                <img src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} loading={index < 4 ? 'eager' : 'lazy'} />
+                <img src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} loading="eager" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.classList.add('image-failed') }} />
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
             ))}
@@ -262,7 +262,7 @@ export default function Home() {
             <p className="eyebrow">LET'S TALK ABOUT YOUR DAY</p>
             <h2>Tell us<br /><i>everything.</i></h2>
             <p>Share your date, location and a little about what you're planning. We'll get back to you with availability and the next steps.</p>
-            <a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a>
+            
           </div>
           <form className="enquiry-form" onSubmit={async (e) => {
               e.preventDefault()
@@ -296,12 +296,12 @@ export default function Home() {
       </section>
 
       <footer className="footer" id="contact">
-        <div className="footer-top"><span>UTTARA KARNATAKA PHOTOGRAPHY</span><span>EST. 2015 / KARNATAKA, INDIA</span></div>
+        <div className="footer-top"><span>UTTARA KARNATAKA PHOTOGRAPHY</span><span>KARNATAKA, INDIA</span></div>
         <div className="footer-main">
           <div className="footer-brand"><p className="big">Let's make<br /><i>something real.</i></p><a className="contact-email" href="mailto:hello@uttarakarnatakaphotography.com">hello@uttarakarnatakaphotography.com →</a></div>
           <div><span className="footer-label">EXPLORE</span><a href="#gallery">WORK →</a><a href="#films">FILMS →</a><a href="#about">ABOUT →</a></div>
-          <div><span className="footer-label">STUDIO</span><span>KARNATAKA, INDIA</span><span>AVAILABLE FOR 2027 DATES</span><span>WEDDINGS / PORTRAITS / FILMS</span></div>
-          <div><span className="footer-label">SOCIAL</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="https://wa.me/" target="_blank" rel="noreferrer">WHATSAPP ↗</a><a href="#contact">ENQUIRE ↗</a></div>
+          <div><span className="footer-label">STUDIO</span><span>KARNATAKA, INDIA</span><span>WEDDINGS / PORTRAITS / FILMS</span></div>
+          <div><span className="footer-label">SOCIAL</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="#contact">ENQUIRE ↗</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 UKP</span><span>UTTARA KARNATAKA</span><a href="#top">BACK TO TOP ↑</a></div>
       </footer>
