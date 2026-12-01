@@ -455,8 +455,6 @@ section[id],footer[id]{scroll-margin-top:96px}
 }
 
 /* final QA */
-:root{--font-display:var(--font-display)}
-.ukp-new{--font-display:var(--font-display)}
 .hero-content h1{font-family:var(--font-display)!important;letter-spacing:-0.02em!important}
 .hero-content h1 em{font-family:var(--font-display)!important;font-style:italic;font-weight:400;letter-spacing:-0.02em!important}
 .hero-slide img{object-position:center 28%}
