@@ -61,11 +61,21 @@ export default function Home() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!('IntersectionObserver' in window)) return
 
-    document.documentElement.classList.add('motion-ready')
-
     const revealItems = Array.from(document.querySelectorAll('[data-motion-reveal]'))
     const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
     const cards = Array.from(document.querySelectorAll('.remember-card'))
+    const isOnScreen = (element) => {
+      const rect = element.getBoundingClientRect()
+      return rect.bottom > 0 && rect.top < window.innerHeight
+    }
+
+    revealItems.forEach((item) => {
+      if (isOnScreen(item)) item.classList.add('is-visible')
+    })
+    headings.forEach((heading) => {
+      if (isOnScreen(heading)) heading.classList.add('is-visible')
+    })
+    document.documentElement.classList.add('motion-ready')
 
     const observer = new IntersectionObserver((entries) => {
       const visibleCards = entries
@@ -82,7 +92,7 @@ export default function Home() {
         entry.target.classList.add('is-visible')
         if (!entry.target.classList.contains('remember-card')) observer.unobserve(entry.target)
       })
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
+    }, { threshold: 0.01, rootMargin: '0px 0px 15% 0px' })
 
     revealItems.forEach((item) => observer.observe(item))
     headings.forEach((heading) => observer.observe(heading))
@@ -91,35 +101,6 @@ export default function Home() {
     return () => {
       observer.disconnect()
       document.documentElement.classList.remove('motion-ready')
-    }
-  }, [])
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 900) return
-
-    const photos = Array.from(document.querySelectorAll('.remember-image img[data-parallax]'))
-    if (!photos.length) return
-
-    let frame = 0
-    const update = () => {
-      frame = 0
-      photos.forEach((image) => {
-        const rect = image.parentElement.getBoundingClientRect()
-        const progress = (window.innerHeight / 2 - (rect.top + rect.height / 2)) / Math.max(window.innerHeight, rect.height)
-        const offset = Math.max(-20, Math.min(20, progress * 40))
-        image.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`)
-      })
-    }
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
 
@@ -312,15 +293,15 @@ export default function Home() {
           </div>
           <div className="remember-cards">
             <article className={`remember-card ${coverageActive === 0 ? 'is-active' : ''}`}>
-              <div className="remember-image" ><Image data-parallax src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
+              <div className="remember-image" ><Image src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy" ><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className={`remember-card ${coverageActive === 1 ? 'is-active' : ''}`}>
-              <div className="remember-image"><Image data-parallax src={photos[15]} alt="Wedding portrait" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
+              <div className="remember-image"><Image src={photos[15]} alt="Wedding portrait" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className={`remember-card ${coverageActive === 2 ? 'is-active' : ''}`}>
-              <div className="remember-image"><Image data-parallax src={photos[16]} alt="Wedding detail" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
+              <div className="remember-image"><Image src={photos[16]} alt="Wedding detail" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
           </div>
