@@ -1243,8 +1243,8 @@ html.js.motion-ready .masonry-item:nth-child(3n){transition-delay:50ms!important
 }
 .gallery-wrap::before{left:33.333333%}
 .gallery-wrap::after{left:66.666667%}
-html.js.gallery-motion-ready .gallery-wrap.is-visible::before,
-html.js.gallery-motion-ready .gallery-wrap.is-visible::after{
+html.js.gallery-motion-ready .ukp-gallery.is-visible .gallery-wrap::before,
+html.js.gallery-motion-ready .ukp-gallery.is-visible .gallery-wrap::after{
   transform:scaleY(1);
 }
 .masonry-0{transform:translateY(0)!important}
