@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
@@ -45,6 +46,7 @@ export default function Home() {
     if (reduced) return
 
     let cancelled = false
+
     const loadMotion = async () => {
       try {
         const [{ gsap }, { ScrollTrigger }, { Lenis }] = await Promise.all([
@@ -53,82 +55,144 @@ export default function Home() {
           import('lenis'),
         ])
         if (cancelled) return
+
         gsap.registerPlugin(ScrollTrigger)
-        document.documentElement.classList.add('motion-ready')
+
+        const revealTargets = gsap.utils.toArray('.masked-image')
+        const isBelowViewport = (element) => element.getBoundingClientRect().top >= window.innerHeight
+
+        // CSS never hides reveal targets. JS applies a from-state only to
+        // elements that are actually below the viewport after hydration.
+        revealTargets.forEach((element) => {
+          if (isBelowViewport(element)) {
+            gsap.set(element, { clipPath: 'inset(100% 0 0 0)' })
+            const image = element.querySelector('img')
+            if (image) gsap.set(image, { scale: 1.08 })
+          }
+        })
+
         const lenis = new Lenis({ smoothWheel: true, lerp: 0.08 })
         let rafId
-        const raf = (time) => { lenis.raf(time * 1000); rafId = requestAnimationFrame(raf) }
+        const raf = (time) => {
+          lenis.raf(time * 1000)
+          rafId = requestAnimationFrame(raf)
+        }
         rafId = requestAnimationFrame(raf)
+        lenis.on('scroll', ScrollTrigger.update)
+
+        const forceShow = (mask) => {
+          if (!mask || mask.dataset.revealed === 'true') return
+          mask.dataset.revealed = 'true'
+          gsap.to(mask, {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            ease: 'power3.inOut',
+            overwrite: true,
+          })
+          const image = mask.querySelector('img')
+          if (image) {
+            gsap.to(image, {
+              scale: 1,
+              duration: 1.05,
+              ease: 'power3.out',
+              overwrite: true,
+            })
+          }
+        }
 
         const ctx = gsap.context(() => {
           gsap.utils.toArray('[data-motion-heading]').forEach((heading) => {
-            gsap.fromTo(heading, { y: 36, opacity: 0 }, {
-              y: 0, opacity: 1, duration: .8, ease: 'power3.out',
-              scrollTrigger: { trigger: heading, start: 'top 88%', once: true }
-            })
-          })
-
-          gsap.utils.toArray('[data-reveal-group="approach"]').forEach((mask, index) => {
-            gsap.to(mask, {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 1.05,
-              delay: index * 0.12,
-              ease: 'power3.inOut',
-              scrollTrigger: { trigger: mask, start: 'top 82%', once: true }
-            })
-            const image = mask.querySelector('img')
-            if (image) {
-              gsap.to(image, {
-                scale: 1,
-                duration: 1.2,
-                delay: index * 0.12,
+            if (heading.getBoundingClientRect().top >= window.innerHeight) {
+              gsap.set(heading, { y: 36, opacity: 0 })
+            }
+            ScrollTrigger.create({
+              trigger: heading,
+              start: 'top 95%',
+              once: true,
+              onEnter: () => gsap.to(heading, {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
                 ease: 'power3.out',
-                scrollTrigger: { trigger: mask, start: 'top 82%', once: true }
-              })
-            }
+                overwrite: true,
+              }),
+            })
           })
 
-          gsap.utils.toArray('[data-reveal-group="archive"]').forEach((mask, index) => {
-            const delay = (index % 3) * 0.1
-            gsap.to(mask, {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 0.95,
-              delay,
-              ease: 'power3.inOut',
-              scrollTrigger: { trigger: mask, start: 'top 88%', once: true }
-            })
-            const image = mask.querySelector('img')
-            if (image) {
-              gsap.to(image, {
-                scale: 1,
-                duration: 1.1,
-                delay,
-                ease: 'power2.out',
-                scrollTrigger: { trigger: mask, start: 'top 88%', once: true }
-              })
+          revealTargets.forEach((mask) => {
+            if (!isBelowViewport(mask)) {
+              gsap.set(mask, { clipPath: 'inset(0% 0% 0% 0%)' })
+              const image = mask.querySelector('img')
+              if (image) gsap.set(image, { scale: 1 })
+              mask.dataset.revealed = 'true'
+              return
             }
+
+            let fallbackTimer
+            const armFallback = () => {
+              clearTimeout(fallbackTimer)
+              if (mask.dataset.revealed === 'true') return
+              fallbackTimer = window.setTimeout(() => {
+                if (mask.getBoundingClientRect().top < window.innerHeight * 1.05) {
+                  forceShow(mask)
+                }
+              }, 1500)
+            }
+
+            ScrollTrigger.create({
+              trigger: mask,
+              start: 'top 95%',
+              once: true,
+              onEnter: () => {
+                armFallback()
+                forceShow(mask)
+              },
+            })
+
+            ScrollTrigger.create({
+              trigger: mask,
+              start: 'top 95%',
+              end: 'bottom top',
+              onEnter: armFallback,
+              onEnterBack: armFallback,
+            })
+
+            if (mask.getBoundingClientRect().top < window.innerHeight * 1.05) armFallback()
           })
 
           gsap.utils.toArray('.gallery-rule').forEach((line) => {
             gsap.fromTo(line, { scaleY: 0, transformOrigin: 'top' }, {
-              scaleY: 1, duration: 1.2, ease: 'power2.out',
-              scrollTrigger: { trigger: line, start: 'top 85%', once: true }
+              scaleY: 1,
+              duration: 1.2,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: line, start: 'top 95%', once: true },
             })
           })
         })
+
+        const refresh = () => ScrollTrigger.refresh()
+        window.addEventListener('load', refresh, { once: true })
+        document.querySelectorAll('img').forEach((image) => {
+          if (!image.complete) image.addEventListener('load', refresh, { once: true })
+        })
+        refresh()
 
         cleanup = () => {
           ctx.revert()
           lenis.destroy()
           cancelAnimationFrame(rafId)
-          document.documentElement.classList.remove('motion-ready')
+          window.removeEventListener('load', refresh)
         }
       } catch (error) {
         console.error('Motion setup failed:', error)
       }
     }
+
     loadMotion()
-    return () => { cancelled = true; cleanup() }
+    return () => {
+      cancelled = true
+      cleanup()
+    }
   }, [])
 
   return (
@@ -155,7 +219,7 @@ export default function Home() {
         <div className="hero-slides" aria-label="Wedding photography highlights">
           {heroSlides.map((photoIndex, index) => (
             <div className={`hero-slide ${heroSlide === index ? 'is-active' : ''}`} key={photoIndex}>
-              <img src={photos[photoIndex]} alt="Wedding photography by Uttara Karnataka Photography" />
+              <Image src={photos[photoIndex]} alt="Wedding photography by Uttara Karnataka Photography" fill priority sizes="100vw" />
             </div>
           ))}
         </div>
@@ -174,8 +238,8 @@ export default function Home() {
 
       <section className="ukp-intro" id="about">
         <div className="intro-collage">
-          <figure className="intro-photo intro-photo-a"><span className="masked-image" data-reveal-group="approach"><img src={photos[0]} alt="Wedding portrait" /></span></figure>
-          <figure className="intro-photo intro-photo-b"><span className="masked-image" data-reveal-group="approach"><img src={photos[7]} alt="Wedding couple" /></span></figure>
+          <figure className="intro-photo intro-photo-a"><span className="masked-image" data-reveal-group="approach"><Image src={photos[0]} alt="Wedding portrait" fill sizes="(max-width: 800px) 80vw, 38vw" /></span></figure>
+          <figure className="intro-photo intro-photo-b"><span className="masked-image" data-reveal-group="approach"><Image src={photos[7]} alt="Wedding couple" fill sizes="(max-width: 800px) 80vw, 38vw" /></span></figure>
         </div>
         <div className="intro-copy">
           <p className="eyebrow">01 / THE APPROACH</p>
@@ -186,7 +250,7 @@ export default function Home() {
 
       <section className="ukp-gallery" id="gallery">
         <div className="gallery-title">
-          <div><p className="eyebrow">02 / THE ARCHIVE</p><div className="heading-mask"><h2 data-motion-heading>Moments we've <em>captured.</em></h2></div></div>
+          <div><p className="eyebrow">02 / THE ARCHIVE</p><div className="heading-mask"><h2 className="gallery-display-heading" data-motion-heading>Moments we've <em>captured.</em></h2></div></div>
           <p className="gallery-description">A selection of real celebrations, portraits and quiet in-between moments from the UKP archive.</p>
         </div>
         <div className="gallery-wrap">
@@ -194,7 +258,7 @@ export default function Home() {
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
               <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
-                <span className="masked-image" data-reveal-group="archive"><img src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} loading="eager" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.parentElement.classList.add('image-failed') }} /></span>
+                <span className="masked-image" data-reveal-group="archive"><Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} fill sizes="(max-width: 800px) 100vw, 33vw" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.parentElement.classList.add('image-failed') }} /></span>
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
             ))}
@@ -212,8 +276,8 @@ export default function Home() {
 </a>
 
       <section className="interlude" id="in-between">
-        <div className="interlude-image"><img src={photos[20]} alt="Wedding detail" /></div>
-        <div className="interlude-copy"><span>03 / THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
+        <div className="interlude-image"><Image src={photos[20]} alt="Wedding detail" fill sizes="100vw" /></div>
+        <div className="interlude-copy"><span>THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
       <section className="films" id="films" data-section="films">
@@ -222,9 +286,13 @@ export default function Home() {
           {films.map((film, i) => (
             <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
               <div className="film-media">
-  <img
+  <Image
     src={film.poster}
     alt=""
+    fill
+    sizes="(max-width: 800px) 100vw, 70vw"
+    loading="eager"
+    unoptimized={film.poster.endsWith('.svg')}
     onError={(e) => {
       console.error('Film poster failed to load:', film.poster)
       e.currentTarget.style.display = 'none'
@@ -261,7 +329,7 @@ export default function Home() {
       </section>
 
       <section className="availability" id="availability">
-  <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><img src={photos[26]} alt="Wedding moment" /></div></div>
+  <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><Image src={photos[26]} alt="Wedding moment" fill sizes="(max-width: 800px) 100vw, 50vw" /></div></div>
   <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact-form">CHECK YOUR DATE →</a></div>
 </section>
 
@@ -275,15 +343,15 @@ export default function Home() {
           </div>
           <div className="remember-cards">
             <article className="remember-card">
-              <div className="remember-image"><img src={photos[14]} alt="Wedding celebration" loading="eager" /></div>
+              <div className="remember-image"><Image src={photos[14]} alt="Wedding celebration" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
               <div className="remember-card-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className="remember-card">
-              <div className="remember-image"><img src={photos[15]} alt="Wedding portrait" loading="eager" /></div>
+              <div className="remember-image"><Image src={photos[15]} alt="Wedding portrait" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
               <div className="remember-card-copy"><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className="remember-card">
-              <div className="remember-image"><img src={photos[16]} alt="Wedding detail" loading="eager" /></div>
+              <div className="remember-image"><Image src={photos[16]} alt="Wedding detail" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
               <div className="remember-card-copy"><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
           </div>
@@ -306,12 +374,12 @@ export default function Home() {
       </section>
 
       <section className="closing" id="closing">
-        <div className="closing-image"><img src={photos[26]} alt="Couple portrait" /></div>
-        <div className="closing-copy"><span>10 / YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
+        <div className="closing-image"><Image src={photos[26]} alt="Couple portrait" fill sizes="100vw" /></div>
+        <div className="closing-copy"><span>YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
       <section className="contact-section" id="contact-form">
-        <div className="section-index">11 / ENQUIRE</div>
+        <div className="section-index">ENQUIRE</div>
         <div className="contact-grid">
           <div className="contact-copy">
             <p className="eyebrow">LET'S TALK ABOUT YOUR DAY</p>
