@@ -18,13 +18,13 @@ export default function Home() {
   const [lightbox, setLightbox] = useState(null)
   const [heroSlide, setHeroSlide] = useState(0)
   const heroRef = useRef(null)
+  const [coverageActive, setCoverageActive] = useState(0)
   const [formState, setFormState] = useState('idle')
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reduceMotion.matches) return
 
-    // Preload slides 2 and 3 so the first transition never waits on the network.
     const preload = heroSlides.slice(1).map((photoIndex) => {
       const image = new window.Image()
       image.decoding = 'async'
@@ -32,51 +32,43 @@ export default function Home() {
       return image
     })
 
-    let timer = null
-    let hovering = false
-
-    const stop = () => {
-      if (timer !== null) {
-        window.clearInterval(timer)
-        timer = null
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        setHeroSlide((value) => (value + 1) % heroSlides.length)
       }
-    }
-
-    const start = () => {
-      if (document.hidden || hovering || timer !== null) return
-      timer = window.setInterval(() => {
-        if (!document.hidden && !hovering) {
-          setHeroSlide((value) => (value + 1) % heroSlides.length)
-        }
-      }, 5000)
-    }
+    }, 5000)
 
     const onVisibilityChange = () => {
-      if (document.hidden) stop()
-      else start()
-    }
-    const onMouseEnter = () => {
-      hovering = true
-      stop()
-    }
-    const onMouseLeave = () => {
-      hovering = false
-      start()
+      if (document.hidden) return
+      setHeroSlide((value) => value % heroSlides.length)
     }
 
-    const hero = heroRef.current
-    hero?.addEventListener('mouseenter', onMouseEnter)
-    hero?.addEventListener('mouseleave', onMouseLeave)
     document.addEventListener('visibilitychange', onVisibilityChange)
-    start()
 
     return () => {
-      stop()
-      hero?.removeEventListener('mouseenter', onMouseEnter)
-      hero?.removeEventListener('mouseleave', onMouseLeave)
+      window.clearInterval(timer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
       preload.forEach((image) => { image.src = '' })
     }
+  }, [])
+
+  useEffect(() => {
+    const cards = Array.from(document.querySelectorAll('.remember-card'))
+    if (!cards.length || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+      if (visible) {
+        const index = cards.indexOf(visible.target)
+        if (index >= 0) setCoverageActive(index)
+      }
+    }, { rootMargin: '-20% 0px -35% 0px', threshold: [0.1, 0.35, 0.6] })
+
+    cards.forEach((card) => observer.observe(card))
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -273,17 +265,19 @@ export default function Home() {
             <p className="eyebrow">COVERAGE, YOUR WAY</p>
             <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i>you want to remember.</i></h2></div>
             <p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p>
+            <a className="remember-cta" href="#availability">CHECK AVAILABILITY →</a>
+            <div className="remember-counter" aria-live="polite"><span>{String(coverageActive + 1).padStart(2, '0')}</span> / 03</div>
           </div>
           <div className="remember-cards">
-            <article className="remember-card">
+            <article className={`remember-card ${coverageActive === 0 ? 'is-active' : ''}`}>
               <div className="remember-image"><Image src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
-            <article className="remember-card">
+            <article className={`remember-card ${coverageActive === 1 ? 'is-active' : ''}`}>
               <div className="remember-image"><Image src={photos[15]} alt="Wedding portrait" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
-            <article className="remember-card">
+            <article className={`remember-card ${coverageActive === 2 ? 'is-active' : ''}`}>
               <div className="remember-image"><Image src={photos[16]} alt="Wedding detail" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
@@ -302,6 +296,38 @@ export default function Home() {
             <details><summary>Do you shoot candid or traditional?</summary><p>Both. We stay observant and unobtrusive while making sure the important rituals and family photographs are covered.</p></details>
             <details><summary>When will we receive our photographs?</summary><p>Delivery timing depends on the collection and season. We'll confirm the expected timeline when you book.</p></details>
             <details><summary>Do you travel?</summary><p>Yes. Tell us where you're getting married and we'll work out the travel details with you.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-section" id="studio">
+        <div className="section-index">10 / VISIT</div>
+        <div className="studio-grid">
+          <div className="studio-photo">
+            <Image
+              src="/images/studio-maski.webp"
+              alt="UK Photography studio in Maski"
+              width={1077}
+              height={1460}
+              sizes="(max-width: 900px) 100vw, 420px"
+              loading="lazy"
+            />
+          </div>
+          <div className="studio-copy">
+            <p className="eyebrow">COME BY WHEN YOU'RE READY</p>
+            <div className="heading-mask">
+              <h2 data-motion-heading>Visit our studio<br /><i>in Maski.</i></h2>
+            </div>
+            <p>Drop in to look through albums and plan your day in person. Please message us before you visit.</p>
+            <address>
+              <strong>UK Photography</strong>
+              <span>XM44+6GR, Maski</span>
+              <span>Karnataka 584124, India</span>
+            </address>
+            <div className="studio-links">
+              <a href="https://www.google.com/maps/search/?api=1&query=XM44%2B6GR%20Maski%20Karnataka%20584124" target="_blank" rel="noreferrer">GET DIRECTIONS ↗</a>
+              <a href="#contact-form">CONTACT PAGE →</a>
+            </div>
           </div>
         </div>
       </section>
