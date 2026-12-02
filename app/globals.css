@@ -967,8 +967,9 @@ html.text-motion-ready [data-motion-heading].is-visible{
 .remember-section{overflow:visible!important}
 .remember-layout{overflow:visible!important;align-items:start!important}
 .remember-sticky{position:sticky!important;top:calc(var(--header-height) + 2rem)!important;align-self:start!important}
-.remember-card-copy{opacity:.5;transition:opacity .45s ease}
+.remember-card-copy{opacity:.6;transition:opacity .45s ease}
 .remember-card.is-active .remember-card-copy{opacity:1}
+.remember-image{opacity:1!important}
 .remember-cta{
   display:inline-block;
   margin-top:2rem;
@@ -1216,3 +1217,10 @@ html.js.motion-ready .masonry-item:nth-child(3n){transition-delay:50ms!important
     transition:none!important;
   }
 }
+
+
+/* TARGETED POLISH — coverage text dimming + film first-paint clarity */
+.remember-card-copy{opacity:.6!important;transition:opacity .45s ease!important}
+.remember-card.is-active .remember-card-copy{opacity:1!important}
+.remember-image,.remember-image img{opacity:1!important;visibility:visible!important}
+.film-media,.film-media img{opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;transition:none!important}
