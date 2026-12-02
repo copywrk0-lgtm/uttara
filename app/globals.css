@@ -1137,3 +1137,108 @@ html.text-motion-ready [data-motion-heading].is-visible{
   object-fit:cover!important;
   display:block!important;
 }
+
+
+/* SAFE MOTION — CSS ONLY + ONE IO */
+:root{
+  --motion-ease:cubic-bezier(0.22,1,0.36,1);
+}
+html.js.motion-ready [data-motion-reveal]{
+  opacity:0!important;
+  transform:translateY(24px)!important;
+  transition:opacity .9s var(--motion-ease),transform .9s var(--motion-ease)!important;
+}
+html.js.motion-ready [data-motion-reveal].is-visible{
+  opacity:1!important;
+  transform:none!important;
+}
+html.js.motion-ready [data-motion-heading]{
+  opacity:0!important;
+  transform:translateY(20px)!important;
+  transition:opacity .9s var(--motion-ease),transform .9s var(--motion-ease)!important;
+}
+html.js.motion-ready [data-motion-heading].is-visible{
+  opacity:1!important;
+  transform:none!important;
+}
+html.js.motion-ready .masonry-item:nth-child(3n+1){transition-delay:0ms!important}
+html.js.motion-ready .masonry-item:nth-child(3n+2){transition-delay:80ms!important}
+html.js.motion-ready .masonry-item:nth-child(3n){transition-delay:160ms!important}
+
+html.js.motion-ready .coverage-lines span{
+  opacity:0!important;
+  transform:translateY(20px)!important;
+  transition:opacity .9s var(--motion-ease),transform .9s var(--motion-ease)!important;
+}
+html.js.motion-ready .remember-sticky .coverage-lines.is-visible span{
+  opacity:1!important;
+  transform:none!important;
+}
+html.js.motion-ready .remember-sticky .coverage-lines.is-visible span:nth-child(2){
+  transition-delay:150ms!important;
+}
+
+html.js.motion-ready .remember-card:not(.is-active) .remember-image,
+html.js.motion-ready .remember-card:not(.is-active) .remember-card-copy{
+  opacity:.35!important;
+  transition:opacity .5s var(--motion-ease),transform .9s var(--motion-ease)!important;
+}
+html.js.motion-ready .remember-card.is-active .remember-image,
+html.js.motion-ready .remember-card.is-active .remember-card-copy{
+  opacity:1!important;
+}
+html.js.motion-ready .remember-card .remember-image{
+  transition-delay:0ms!important;
+}
+html.js.motion-ready .remember-card .remember-card-copy{
+  transition-delay:120ms!important;
+}
+.remember-image img{
+  --parallax-y:0px;
+  transform:translate3d(0,var(--parallax-y),0);
+  transition:transform .8s var(--motion-ease)!important;
+}
+@media (hover:hover) and (min-width:901px){
+  .intro-photo img,
+  .masonry-item img,
+  .interlude-image img,
+  .film-media img,
+  .studio-photo img,
+  .remember-image img,
+  .closing-image img{
+    transition:transform .8s var(--motion-ease)!important;
+  }
+  .intro-photo:hover img,
+  .masonry-item:hover img,
+  .interlude-image:hover img,
+  .film-card:hover .film-media img,
+  .studio-photo:hover img,
+  .remember-image:hover img,
+  .closing-image:hover img{
+    transform:scale(1.04)!important;
+  }
+}
+@media (max-width:900px){
+  html.js.motion-ready .remember-card:not(.is-active) .remember-image,
+  html.js.motion-ready .remember-card:not(.is-active) .remember-card-copy{
+    opacity:1!important;
+  }
+  .remember-image img{
+    transform:none!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html.js.motion-ready [data-motion-reveal],
+  html.js.motion-ready [data-motion-heading],
+  html.js.motion-ready .coverage-lines span,
+  html.js.motion-ready .remember-card .remember-image,
+  html.js.motion-ready .remember-card .remember-card-copy{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+  .remember-image img{
+    transform:none!important;
+    transition:none!important;
+  }
+}
