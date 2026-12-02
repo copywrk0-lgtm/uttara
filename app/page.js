@@ -305,7 +305,7 @@ export default function Home() {
         <div className="studio-grid">
           <div className="studio-photo">
             <Image
-              src="/images/studio-maski.webp"
+              src="/images/studio-maski.jpg"
               alt="UK Photography studio in Maski"
               width={1077}
               height={1460}
