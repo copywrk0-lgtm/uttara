@@ -1,27 +1,82 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
 const heroSlides = [14, 1, 15]
 const galleryPhotos = [14,1,15,3,16,5,6,7,9,17,18,19,20,21,22]
 const films = [
-  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: '/images/day-in-motion-lotus-thumbnail.svg' },
-  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: '/images/quiet-before-thumbnail.webp' },
-  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: '/images/after-the-vows-thumbnail.webp' },
+  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: '/images/wedding_02.webp' },
+  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: '/images/wedding_04.webp' },
+  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: '/images/wedding_14.webp' },
 ]
 
 export default function Home() {
   const [menu, setMenu] = useState(false)
   const [lightbox, setLightbox] = useState(null)
   const [heroSlide, setHeroSlide] = useState(0)
+  const heroRef = useRef(null)
   const [formState, setFormState] = useState('idle')
 
   useEffect(() => {
-    const timer = window.setInterval(() => setHeroSlide((value) => (value + 1) % heroSlides.length), 5000)
-    return () => window.clearInterval(timer)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reduceMotion.matches) return
+
+    // Preload slides 2 and 3 so the first transition never waits on the network.
+    const preload = heroSlides.slice(1).map((photoIndex) => {
+      const image = new window.Image()
+      image.decoding = 'async'
+      image.src = photos[photoIndex]
+      return image
+    })
+
+    let timer = null
+    let hovering = false
+
+    const stop = () => {
+      if (timer !== null) {
+        window.clearInterval(timer)
+        timer = null
+      }
+    }
+
+    const start = () => {
+      if (document.hidden || hovering || timer !== null) return
+      timer = window.setInterval(() => {
+        if (!document.hidden && !hovering) {
+          setHeroSlide((value) => (value + 1) % heroSlides.length)
+        }
+      }, 5000)
+    }
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stop()
+      else start()
+    }
+    const onMouseEnter = () => {
+      hovering = true
+      stop()
+    }
+    const onMouseLeave = () => {
+      hovering = false
+      start()
+    }
+
+    const hero = heroRef.current
+    hero?.addEventListener('mouseenter', onMouseEnter)
+    hero?.addEventListener('mouseleave', onMouseLeave)
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    start()
+
+    return () => {
+      stop()
+      hero?.removeEventListener('mouseenter', onMouseEnter)
+      hero?.removeEventListener('mouseleave', onMouseLeave)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      preload.forEach((image) => { image.src = '' })
+    }
   }, [])
 
   useEffect(() => {
@@ -91,7 +146,7 @@ export default function Home() {
 
       {menu && <div className="mobile-nav"><a href="#gallery" onClick={() => setMenu(false)}>WORK</a><a href="#about" onClick={() => setMenu(false)}>ABOUT</a><a href="#contact" onClick={() => setMenu(false)}>CONTACT</a><a className="accent-button" href="#availability" onClick={() => setMenu(false)}>CHECK AVAILABILITY</a></div>}
 
-      <section className="ukp-hero" id="top">
+      <section className="ukp-hero" id="top" ref={heroRef}>
         <div className="hero-slides" aria-label="Wedding photography highlights">
           {heroSlides.map((photoIndex, index) => (
             <div className={`hero-slide ${heroSlide === index ? 'is-active' : ''}`} key={photoIndex}>
