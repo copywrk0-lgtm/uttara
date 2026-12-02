@@ -7,12 +7,6 @@ const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i 
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
 const heroSlides = [14, 1, 15]
 const galleryPhotos = [14,1,15,3,16,5,6,7,17,18,19,20,21,22]
-const films = [
-  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: '/films/lotus.jpg' },
-  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: '/films/ambika.jpg' },
-  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: '/films/tabby.jpg' },
-]
-
 export default function Home() {
   const [menu, setMenu] = useState(false)
   const [lightbox, setLightbox] = useState(null)
@@ -63,6 +57,8 @@ export default function Home() {
 
     const revealItems = Array.from(document.querySelectorAll('[data-motion-reveal]'))
     const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
+    const gallery = document.querySelector('.ukp-gallery')
+    const galleryItems = Array.from(document.querySelectorAll('.ukp-gallery .masonry-item'))
     const cards = Array.from(document.querySelectorAll('.remember-card'))
     const isOnScreen = (element) => {
       const rect = element.getBoundingClientRect()
@@ -75,7 +71,12 @@ export default function Home() {
     headings.forEach((heading) => {
       if (isOnScreen(heading)) heading.classList.add('is-visible')
     })
+    if (gallery && isOnScreen(gallery)) {
+      gallery.classList.add('is-visible')
+      galleryItems.forEach((item) => item.classList.add('is-visible'))
+    }
     document.documentElement.classList.add('motion-ready')
+    document.documentElement.classList.add('gallery-motion-ready')
 
     const observer = new IntersectionObserver((entries) => {
       const visibleCards = entries
@@ -90,17 +91,24 @@ export default function Home() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return
         entry.target.classList.add('is-visible')
-        if (!entry.target.classList.contains('remember-card')) observer.unobserve(entry.target)
+        if (entry.target === gallery) {
+          galleryItems.forEach((item) => item.classList.add('is-visible'))
+          observer.unobserve(entry.target)
+        } else if (!entry.target.classList.contains('remember-card')) {
+          observer.unobserve(entry.target)
+        }
       })
     }, { threshold: 0.01, rootMargin: '0px 0px 15% 0px' })
 
     revealItems.forEach((item) => observer.observe(item))
     headings.forEach((heading) => observer.observe(heading))
+    if (gallery) observer.observe(gallery)
     cards.forEach((card) => observer.observe(card))
 
     return () => {
       observer.disconnect()
       document.documentElement.classList.remove('motion-ready')
+      document.documentElement.classList.remove('gallery-motion-ready')
     }
   }, [])
 
@@ -146,7 +154,7 @@ export default function Home() {
       <header className="site-header">
         <nav className="header-side header-left">
           <a href="#gallery">WORK</a>
-          <a href="#films">FILMS</a>
+          
         </nav>
         <a className="ukp-logo" href="#top" aria-label="Uttara Karnataka Photography">
           <span>UKP</span><small>UTTARA KARNATAKA</small>
@@ -203,7 +211,7 @@ export default function Home() {
           <div className="gallery-rule" />
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
-              <button className={`masonry-item masonry-${index % 3}`} data-motion-reveal="photo" key={photoIndex} onClick={() => setLightbox(photoIndex)}>
+              <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
                 <Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} width={1600} height={1200} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
@@ -213,49 +221,43 @@ export default function Home() {
         <div className="portfolio-links">
           <a href="#gallery">Wedding portfolio <span>→</span></a>
           <a href="#contact">Pre-wedding portfolio <span>→</span></a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">More on Instagram <span>↗</span></a>
+          
         </div>
       </section>
 
-      <a className="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+      
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27.5 4.6A14.4 14.4 0 0 0 4.8 21.9L3 28.7l7-1.8a14.4 14.4 0 0 0 17.5-22.3ZM16 27a11.9 11.9 0 0 1-6.1-1.7l-.4-.2-4.1 1.1 1.1-4-.3-.4A11.9 11.9 0 1 1 16 27Zm6.5-8.9c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.5.3-.9.1-2.4-1.2-4-2.2-5.6-5-.4-.7.4-.7 1.1-2.3.1-.3 0-.6-.1-.8-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.2s1.3 3.7 1.5 4c.2.3 2.5 3.9 6 5.4 2.2 1 3 1.1 4.1.9.7-.1 2.4-1 2.8-1.9.4-.9.4-1.7.3-1.9-.1-.2-.3-.3-.7-.5Z"/></svg>
-</a>
-
-      <section className="interlude" id="in-between">
+<section className="interlude" id="in-between">
         <div className="interlude-image" data-motion-reveal="photo"><Image src={photos[20]} alt="Wedding detail" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
         <div className="interlude-copy"><span>THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
-      <section className="films" id="films" data-section="films">
-        <div className="films-head"><span className="section-index">04 / MOVING STORIES</span><h2 data-motion-heading>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
-        <div className="film-stack">
-          {films.map((film, i) => (
-            <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
-              <div className="film-media">
-  <Image
-    src={film.poster}
-    alt=""
-    width={1920}
-    height={1080}
-    sizes="(max-width: 800px) 100vw, 66vw"
-    loading="eager"
-    quality={90}
-  />
-</div>
-              <div className="film-info"><span>0{i + 1}</span><div><h3>{film.title}</h3><p>{film.meta}</p></div><b>PLAY ↗</b></div>
-            </button>
-          ))}
-        </div>
-      </section>
+      <section className="why-couples" id="why-couples">
+        <div className="section-index">04 / WHY COUPLES CHOOSE UKP</div>
+        <div className="why-couples-layout">
+          <div className="why-couples-sticky">
+            <p className="eyebrow">WHY COUPLES CHOOSE UKP</p>
+            <h2 data-motion-heading>Good photographs<br /><i>start with good work.</i></h2>
+          </div>
+          <div className="why-couples-content">
+            <article data-motion-reveal="why-block"><span>01 / GET IN TOUCH</span><h3>Get in touch</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></article>
+            <article data-motion-reveal="why-block"><span>02 / MAKE A PLAN</span><h3>Make a plan</h3><p>We talk through the day, the people and the moments you never want to miss. You enjoy it while we stay close enough to notice everything worth keeping.</p></article>
+            <article data-motion-reveal="why-block"><span>03 / LIVE THE DAY</span><h3>Live the day</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></article>
+            <article data-motion-reveal="why-block"><span>04 / WEDDINGS</span><h3>Weddings</h3><p>Full-day coverage built around the rhythm of your celebration. Thoughtful photography for the parts of the day you want held onto.</p></article>
+            <article data-motion-reveal="why-block"><span>05 / WEDDING + FILM</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere. Cinematic moving images bring voices, music and atmosphere back.</p></article>
 
-      <section className="process" id="process">
-        <div className="section-index">05 / THE PROCESS</div>
-        <div className="process-body-group">
-          <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2 data-motion-heading>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
-          <div className="process-list">
-            <div><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
-            <div><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
-            <div><span>03</span><h3>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
+            <div className="why-couples-faq">
+              <p className="eyebrow">QUESTIONS COUPLES ASK</p>
+              <h2>Questions couples ask</h2>
+              <div className="faq-list">
+                <details><summary>Where do you cover?</summary><p>We photograph weddings across Karnataka and can travel for destination celebrations.</p></details>
+                <details><summary>How far in advance should we book?</summary><p>Popular dates can fill early, so reaching out as soon as you have your date is the safest move.</p></details>
+                <details><summary>What's included?</summary><p>Your final collection is shaped around the coverage you choose. We'll walk you through the options before you book.</p></details>
+                <details><summary>Do you shoot candid or traditional?</summary><p>Both. We stay observant and unobtrusive while making sure the important rituals and family photographs are covered.</p></details>
+                <details><summary>When will we receive our photographs?</summary><p>Delivery timing depends on the collection and season. We'll confirm the expected timeline when you book.</p></details>
+                <details><summary>Do you travel?</summary><p>Yes. Tell us where you're getting married and we'll work out the travel details with you.</p></details>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -265,7 +267,7 @@ export default function Home() {
         <div className="service-list-group">
           <div><span>01</span><h3 data-motion-heading>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact-form">VIEW EXPERIENCE →</a></div>
           <div><span>02</span><h3 data-motion-heading>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact-form">START A CONVERSATION →</a></div>
-          <div><span>03</span><h3 data-motion-heading>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
+          <div><span>03</span><h3 data-motion-heading>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p></div>
         </div>
       </section>
 
@@ -304,21 +306,6 @@ export default function Home() {
               <div className="remember-image"><Image src={photos[16]} alt="Wedding detail" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="faq" id="faq">
-        <div className="section-index">09 / FAQ</div>
-        <div className="faq-grid">
-          <div><p className="eyebrow">GOOD TO KNOW</p><h2 data-motion-heading>Before we<br /><i>get started.</i></h2></div>
-          <div className="faq-list">
-            <details><summary>Where do you cover?</summary><p>We photograph weddings across Karnataka and can travel for destination celebrations.</p></details>
-            <details><summary>How far in advance should we book?</summary><p>Popular dates can fill early, so reaching out as soon as you have your date is the safest move.</p></details>
-            <details><summary>What's included?</summary><p>Your final collection is shaped around the coverage you choose. We'll walk you through the options before you book.</p></details>
-            <details><summary>Do you shoot candid or traditional?</summary><p>Both. We stay observant and unobtrusive while making sure the important rituals and family photographs are covered.</p></details>
-            <details><summary>When will we receive our photographs?</summary><p>Delivery timing depends on the collection and season. We'll confirm the expected timeline when you book.</p></details>
-            <details><summary>Do you travel?</summary><p>Yes. Tell us where you're getting married and we'll work out the travel details with you.</p></details>
           </div>
         </div>
       </section>
@@ -406,9 +393,9 @@ export default function Home() {
         <div className="footer-top"><span>UTTARA KARNATAKA PHOTOGRAPHY</span><span>KARNATAKA, INDIA</span></div>
         <div className="footer-main">
           <div className="footer-brand"><p className="big">Let's make<br /><i>something real.</i></p></div>
-          <div><span className="footer-label">EXPLORE</span><a href="#gallery">WORK →</a><a href="#films">FILMS →</a><a href="#about">ABOUT →</a></div>
+          <div><span className="footer-label">EXPLORE</span><a href="#gallery">WORK →</a><a href="#about">ABOUT →</a></div>
           <div><span className="footer-label">STUDIO</span><a href="https://www.google.com/maps/search/?api=1&query=XM44%2B6GR%20Maski%20Karnataka%20584124" target="_blank" rel="noreferrer">XM44+6GR, MASKI, KARNATAKA 584124, INDIA ↗</a><span>WEDDINGS / PORTRAITS / FILMS</span></div>
-          <div><span className="footer-label">SOCIAL</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="#contact">ENQUIRE ↗</a></div>
+          <div><span className="footer-label">SOCIAL</span><a href="#contact">ENQUIRE ↗</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 UKP</span><span>UTTARA KARNATAKA</span><a href="#top">BACK TO TOP ↑</a></div>
       </footer>
@@ -422,7 +409,7 @@ export default function Home() {
             <>
               <button className="viewer-arrow viewer-prev" onClick={e => { e.stopPropagation(); setLightbox((lightbox - 1 + photos.length) % photos.length) }} aria-label="Previous photograph">←</button>
               <figure className="viewer-frame" onClick={e => e.stopPropagation()}>
-                <Image className="lightbox-media" src={photos[lightbox]} alt="" width={2400} height={1600} sizes="100vw" />
+                <Image className="lightbox-media" src={photos[lightbox]} alt="Wedding photograph from the Uttara Karnataka Photography archive" width={2400} height={1600} sizes="100vw" />
                 <figcaption><span>{String(lightbox + 1).padStart(2, '0')}</span><span>{String(lightbox + 1).padStart(2, '0')} / {photos.length}</span></figcaption>
               </figure>
               <button className="viewer-arrow viewer-next" onClick={e => { e.stopPropagation(); setLightbox((lightbox + 1) % photos.length) }} aria-label="Next photograph">→</button>
