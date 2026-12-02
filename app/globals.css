@@ -1068,3 +1068,47 @@ html.text-motion-ready [data-motion-heading].is-visible{
   .studio-copy address{font-size:16px}
   .studio-links{gap:1.5rem}
 }
+
+/* FINAL QA — STUDIO / COVERAGE / LOCAL SEO */
+.studio-section{
+  padding-inline:var(--pad)!important;
+}
+.studio-section .section-index,
+.studio-section .studio-grid{
+  transform:none!important;
+  left:auto!important;
+  right:auto!important;
+}
+.studio-section .studio-photo,
+.studio-section .studio-copy{
+  transform:none!important;
+}
+.studio-copy address{
+  font-family:var(--font-display)!important;
+  font-size:20px!important;
+  line-height:1.6!important;
+  font-style:normal!important;
+}
+.studio-copy address strong{
+  font-family:var(--font-display)!important;
+  font-size:20px!important;
+  line-height:1.6!important;
+  font-weight:400!important;
+}
+.remember-sticky > p:not(.eyebrow){
+  font-family:var(--font-body, Manrope, Arial, sans-serif)!important;
+  font-size:16px!important;
+  line-height:1.6!important;
+}
+.footer-main>div:not(.footer-brand)>a{
+  display:block;
+}
+@media(max-width:520px){
+  .studio-section{
+    padding-inline:var(--pad)!important;
+  }
+  .studio-copy address{
+    font-size:18px!important;
+    line-height:1.6!important;
+  }
+}
