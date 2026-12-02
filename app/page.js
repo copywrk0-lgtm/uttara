@@ -246,7 +246,7 @@ export default function Home() {
       </section>
 
       <section className="films" id="films" data-section="films">
-        <div className="films-head"><span className="section-index">04 / MOVING STORIES</span><h2>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
+        <div className="films-head"><span className="section-index">04 / MOVING STORIES</span><h2 data-motion-heading>Keep it<br /><i>moving.</i></h2><p>Because some memories sound like laughter<br />and move exactly like this.</p></div>
         <div className="film-stack">
           {films.map((film, i) => (
             <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
@@ -270,7 +270,7 @@ export default function Home() {
       <section className="process" id="process">
         <div className="section-index">05 / THE PROCESS</div>
         <div className="process-body-group">
-          <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
+          <div className="process-intro"><span>NO FORMULAS. JUST A GOOD WAY OF WORKING.</span><h2 data-motion-heading>From the first<br /><i>hello</i> to the<br />final frame.</h2></div>
           <div className="process-list">
             <div><span>01</span><h3>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
             <div><span>02</span><h3>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
@@ -282,16 +282,16 @@ export default function Home() {
       <section className="services" id="services">
         <div className="section-index">06 / WHAT WE DO</div>
         <div className="service-list-group">
-          <div><span>01</span><h3>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact-form">VIEW EXPERIENCE →</a></div>
-          <div><span>02</span><h3>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact-form">START A CONVERSATION →</a></div>
-          <div><span>03</span><h3>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
+          <div><span>01</span><h3 data-motion-heading>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact-form">VIEW EXPERIENCE →</a></div>
+          <div><span>02</span><h3 data-motion-heading>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact-form">START A CONVERSATION →</a></div>
+          <div><span>03</span><h3 data-motion-heading>FILMS</h3><p>Cinematic moving images that bring voices, music and atmosphere back.</p><a href="#films">WATCH FILMS →</a></div>
         </div>
       </section>
 
       <section className="availability" id="availability">
   <div className="availability-copy">
     <span>07 / AVAILABILITY</span>
-    <h2>Your date<br /><i>matters.</i></h2>
+    <h2 data-motion-heading>Your date<br /><i>matters.</i></h2>
     <p>Dates are limited so every story gets the attention it deserves.</p>
     <a href="#contact-form">CHECK YOUR DATE →</a>
   </div>
@@ -330,7 +330,7 @@ export default function Home() {
       <section className="faq" id="faq">
         <div className="section-index">09 / FAQ</div>
         <div className="faq-grid">
-          <div><p className="eyebrow">GOOD TO KNOW</p><h2>Before we<br /><i>get started.</i></h2></div>
+          <div><p className="eyebrow">GOOD TO KNOW</p><h2 data-motion-heading>Before we<br /><i>get started.</i></h2></div>
           <div className="faq-list">
             <details><summary>Where do you cover?</summary><p>We photograph weddings across Karnataka and can travel for destination celebrations.</p></details>
             <details><summary>How far in advance should we book?</summary><p>Popular dates can fill early, so reaching out as soon as you have your date is the safest move.</p></details>
@@ -378,7 +378,7 @@ export default function Home() {
 
       <section className="closing" id="closing">
         <div className="closing-image" data-motion-reveal="photo"><Image src={photos[26]} alt="Couple portrait" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
-        <div className="closing-copy"><span>YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
+        <div className="closing-copy"><span>YOUR STORY</span><h2 data-motion-heading>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
       <section className="contact-section" id="contact-form">
@@ -386,7 +386,7 @@ export default function Home() {
         <div className="contact-grid">
           <div className="contact-copy">
             <p className="eyebrow">LET'S TALK ABOUT YOUR DAY</p>
-            <h2>Tell us<br /><i>everything.</i></h2>
+            <h2 data-motion-heading>Tell us<br /><i>everything.</i></h2>
             <p>Share your date, location and a little about what you're planning. We'll get back to you with availability and the next steps.</p>
             
           </div>
