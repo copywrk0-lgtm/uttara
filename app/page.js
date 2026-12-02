@@ -305,7 +305,7 @@ export default function Home() {
         <div className="remember-layout">
           <div className="remember-sticky">
             <p className="eyebrow">COVERAGE, YOUR WAY</p>
-            <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i data-motion-heading>you want to remember.</i></h2></div>
+            <h2 data-motion-heading>Choose the way<br /><i>you want to remember.</i></h2>
             <p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p>
             <a className="remember-cta" href="#availability">CHECK AVAILABILITY →</a>
             <div className="remember-counter" aria-live="polite"><span>{String(coverageActive + 1).padStart(2, '0')}</span> / 03</div>
