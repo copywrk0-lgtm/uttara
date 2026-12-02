@@ -231,7 +231,20 @@ export default function Home() {
             <p className="eyebrow">WHY COUPLES CHOOSE UKP</p>
             <h2 data-motion-heading>Why couples choose UKP</h2>
           </div>
-          <div className="why-couples-content"></div>
+          <div className="why-couples-content">
+            <div className="why-couples-faq">
+              <p className="eyebrow">QUESTIONS COUPLES ASK</p>
+              <h2>Questions couples ask</h2>
+              <div className="faq-list">
+                <details><summary>Where do you cover?</summary><p>We photograph weddings across Karnataka and can travel for destination celebrations.</p></details>
+                <details><summary>How far in advance should we book?</summary><p>Popular dates can fill early, so reaching out as soon as you have your date is the safest move.</p></details>
+                <details><summary>What's included?</summary><p>Your final collection is shaped around the coverage you choose. We'll walk you through the options before you book.</p></details>
+                <details><summary>Do you shoot candid or traditional?</summary><p>Both. We stay observant and unobtrusive while making sure the important rituals and family photographs are covered.</p></details>
+                <details><summary>When will we receive our photographs?</summary><p>Delivery timing depends on the collection and season. We'll confirm the expected timeline when you book.</p></details>
+                <details><summary>Do you travel?</summary><p>Yes. Tell us where you're getting married and we'll work out the travel details with you.</p></details>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -241,6 +254,14 @@ export default function Home() {
           <div><span>01</span><h3 data-motion-heading>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
           <div><span>02</span><h3 data-motion-heading>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss. You enjoy it while we stay close enough to notice everything worth keeping.</p></div>
           <div><span>03</span><h3 data-motion-heading>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
+        </div>
+      </section>
+
+      <section className="services what-we-do" id="what-we-do">
+        <div className="section-index">05 / WHAT WE DO</div>
+        <div className="service-list-group">
+          <div><span>01</span><h3 data-motion-heading>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact-form">VIEW EXPERIENCE →</a></div>
+          <div><span>02</span><h3 data-motion-heading>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact-form">START A CONVERSATION →</a></div>
         </div>
       </section>
 
