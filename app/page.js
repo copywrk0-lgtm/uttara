@@ -326,6 +326,7 @@ export default function Home() {
             </address>
             <div className="studio-links">
               <a href="https://www.google.com/maps/search/?api=1&query=XM44%2B6GR%20Maski%20Karnataka%20584124" target="_blank" rel="noreferrer">GET DIRECTIONS ↗</a>
+              <a href="tel:+918660883238">CALL THE STUDIO ↗</a>
               <a href="#contact-form">CONTACT PAGE →</a>
             </div>
           </div>
