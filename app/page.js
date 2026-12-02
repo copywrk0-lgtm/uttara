@@ -7,6 +7,11 @@ const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i 
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
 const heroSlides = [14, 1, 15]
 const galleryPhotos = [14,1,15,3,16,5,6,7,17,18,19,20]
+const films = [
+  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: photos[14] },
+  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: photos[15] },
+  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: photos[16] },
+]
 export default function Home() {
   const [menu, setMenu] = useState(false)
   const [lightbox, setLightbox] = useState(null)
@@ -224,8 +229,38 @@ export default function Home() {
         <div className="interlude-copy"><span>THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
+      <section className="films" id="films" data-section="films">
+        <div className="films-head">
+          <span className="section-index">04 / MOVING STORIES</span>
+          <h2 data-motion-heading>Keep it<br /><i>moving.</i></h2>
+          <p>Because some memories sound like laughter<br />and move exactly like this.</p>
+        </div>
+        <div className="film-stack">
+          {films.map((film, i) => (
+            <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
+              <div className="film-media">
+                <Image
+                  src={film.poster}
+                  alt=""
+                  width={1920}
+                  height={1080}
+                  sizes="(max-width: 800px) 100vw, 66vw"
+                  loading="eager"
+                  quality={90}
+                />
+              </div>
+              <div className="film-info">
+                <span>0{i + 1}</span>
+                <div><h3>{film.title}</h3><p>{film.meta}</p></div>
+                <b>PLAY ↗</b>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="why-couples" id="why-couples">
-        <div className="section-index">04 / WHY COUPLES CHOOSE UKP</div>
+        <div className="section-index">05 / WHY COUPLES CHOOSE UKP</div>
         <div className="why-couples-layout">
           <div className="why-couples-sticky">
             <p className="eyebrow">WHY COUPLES CHOOSE UKP</p>
@@ -270,7 +305,7 @@ export default function Home() {
       </section>
 
       <section className="services what-we-do" id="what-we-do">
-        <div className="section-index">05 / WHAT WE DO</div>
+        <div className="section-index">06 / WHAT WE DO</div>
         <div className="service-list-group">
           <div>
             <span>01</span>
