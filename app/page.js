@@ -231,7 +231,7 @@ export default function Home() {
         <div className="film-stack">
           {films.map((film, i) => (
             <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
-              <div className="film-media" data-motion-reveal="photo">
+              <div className="film-media">
   <Image
     src={film.poster}
     alt=""
