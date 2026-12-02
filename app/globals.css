@@ -1547,3 +1547,72 @@ html.js.gallery-motion-ready .ukp-gallery .masonry-item img{
     grid-template-columns:1fr!important;
   }
 }
+
+
+/* WHAT WE DO — match the supplied editorial reference: index at left, two clean rows at right. */
+.what-we-do{
+  padding:clamp(5rem,9vw,9rem) var(--pad)!important;
+  border-top:1px solid var(--line)!important;
+  display:grid!important;
+  grid-template-columns:minmax(170px,.22fr) minmax(0,1fr)!important;
+  gap:clamp(3rem,7vw,7rem)!important;
+  align-items:start!important;
+}
+.what-we-do .section-index{
+  margin:0!important;
+  padding:0!important;
+}
+.what-we-do .service-list-group{
+  border-top:1px solid var(--line)!important;
+  width:100%!important;
+}
+.what-we-do .service-list-group>div{
+  display:grid!important;
+  grid-template-columns:70px minmax(300px,1.05fr) minmax(280px,1fr)!important;
+  align-items:center!important;
+  gap:clamp(1.5rem,3vw,3rem)!important;
+  min-height:150px!important;
+  padding:2.5rem 0!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.what-we-do .service-list-group>div>span{
+  font:11px/1.4 'DM Mono',monospace!important;
+  color:#5f5b54!important;
+}
+.what-we-do .service-list-group h3{
+  font-family:var(--font-display)!important;
+  font-size:clamp(2.6rem,4vw,4.4rem)!important;
+  line-height:.95!important;
+  font-weight:400!important;
+  letter-spacing:-.02em!important;
+  margin:0!important;
+}
+.what-we-do .service-list-group p{
+  max-width:600px!important;
+  font-size:17px!important;
+  line-height:1.6!important;
+  color:#4f4b45!important;
+  margin:0!important;
+}
+.what-we-do .service-list-group a{
+  display:none!important;
+}
+@media(max-width:900px){
+  .what-we-do{
+    grid-template-columns:1fr!important;
+    gap:2.5rem!important;
+  }
+  .what-we-do .service-list-group>div{
+    grid-template-columns:45px minmax(0,1fr)!important;
+    min-height:auto!important;
+    gap:1rem!important;
+    padding:2rem 0!important;
+  }
+  .what-we-do .service-list-group h3{
+    font-size:clamp(2.2rem,10vw,4rem)!important;
+  }
+  .what-we-do .service-list-group p{
+    grid-column:2!important;
+    margin-top:.5rem!important;
+  }
+}
