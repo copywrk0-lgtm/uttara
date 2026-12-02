@@ -269,7 +269,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="what-we-do" id="what-we-do">
+      <section className="services what-we-do" id="what-we-do">
         <div className="section-index">05 / WHAT WE DO</div>
         <div className="service-list-group">
           <div>
@@ -282,15 +282,6 @@ export default function Home() {
             <h3 data-motion-heading>PRE-WEDDINGS</h3>
             <p>Unhurried photographs somewhere that feels like the two of you.</p>
           </div>
-        </div>
-      </section>
-
-      <section className="services" id="services">
-        <div className="section-index">06 / PROCESS</div>
-        <div className="service-list-group">
-          <div><span>01</span><h3 data-motion-heading>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We'll take it from there.</p></div>
-          <div><span>02</span><h3 data-motion-heading>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
-          <div><span>03</span><h3 data-motion-heading>LIVE THE DAY</h3><p>You enjoy it while we stay close enough to notice everything worth keeping.</p></div>
         </div>
       </section>
 
