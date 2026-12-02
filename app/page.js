@@ -53,22 +53,45 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
+    document.documentElement.classList.add('js')
+    return () => document.documentElement.classList.remove('js')
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!('IntersectionObserver' in window)) return
+
+    document.documentElement.classList.add('motion-ready')
+
+    const revealItems = Array.from(document.querySelectorAll('[data-motion-reveal]'))
+    const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
     const cards = Array.from(document.querySelectorAll('.remember-card'))
-    if (!cards.length || !('IntersectionObserver' in window)) return
 
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
+      const visibleCards = entries
+        .filter((entry) => entry.target.classList.contains('remember-card') && entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
 
-      if (visible) {
-        const index = cards.indexOf(visible.target)
+      if (visibleCards) {
+        const index = cards.indexOf(visibleCards.target)
         if (index >= 0) setCoverageActive(index)
       }
-    }, { rootMargin: '-20% 0px -35% 0px', threshold: [0.1, 0.35, 0.6] })
 
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
+
+    revealItems.forEach((item) => observer.observe(item))
+    headings.forEach((heading) => observer.observe(heading))
     cards.forEach((card) => observer.observe(card))
-    return () => observer.disconnect()
+
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('motion-ready')
+    }
   }, [])
 
   useEffect(() => {
@@ -87,36 +110,7 @@ export default function Home() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [lightbox])
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
-    if (!headings.length || !('IntersectionObserver' in window)) return
-
-    document.documentElement.classList.add('text-motion-ready')
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.01 })
-
-    headings.forEach((heading) => {
-      if (heading.getBoundingClientRect().top < window.innerHeight) {
-        heading.classList.add('is-visible')
-      } else {
-        observer.observe(heading)
-      }
-    })
-
-    return () => {
-      observer.disconnect()
-      document.documentElement.classList.remove('text-motion-ready')
-    }
-  }, [])
 
   return (
     <>
@@ -180,8 +174,8 @@ export default function Home() {
 
       <section className="ukp-intro" id="about">
         <div className="intro-collage">
-          <figure className="intro-photo intro-photo-a"><Image src={photos[0]} alt="Wedding portrait" width={1200} height={1500} sizes="(max-width: 800px) 80vw, 38vw" loading="lazy" /></figure>
-          <figure className="intro-photo intro-photo-b"><Image src={photos[7]} alt="Wedding couple" width={1200} height={1500} sizes="(max-width: 800px) 80vw, 38vw" loading="lazy" /></figure>
+          <figure className="intro-photo intro-photo-a" data-motion-reveal="photo"><Image src={photos[0]} alt="Wedding portrait" width={1200} height={1500} sizes="(max-width: 800px) 80vw, 38vw" loading="lazy" /></figure>
+          <figure className="intro-photo intro-photo-b" data-motion-reveal="photo"><Image src={photos[7]} alt="Wedding couple" width={1200} height={1500} sizes="(max-width: 800px) 80vw, 38vw" loading="lazy" /></figure>
         </div>
         <div className="intro-copy">
           <p className="eyebrow">01 / THE APPROACH</p>
@@ -199,7 +193,7 @@ export default function Home() {
           <div className="gallery-rule" />
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
-              <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
+              <button className={`masonry-item masonry-${index % 3}`} data-motion-reveal="photo" key={photoIndex} onClick={() => setLightbox(photoIndex)}>
                 <Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} width={1600} height={1200} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
@@ -218,7 +212,7 @@ export default function Home() {
 </a>
 
       <section className="interlude" id="in-between">
-        <div className="interlude-image"><Image src={photos[20]} alt="Wedding detail" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
+        <div className="interlude-image" data-motion-reveal="photo"><Image src={photos[20]} alt="Wedding detail" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
         <div className="interlude-copy"><span>THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
@@ -227,7 +221,7 @@ export default function Home() {
         <div className="film-stack">
           {films.map((film, i) => (
             <button className="film-card" key={film.src} onClick={() => setLightbox({ film })}>
-              <div className="film-media">
+              <div className="film-media" data-motion-reveal="photo">
   <Image
     src={film.poster}
     alt=""
@@ -282,15 +276,15 @@ export default function Home() {
         <div className="remember-layout">
           <div className="remember-sticky">
             <p className="eyebrow">COVERAGE, YOUR WAY</p>
-            <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i>you want to remember.</i></h2></div>
+            <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i className="coverage-lines" data-motion-lines><span>you want</span><span>to remember.</span></i></h2></div>
             <p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p>
             <a className="remember-cta" href="#availability">CHECK AVAILABILITY →</a>
             <div className="remember-counter" aria-live="polite"><span>{String(coverageActive + 1).padStart(2, '0')}</span> / 03</div>
           </div>
           <div className="remember-cards">
             <article className={`remember-card ${coverageActive === 0 ? 'is-active' : ''}`}>
-              <div className="remember-image"><Image src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
-              <div className="remember-card-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
+              <div className="remember-image" data-motion-reveal="photo"><Image src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
+              <div className="remember-card-copy" data-motion-reveal="coverage-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className={`remember-card ${coverageActive === 1 ? 'is-active' : ''}`}>
               <div className="remember-image"><Image src={photos[15]} alt="Wedding portrait" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
@@ -322,7 +316,7 @@ export default function Home() {
       <section className="studio-section" id="studio">
         <div className="section-index">10 / VISIT</div>
         <div className="studio-grid">
-          <div className="studio-photo">
+          <div className="studio-photo" data-motion-reveal="photo">
             <Image
               src="/images/studio-maski.jpg"
               alt="UK Photography studio in Maski"
@@ -330,6 +324,7 @@ export default function Home() {
               height={1460}
               sizes="(max-width: 900px) 100vw, 420px"
               loading="lazy"
+              unoptimized
             />
           </div>
           <div className="studio-copy">
@@ -353,7 +348,7 @@ export default function Home() {
       </section>
 
       <section className="closing" id="closing">
-        <div className="closing-image"><Image src={photos[26]} alt="Couple portrait" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
+        <div className="closing-image" data-motion-reveal="photo"><Image src={photos[26]} alt="Couple portrait" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
         <div className="closing-copy"><span>YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
