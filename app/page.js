@@ -218,11 +218,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="portfolio-links">
-          <a href="#gallery">Wedding portfolio <span>→</span></a>
-          <a href="#contact">Pre-wedding portfolio <span>→</span></a>
-          
-        </div>
       </section>
 
       
