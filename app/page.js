@@ -206,8 +206,15 @@ export default function Home() {
       </section>
 
       <section className="availability" id="availability">
-  <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><Image src={photos[26]} alt="Wedding moment" width={1200} height={900} sizes="(max-width: 800px) 100vw, 50vw" loading="lazy" /></div></div>
-  <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact-form">CHECK YOUR DATE →</a></div>
+  <div className="availability-copy">
+    <span>07 / AVAILABILITY</span>
+    <h2>Your date<br /><i>matters.</i></h2>
+    <p>Dates are limited so every story gets the attention it deserves.</p>
+    <a href="#contact-form">CHECK YOUR DATE →</a>
+  </div>
+  <div className="availability-photo">
+    <Image src={photos[26]} alt="Wedding moment" width={1200} height={900} sizes="(max-width: 800px) 100vw, 50vw" loading="lazy" />
+  </div>
 </section>
 
       <section className="packages remember-section" id="packages">
@@ -315,7 +322,7 @@ export default function Home() {
             <>
               <button className="viewer-arrow viewer-prev" onClick={e => { e.stopPropagation(); setLightbox((lightbox - 1 + photos.length) % photos.length) }} aria-label="Previous photograph">←</button>
               <figure className="viewer-frame" onClick={e => e.stopPropagation()}>
-                <img className="lightbox-media" src={photos[lightbox]} alt="" />
+                <Image className="lightbox-media" src={photos[lightbox]} alt="" width={2400} height={1600} sizes="100vw" />
                 <figcaption><span>{String(lightbox + 1).padStart(2, '0')}</span><span>{String(lightbox + 1).padStart(2, '0')} / {photos.length}</span></figcaption>
               </figure>
               <button className="viewer-arrow viewer-next" onClick={e => { e.stopPropagation(); setLightbox((lightbox + 1) % photos.length) }} aria-label="Next photograph">→</button>
