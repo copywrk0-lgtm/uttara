@@ -119,7 +119,26 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="ukp-new">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            name: 'UK Photography',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Maski',
+              addressRegion: 'Karnataka',
+              postalCode: '584124',
+              addressCountry: 'India'
+            },
+            hasMap: 'https://www.google.com/maps/search/?api=1&query=XM44%2B6GR%20Maski%20Karnataka%20584124'
+          })
+        }}
+      />
+      <main className="ukp-new">
       <header className="site-header">
         <nav className="header-side header-left">
           <a href="#gallery">WORK</a>
@@ -383,7 +402,7 @@ export default function Home() {
         <div className="footer-main">
           <div className="footer-brand"><p className="big">Let's make<br /><i>something real.</i></p></div>
           <div><span className="footer-label">EXPLORE</span><a href="#gallery">WORK →</a><a href="#films">FILMS →</a><a href="#about">ABOUT →</a></div>
-          <div><span className="footer-label">STUDIO</span><span>KARNATAKA, INDIA</span><span>WEDDINGS / PORTRAITS / FILMS</span></div>
+          <div><span className="footer-label">STUDIO</span><a href="https://www.google.com/maps/search/?api=1&query=XM44%2B6GR%20Maski%20Karnataka%20584124" target="_blank" rel="noreferrer">XM44+6GR, MASKI, KARNATAKA 584124, INDIA ↗</a><span>WEDDINGS / PORTRAITS / FILMS</span></div>
           <div><span className="footer-label">SOCIAL</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="#contact">ENQUIRE ↗</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 UKP</span><span>UTTARA KARNATAKA</span><a href="#top">BACK TO TOP ↑</a></div>
