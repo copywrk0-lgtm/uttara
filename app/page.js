@@ -65,7 +65,6 @@ export default function Home() {
 
     const revealItems = Array.from(document.querySelectorAll('[data-motion-reveal]'))
     const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
-    const lines = Array.from(document.querySelectorAll('[data-motion-lines]'))
     const cards = Array.from(document.querySelectorAll('.remember-card'))
 
     const observer = new IntersectionObserver((entries) => {
@@ -87,7 +86,6 @@ export default function Home() {
 
     revealItems.forEach((item) => observer.observe(item))
     headings.forEach((heading) => observer.observe(heading))
-    lines.forEach((line) => observer.observe(line))
     cards.forEach((card) => observer.observe(card))
 
     return () => {
@@ -307,15 +305,15 @@ export default function Home() {
         <div className="remember-layout">
           <div className="remember-sticky">
             <p className="eyebrow">COVERAGE, YOUR WAY</p>
-            <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i className="coverage-lines" data-motion-lines><span>you want</span><span>to remember.</span></i></h2></div>
+            <div className="heading-mask"><h2 data-motion-heading>Choose the way<br /><i data-motion-heading>you want to remember.</i></h2></div>
             <p>Every celebration is different. We build coverage around your day, your people and the moments that matter.</p>
             <a className="remember-cta" href="#availability">CHECK AVAILABILITY →</a>
             <div className="remember-counter" aria-live="polite"><span>{String(coverageActive + 1).padStart(2, '0')}</span> / 03</div>
           </div>
           <div className="remember-cards">
             <article className={`remember-card ${coverageActive === 0 ? 'is-active' : ''}`}>
-              <div className="remember-image" data-motion-reveal="photo"><Image data-parallax src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
-              <div className="remember-card-copy" data-motion-reveal="coverage-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
+              <div className="remember-image" ><Image data-parallax src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
+              <div className="remember-card-copy" ><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className={`remember-card ${coverageActive === 1 ? 'is-active' : ''}`}>
               <div className="remember-image"><Image data-parallax src={photos[15]} alt="Wedding portrait" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
