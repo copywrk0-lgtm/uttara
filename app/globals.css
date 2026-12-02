@@ -936,3 +936,18 @@ html.text-motion-ready [data-motion-heading].is-visible{
   color:var(--ukp-accent)!important;
   opacity:1!important;
 }
+
+
+/* FILM THUMBNAILS — dedicated 1920px+ source images, fixed 16:9 frame. */
+.film-media{
+  aspect-ratio:16/9!important;
+}
+.film-media img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.film-card:nth-child(2) .film-media img{
+  object-position:center 40%!important;
+}
