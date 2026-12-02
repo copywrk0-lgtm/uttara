@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 const photos = Array.from({ length: 30 }, (_, i) => `/images/wedding_${String(i + 1).padStart(2, '0')}.webp`)
 const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
-const heroSlides = [26, 14, 5]
+const heroSlides = [14, 1, 15]
 const galleryPhotos = [14,1,15,3,16,5,6,7,8,17,18,19,20,21,22]
 const films = [
   { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: '/images/day-in-motion-lotus-thumbnail.svg' },
@@ -258,7 +258,7 @@ export default function Home() {
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
               <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
-                <span className="masked-image" data-reveal-group="archive"><Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} fill sizes="(max-width: 800px) 100vw, 33vw" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.parentElement.classList.add('image-failed') }} /></span>
+                <span className="masked-image" data-reveal-group="archive"><Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} width={1200} height={900} sizes="(max-width: 800px) 100vw, 33vw" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.parentElement.classList.add('image-failed') }} /></span>
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
             ))}
