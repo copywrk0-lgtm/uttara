@@ -41,191 +41,33 @@ export default function Home() {
   }, [lightbox])
 
   useEffect(() => {
-    let cleanup = () => {}
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    let cancelled = false
+    const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
+    if (!headings.length || !('IntersectionObserver' in window)) return
 
-    const loadMotion = async () => {
-      try {
-        const [{ gsap }, { ScrollTrigger }, { Lenis }] = await Promise.all([
-          import('gsap'),
-          import('gsap/ScrollTrigger'),
-          import('lenis'),
-        ])
-        if (cancelled) return
+    document.documentElement.classList.add('text-motion-ready')
 
-        gsap.registerPlugin(ScrollTrigger)
-
-        const revealTargets = gsap.utils.toArray('.masked-image')
-        const isBelowViewport = (element) => element.getBoundingClientRect().top >= window.innerHeight
-
-        // CSS never hides reveal targets. JS applies a from-state only to
-        // elements that are actually below the viewport after hydration.
-        revealTargets.forEach((element) => {
-          if (isBelowViewport(element)) {
-            gsap.set(element, { clipPath: 'inset(100% 0 0 0)' })
-            const image = element.querySelector('img')
-            if (image) gsap.set(image, { scale: 1.08 })
-          }
-        })
-
-        const lenis = new Lenis({ smoothWheel: true, lerp: 0.08 })
-        let rafId
-        const raf = (time) => {
-          lenis.raf(time * 1000)
-          rafId = requestAnimationFrame(raf)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
         }
-        rafId = requestAnimationFrame(raf)
-        lenis.on('scroll', ScrollTrigger.update)
+      })
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.01 })
 
-        const forceShow = (mask) => {
-          if (!mask || mask.dataset.revealed === 'true') return
-          mask.dataset.revealed = 'true'
-          gsap.to(mask, {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 0.9,
-            ease: 'power3.inOut',
-            overwrite: true,
-          })
-          const image = mask.querySelector('img')
-          if (image) {
-            gsap.to(image, {
-              scale: 1,
-              duration: 1.05,
-              ease: 'power3.out',
-              overwrite: true,
-            })
-          }
-        }
-
-        const ctx = gsap.context(() => {
-          gsap.utils.toArray('[data-motion-heading]').forEach((heading) => {
-            if (heading.getBoundingClientRect().top >= window.innerHeight) {
-              gsap.set(heading, { y: 36, opacity: 0 })
-            }
-            ScrollTrigger.create({
-              trigger: heading,
-              start: 'top 95%',
-              once: true,
-              onEnter: () => gsap.to(heading, {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                ease: 'power3.out',
-                overwrite: true,
-              }),
-            })
-          })
-
-          revealTargets.forEach((mask) => {
-            if (!isBelowViewport(mask)) {
-              gsap.set(mask, { clipPath: 'inset(0% 0% 0% 0%)' })
-              const image = mask.querySelector('img')
-              if (image) gsap.set(image, { scale: 1 })
-              mask.dataset.revealed = 'true'
-              return
-            }
-
-            let fallbackTimer
-            const armFallback = () => {
-              clearTimeout(fallbackTimer)
-              if (mask.dataset.revealed === 'true') return
-              fallbackTimer = window.setTimeout(() => {
-                if (mask.getBoundingClientRect().top < window.innerHeight * 1.05) {
-                  forceShow(mask)
-                }
-              }, 1500)
-            }
-
-            ScrollTrigger.create({
-              trigger: mask,
-              start: 'top 95%',
-              once: true,
-              onEnter: () => {
-                armFallback()
-                forceShow(mask)
-              },
-            })
-
-            ScrollTrigger.create({
-              trigger: mask,
-              start: 'top 95%',
-              end: 'bottom top',
-              onEnter: armFallback,
-              onEnterBack: armFallback,
-            })
-
-            if (mask.getBoundingClientRect().top < window.innerHeight * 1.05) armFallback()
-          })
-
-          gsap.utils.toArray('.gallery-rule').forEach((line) => {
-            gsap.fromTo(line, { scaleY: 0, transformOrigin: 'top' }, {
-              scaleY: 1,
-              duration: 1.2,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: line, start: 'top 95%', once: true },
-            })
-          })
-        })
-
-        const revealNearViewport = () => {
-          revealTargets.forEach((mask) => {
-            if (mask.dataset.revealed === 'true') return
-            const rect = mask.getBoundingClientRect()
-            if (rect.top < window.innerHeight * 1.05) forceShow(mask)
-          })
-        }
-
-        const onNativeScroll = () => revealNearViewport()
-        const onPageShow = () => {
-          ScrollTrigger.refresh()
-          revealNearViewport()
-        }
-        const onHashChange = () => {
-          window.setTimeout(() => {
-            ScrollTrigger.refresh()
-            revealNearViewport()
-          }, 50)
-        }
-
-        // Native fallback protects against missed ScrollTrigger events during
-        // very fast scrolling, hash jumps and history navigation.
-        window.addEventListener('scroll', onNativeScroll, { passive: true })
-        window.addEventListener('pageshow', onPageShow)
-        window.addEventListener('hashchange', onHashChange)
-        const visibilityFallback = window.setInterval(revealNearViewport, 250)
-
-        const refresh = () => {
-          ScrollTrigger.refresh()
-          revealNearViewport()
-        }
-        window.addEventListener('load', refresh, { once: true })
-        document.querySelectorAll('img').forEach((image) => {
-          if (!image.complete) image.addEventListener('load', refresh, { once: true })
-        })
-        refresh()
-
-        cleanup = () => {
-          ctx.revert()
-          lenis.destroy()
-          cancelAnimationFrame(rafId)
-          window.removeEventListener('load', refresh)
-          window.removeEventListener('scroll', onNativeScroll)
-          window.removeEventListener('pageshow', onPageShow)
-          window.removeEventListener('hashchange', onHashChange)
-          window.clearInterval(visibilityFallback)
-        }
-      } catch (error) {
-        console.error('Motion setup failed:', error)
+    headings.forEach((heading) => {
+      if (heading.getBoundingClientRect().top < window.innerHeight) {
+        heading.classList.add('is-visible')
+      } else {
+        observer.observe(heading)
       }
-    }
+    })
 
-    loadMotion()
     return () => {
-      cancelled = true
-      cleanup()
+      observer.disconnect()
+      document.documentElement.classList.remove('text-motion-ready')
     }
   }, [])
 
@@ -253,7 +95,7 @@ export default function Home() {
         <div className="hero-slides" aria-label="Wedding photography highlights">
           {heroSlides.map((photoIndex, index) => (
             <div className={`hero-slide ${heroSlide === index ? 'is-active' : ''}`} key={photoIndex}>
-              <Image src={photos[photoIndex]} alt="Wedding photography by Uttara Karnataka Photography" fill priority sizes="100vw" />
+              <Image src={photos[photoIndex]} alt="Wedding photography by Uttara Karnataka Photography" width={2400} height={1600} priority sizes="100vw" />
             </div>
           ))}
         </div>
@@ -272,8 +114,8 @@ export default function Home() {
 
       <section className="ukp-intro" id="about">
         <div className="intro-collage">
-          <figure className="intro-photo intro-photo-a"><span className="masked-image" data-reveal-group="approach"><Image src={photos[0]} alt="Wedding portrait" fill sizes="(max-width: 800px) 80vw, 38vw" /></span></figure>
-          <figure className="intro-photo intro-photo-b"><span className="masked-image" data-reveal-group="approach"><Image src={photos[7]} alt="Wedding couple" fill sizes="(max-width: 800px) 80vw, 38vw" /></span></figure>
+          <figure className="intro-photo intro-photo-a"><Image src={photos[0]} alt="Wedding portrait" width={1200} height={1500} sizes="(max-width: 800px) 80vw, 38vw" loading="lazy" /></figure>
+          <figure className="intro-photo intro-photo-b"><Image src={photos[7]} alt="Wedding couple" width={1200} height={1500} sizes="(max-width: 800px) 80vw, 38vw" loading="lazy" /></figure>
         </div>
         <div className="intro-copy">
           <p className="eyebrow">01 / THE APPROACH</p>
@@ -292,7 +134,7 @@ export default function Home() {
           <div className="masonry-grid">
             {galleryPhotos.slice(0,15).map((photoIndex, index) => (
               <button className={`masonry-item masonry-${index % 3}`} key={photoIndex} onClick={() => setLightbox(photoIndex)}>
-                <span className="masked-image" data-reveal-group="archive"><Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} width={1200} height={900} sizes="(max-width: 800px) 100vw, 33vw" onError={(e) => { console.error('Gallery image failed to load:', e.currentTarget.src); e.currentTarget.style.display='none'; e.currentTarget.parentElement.parentElement.classList.add('image-failed') }} /></span>
+                <Image src={photos[photoIndex]} alt={`Wedding photograph ${index + 1}`} width={1600} height={1200} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
                 <span>{String(index + 1).padStart(2,'0')} — {index % 3 === 0 ? 'Wedding' : index % 3 === 1 ? 'Portrait' : 'The in-between'}</span>
               </button>
             ))}
@@ -310,7 +152,7 @@ export default function Home() {
 </a>
 
       <section className="interlude" id="in-between">
-        <div className="interlude-image"><Image src={photos[20]} alt="Wedding detail" fill sizes="100vw" /></div>
+        <div className="interlude-image"><Image src={photos[20]} alt="Wedding detail" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
         <div className="interlude-copy"><span>THE IN-BETWEEN</span><h2>The photographs<br />you didn't know<br /><i>you needed.</i></h2><p>Between the rituals and portraits are hundreds of tiny stories. That's where we like to be.</p></div>
       </section>
 
@@ -323,8 +165,9 @@ export default function Home() {
   <Image
     src={film.poster}
     alt=""
-    fill
-    sizes="(max-width: 800px) 100vw, 70vw"
+    width={1600}
+    height={1000}
+    sizes="(max-width: 800px) 100vw, 66vw"
     loading="eager"
     unoptimized={film.poster.endsWith('.svg')}
     onError={(e) => {
@@ -363,7 +206,7 @@ export default function Home() {
       </section>
 
       <section className="availability" id="availability">
-  <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><Image src={photos[26]} alt="Wedding moment" fill sizes="(max-width: 800px) 100vw, 50vw" /></div></div>
+  <div className="availability-heading"><span>07 / AVAILABILITY</span><h2>Your date<br /><i>matters.</i></h2><div className="availability-photo"><Image src={photos[26]} alt="Wedding moment" width={1200} height={900} sizes="(max-width: 800px) 100vw, 50vw" loading="lazy" /></div></div>
   <div className="availability-copy"><p>Dates are limited so every story gets the attention it deserves.</p><a href="#contact-form">CHECK YOUR DATE →</a></div>
 </section>
 
@@ -377,15 +220,15 @@ export default function Home() {
           </div>
           <div className="remember-cards">
             <article className="remember-card">
-              <div className="remember-image"><Image src={photos[14]} alt="Wedding celebration" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
+              <div className="remember-image"><Image src={photos[14]} alt="Wedding celebration" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>01 / ESSENTIAL</span><h3>Wedding coverage</h3><p>Thoughtful photography for the parts of the day you want held onto.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className="remember-card">
-              <div className="remember-image"><Image src={photos[15]} alt="Wedding portrait" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
+              <div className="remember-image"><Image src={photos[15]} alt="Wedding portrait" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>02 / FULL STORY</span><h3>Wedding + film</h3><p>Still photographs paired with a cinematic record of voices, movement and atmosphere.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
             <article className="remember-card">
-              <div className="remember-image"><Image src={photos[16]} alt="Wedding detail" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
+              <div className="remember-image"><Image src={photos[16]} alt="Wedding detail" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 48vw" loading="lazy" /></div>
               <div className="remember-card-copy"><span>03 / DESTINATION</span><h3>Made for the journey</h3><p>Coverage for celebrations across Karnataka and destination locations.</p><a href="#availability">CHECK AVAILABILITY →</a></div>
             </article>
           </div>
@@ -408,7 +251,7 @@ export default function Home() {
       </section>
 
       <section className="closing" id="closing">
-        <div className="closing-image"><Image src={photos[26]} alt="Couple portrait" fill sizes="100vw" /></div>
+        <div className="closing-image"><Image src={photos[26]} alt="Couple portrait" width={1800} height={1200} sizes="100vw" loading="lazy" /></div>
         <div className="closing-copy"><span>YOUR STORY</span><h2>Let's tell<br /><i>your story.</i></h2><p>Available for weddings and intimate celebrations across Karnataka and destination locations.</p><a className="accent-button" href="#contact">CHECK YOUR DATE ↗</a></div>
       </section>
 
