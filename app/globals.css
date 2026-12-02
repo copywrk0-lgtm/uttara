@@ -1112,3 +1112,28 @@ html.text-motion-ready [data-motion-heading].is-visible{
     line-height:1.6!important;
   }
 }
+
+
+/* FINAL QA — ARCHIVE HEADING / INTERLUDE IMAGE */
+.gallery-title h2.gallery-display-heading{
+  font-family:var(--font-display)!important;
+  font-size:clamp(2.5rem,5vw,4rem)!important;
+  line-height:.98!important;
+  letter-spacing:-0.02em!important;
+  font-weight:400!important;
+  color:var(--ink)!important;
+  opacity:1!important;
+  transform:none!important;
+}
+.gallery-title h2.gallery-display-heading em{
+  font-family:var(--font-display)!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  color:var(--ukp-accent)!important;
+}
+.interlude-image img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  display:block!important;
+}
