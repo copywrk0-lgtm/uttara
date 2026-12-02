@@ -170,7 +170,37 @@ export default function Home() {
           })
         })
 
-        const refresh = () => ScrollTrigger.refresh()
+        const revealNearViewport = () => {
+          revealTargets.forEach((mask) => {
+            if (mask.dataset.revealed === 'true') return
+            const rect = mask.getBoundingClientRect()
+            if (rect.top < window.innerHeight * 1.05) forceShow(mask)
+          })
+        }
+
+        const onNativeScroll = () => revealNearViewport()
+        const onPageShow = () => {
+          ScrollTrigger.refresh()
+          revealNearViewport()
+        }
+        const onHashChange = () => {
+          window.setTimeout(() => {
+            ScrollTrigger.refresh()
+            revealNearViewport()
+          }, 50)
+        }
+
+        // Native fallback protects against missed ScrollTrigger events during
+        // very fast scrolling, hash jumps and history navigation.
+        window.addEventListener('scroll', onNativeScroll, { passive: true })
+        window.addEventListener('pageshow', onPageShow)
+        window.addEventListener('hashchange', onHashChange)
+        const visibilityFallback = window.setInterval(revealNearViewport, 250)
+
+        const refresh = () => {
+          ScrollTrigger.refresh()
+          revealNearViewport()
+        }
         window.addEventListener('load', refresh, { once: true })
         document.querySelectorAll('img').forEach((image) => {
           if (!image.complete) image.addEventListener('load', refresh, { once: true })
@@ -182,6 +212,10 @@ export default function Home() {
           lenis.destroy()
           cancelAnimationFrame(rafId)
           window.removeEventListener('load', refresh)
+          window.removeEventListener('scroll', onNativeScroll)
+          window.removeEventListener('pageshow', onPageShow)
+          window.removeEventListener('hashchange', onHashChange)
+          window.clearInterval(visibilityFallback)
         }
       } catch (error) {
         console.error('Motion setup failed:', error)
