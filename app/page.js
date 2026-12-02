@@ -231,7 +231,28 @@ export default function Home() {
             <p className="eyebrow">WHY COUPLES CHOOSE UKP</p>
             <h2 data-motion-heading>Why couples choose UKP</h2>
           </div>
+
           <div className="why-couples-content">
+            <div className="why-process">
+              <article>
+                <span>01 / GET IN TOUCH</span>
+                <h3>Get in touch</h3>
+                <p>Tell us your date, place and what matters to you. We'll take it from there.</p>
+              </article>
+
+              <article>
+                <span>02 / MAKE A PLAN</span>
+                <h3>Make a plan</h3>
+                <p>We talk through the day, the people and the moments you never want to miss. You enjoy it while we stay close enough to notice everything worth keeping.</p>
+              </article>
+
+              <article>
+                <span>03 / LIVE THE DAY</span>
+                <h3>Live the day</h3>
+                <p>You enjoy it. We stay close enough to notice everything worth keeping.</p>
+              </article>
+            </div>
+
             <div className="why-couples-faq">
               <p className="eyebrow">QUESTIONS COUPLES ASK</p>
               <h2>Questions couples ask</h2>
@@ -248,20 +269,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="services" id="services">
-        <div className="section-index">06 / PROCESS</div>
+      <section className="what-we-do" id="what-we-do">
+        <div className="section-index">05 / WHAT WE DO</div>
         <div className="service-list-group">
-          <div><span>01</span><h3 data-motion-heading>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We’ll take it from there.</p></div>
-          <div><span>02</span><h3 data-motion-heading>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss. You enjoy it while we stay close enough to notice everything worth keeping.</p></div>
-          <div><span>03</span><h3 data-motion-heading>LIVE THE DAY</h3><p>You enjoy it. We stay close enough to notice everything worth keeping.</p></div>
+          <div>
+            <span>01</span>
+            <h3 data-motion-heading>WEDDINGS</h3>
+            <p>Full-day coverage built around the rhythm of your celebration.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3 data-motion-heading>PRE-WEDDINGS</h3>
+            <p>Unhurried photographs somewhere that feels like the two of you.</p>
+          </div>
         </div>
       </section>
 
-      <section className="services what-we-do" id="what-we-do">
-        <div className="section-index">05 / WHAT WE DO</div>
+      <section className="services" id="services">
+        <div className="section-index">06 / PROCESS</div>
         <div className="service-list-group">
-          <div><span>01</span><h3 data-motion-heading>WEDDINGS</h3><p>Full-day coverage built around the rhythm of your celebration.</p><a href="#contact-form">VIEW EXPERIENCE →</a></div>
-          <div><span>02</span><h3 data-motion-heading>PRE-WEDDINGS</h3><p>Unhurried photographs somewhere that feels like the two of you.</p><a href="#contact-form">START A CONVERSATION →</a></div>
+          <div><span>01</span><h3 data-motion-heading>GET IN TOUCH</h3><p>Tell us your date, place and what matters to you. We'll take it from there.</p></div>
+          <div><span>02</span><h3 data-motion-heading>MAKE A PLAN</h3><p>We talk through the day, the people and the moments you never want to miss.</p></div>
+          <div><span>03</span><h3 data-motion-heading>LIVE THE DAY</h3><p>You enjoy it while we stay close enough to notice everything worth keeping.</p></div>
         </div>
       </section>
 
