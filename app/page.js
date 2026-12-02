@@ -8,9 +8,9 @@ const cleanPhotos = [0,1,2,3,4,5,6,7,8,14,15,16,17,18,19,20,21,22,23,26,27,28]
 const heroSlides = [14, 1, 15]
 const galleryPhotos = [14,1,15,3,16,5,6,7,9,17,18,19,20,21,22]
 const films = [
-  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: '/images/wedding_02.webp' },
-  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: '/images/wedding_04.webp' },
-  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: '/images/wedding_14.webp' },
+  { title: 'A DAY IN MOTION', meta: 'Wedding film / 01', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_135641.mp4', poster: '/films/lotus.jpg' },
+  { title: 'THE QUIET BEFORE', meta: 'Wedding film / 02', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140017.mp4', poster: '/films/ambika.jpg' },
+  { title: 'AFTER THE VOWS', meta: 'Wedding film / 03', src: 'https://tuxuemcqmhlcziqf.public.blob.vercel-storage.com/VN20261130_140203.mp4', poster: '/films/tabby.jpg' },
 ]
 
 export default function Home() {
@@ -220,18 +220,12 @@ export default function Home() {
   <Image
     src={film.poster}
     alt=""
-    width={1600}
-    height={1000}
+    width={1920}
+    height={1080}
     sizes="(max-width: 800px) 100vw, 66vw"
     loading="eager"
-    unoptimized={film.poster.endsWith('.svg')}
-    onError={(e) => {
-      console.error('Film poster failed to load:', film.poster)
-      e.currentTarget.style.display = 'none'
-      e.currentTarget.nextElementSibling?.classList.add('is-visible')
-    }}
+    quality={90}
   />
-  <div className="film-fallback" aria-hidden="true">PHOTOGRAPH UNAVAILABLE</div>
 </div>
               <div className="film-info"><span>0{i + 1}</span><div><h3>{film.title}</h3><p>{film.meta}</p></div><b>PLAY ↗</b></div>
             </button>
