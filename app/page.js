@@ -65,6 +65,7 @@ export default function Home() {
 
     const revealItems = Array.from(document.querySelectorAll('[data-motion-reveal]'))
     const headings = Array.from(document.querySelectorAll('[data-motion-heading]'))
+    const lines = Array.from(document.querySelectorAll('[data-motion-lines]'))
     const cards = Array.from(document.querySelectorAll('.remember-card'))
 
     const observer = new IntersectionObserver((entries) => {
@@ -80,12 +81,13 @@ export default function Home() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return
         entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
+        if (!entry.target.classList.contains('remember-card')) observer.unobserve(entry.target)
       })
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
 
     revealItems.forEach((item) => observer.observe(item))
     headings.forEach((heading) => observer.observe(heading))
+    lines.forEach((line) => observer.observe(line))
     cards.forEach((card) => observer.observe(card))
 
     return () => {
