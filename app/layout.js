@@ -10,8 +10,8 @@ const headline = Playfair_Display({
 });
 
 export const metadata = {
-  title: "Uttara Karnataka Photography — Stories in Frames",
-  description: "Wedding, portrait and film photography by Uttara Karnataka Photography.",
+  title: "Wedding Photographer | Uttara Karnataka Photography",
+  description: "Wedding photography, portraits and cinematic films by Uttara Karnataka Photography in Karnataka, India.",
 };
 
 export default function RootLayout({ children }) {
