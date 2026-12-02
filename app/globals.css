@@ -966,7 +966,7 @@ html.text-motion-ready [data-motion-heading].is-visible{
 /* COVERAGE — pure CSS sticky editorial layout; images remain visible. */
 .remember-section{overflow:visible!important}
 .remember-layout{overflow:visible!important;align-items:start!important}
-.remember-sticky{position:sticky!important;top:calc(var(--header-height, var(--header-h, 72px)) + 2rem)!important;align-self:start!important}
+.remember-sticky{position:sticky!important;top:calc(var(--header-height) + 2rem)!important;align-self:start!important}
 .remember-card-copy{opacity:.5;transition:opacity .45s ease}
 .remember-card.is-active .remember-card-copy{opacity:1}
 .remember-cta{
