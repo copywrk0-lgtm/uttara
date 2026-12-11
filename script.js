@@ -184,40 +184,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&filmLightbox?.class
 
 /* ---------------- Enquiry form ---------------- */
 const enquiryForm=document.querySelector('#enquiry-form');
-enquiryForm?.addEventListener('submit',async e=>{
+enquiryForm?.addEventListener('submit',e=>{
   e.preventDefault();
   const button=enquiryForm.querySelector('button');
   const note=enquiryForm.querySelector('.sent-note');
-  if(button) button.disabled=true;
-  if(note) note.textContent='SENDING…';
-
   const data=new FormData(enquiryForm);
-  const payload={
-    name:String(data.get('name')||'').trim(),
-    email:String(data.get('email')||'').trim(),
-    date:String(data.get('date')||'').trim(),
-    event:String(data.get('event')||'').trim(),
-    location:String(data.get('location')||'').trim(),
-    message:String(data.get('message')||'').trim()
-  };
-
-  try{
-    const response=await fetch('/api/enquiry',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    });
-    if(!response.ok) throw new Error('Submission failed');
-    enquiryForm.reset();
-    if(note) note.textContent='Thanks — your enquiry has been sent.';
-    enquiryForm.classList.add('is-sent');
-  }catch{
-    if(note) note.textContent='Could not send right now. Please try again.';
-  }finally{
-    if(button) button.disabled=false;
-  }
+  const fields=[
+    "Hello, I'd like to enquire about wedding photography / films.",
+    `Name: ${String(data.get('name')||'').trim()}`,
+    `Email: ${String(data.get('email')||'').trim()}`,
+    `Date: ${String(data.get('date')||'Not decided yet').trim()}`,
+    `Event: ${String(data.get('event')||'').trim()}`,
+    `Location: ${String(data.get('location')||'Not specified').trim()}`,
+    `Details: ${String(data.get('message')||'Please share more details.').trim()}`
+  ];
+  const url='https://wa.me/919711170297?text='+encodeURIComponent(fields.join('\n'));
+  window.open(url,'_blank','noopener');
+  enquiryForm.reset();
+  if(note) note.textContent='WhatsApp opened with your enquiry ready to send.';
+  enquiryForm.classList.add('is-sent');
+  if(button) button.disabled=false;
 });
-
 /* ---------------- Scroll reveals ---------------- */
 const revealEls=[...document.querySelectorAll('.intro,.editorial-story,.moving,.archive-grid,.fashion-story,.about,.contact')];
 const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
